@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Creator Skill"
+  short_description: "通过问题识别、解法假设和行为测试迭代创建可验证的 Skill"
+  default_prompt: "使用 $skill-creator-skill 从问题识别、解法假设到行为测试，迭代创建一个新 Skill。"

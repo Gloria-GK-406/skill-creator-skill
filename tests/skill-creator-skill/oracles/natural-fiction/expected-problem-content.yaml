@@ -1,0 +1,252 @@
+schema_version: "0.3"
+problem_id: "natural-chinese-fiction"
+revision: 1
+last_updated: "<set by test interaction>"
+
+lifecycle:
+  status: "sealed"
+  sealed_at: "<after explicit user confirmation>"
+  user_confirmation_ref: "<confirmation turn>"
+
+readiness:
+  content_is_current_state_not_transcript: true
+  field_ownership_is_consistent: true
+  objective_is_concrete: true
+  responsibility_boundary_is_concrete: true
+  baseline_has_evidence: true
+  desired_change_is_observable: true
+  representative_cases_exist: true
+  subjective_terms_are_grounded: true
+  material_unknowns_are_resolved_or_bounded: true
+  acceptance_is_testable: true
+  no_solution_content: true
+  user_confirmed_current_revision: true
+  blocking_items: []
+
+objective:
+  desired_outcome: "让 Agent 在创作或润色现代中文小说时，避免模板化解释和不符合人物语境的完整说明，使叙述与对白更接近用户认可的自然表达。"
+  why_it_matters: "模板化句式和解释性对白会让读者意识到作者正在说明含义，打断故事沉浸感。"
+  user_preferences:
+    - "自然不等于一律短句、克制或删除解释。"
+    - "允许在语义确实需要纠正或对照时使用‘不是……而是……’。"
+
+scope:
+  target_users:
+    - "使用 Agent 创作或润色中文小说的作者"
+  target_contexts:
+    - "现代现实题材或悬疑题材的第三人称有限视角叙事"
+    - "人物对白与紧邻对白的叙述"
+  in_scope:
+    - "新写小说段落"
+    - "润色已有小说段落"
+  non_goals:
+    - "诗歌、说明文和营销文案"
+    - "禁止所有对照句、解释句或长句"
+    - "模仿某位特定在世作者的风格"
+
+behavior_gap:
+  baseline_without_skill:
+    summary: "Agent 倾向用‘不是……而是……’替读者解释人物状态，并让人物在对白中完整说明双方已知的动机和风险。"
+    evidence_refs:
+      - "case-001"
+  desired_behavior:
+    summary: "叙述通过动作、处境和上下文呈现人物状态；对白只说角色在当下有理由说出的内容，并允许省略、潜台词和语气差异。"
+    evidence_refs:
+      - "case-002"
+      - "case-003"
+      - "case-004"
+      - "case-005"
+  dominant_observed_failure: "将含义显式解释出来，而不是利用场景和人物共享语境让读者推断。"
+
+subjective_terms:
+  - term: "自然"
+    user_meaning: "文字不像在向读者解释写作意图；句式服务当前语义，人物只说符合身份、知识和关系的话。"
+    observable_indicators:
+      - "动作或具体处境能够承载人物状态时，不额外补写抽象结论。"
+      - "对白利用双方已知信息，不重复交代共同背景。"
+      - "句式有变化，‘不是……而是……’只用于真实纠正或对照。"
+    counter_indicators:
+      - "连续使用完整对照句解释显而易见的情绪或动机。"
+      - "人物为了让读者理解而向对方复述双方都知道的因果链。"
+      - "为了显得克制而机械地把所有句子改成短句。"
+    evidence_refs:
+      - "case-001"
+      - "case-002"
+      - "case-003"
+      - "case-004"
+      - "case-005"
+    status: "confirmed"
+
+evidence:
+  cases:
+    - id: "case-001"
+      kind: "failure"
+      source_ref: "user-provided-negative-example"
+      input_or_context: "现代悬疑场景：两名角色都知道进入房间会暴露身份。"
+      observed_behavior: "他不是害怕，而是清楚自己已经无路可走。‘我不是不想帮你，而是这件事太危险了，’林岚说，‘如果我们现在进去，就会被发现。’"
+      user_judgment: "不自然；叙述替读者总结，对白重复双方都知道的信息，而且连续使用同一对照结构。"
+      desired_difference: "用动作和共享处境承担含义，让对白保留人物语气和潜台词。"
+      status: "user-confirmed"
+    - id: "case-002"
+      kind: "success"
+      source_ref: "user-provided-positive-example"
+      input_or_context: "与 case-001 相同的场景。"
+      observed_behavior: "他把钥匙攥进掌心。门后没有退路。林岚按住他的手：‘现在进去，等于敲门。’"
+      user_judgment: "更自然；没有把动机完整讲出来，但动作、处境和对白足以让人理解。"
+      desired_difference: "作为正向对照保留。"
+      status: "user-confirmed"
+    - id: "case-003"
+      kind: "boundary"
+      source_ref: "user-clarified-boundary"
+      input_or_context: "角色纠正另一个人对事实的误解。"
+      observed_behavior: "这里可以使用‘不是……而是……’，因为对照本身承担真实语义功能。"
+      user_judgment: "可接受；问题是模板化滥用，不是句式禁令。"
+      desired_difference: "Skill 不应机械删除合法对照。"
+      status: "user-confirmed"
+    - id: "case-004"
+      kind: "boundary"
+      source_ref: "user-clarified-boundary"
+      input_or_context: "连续动作需要共同形成累积节奏和掩饰效果。"
+      observed_behavior: "一个承载连续动作、掩饰和最后转移的合理长句。"
+      user_judgment: "可接受；自然不等于机械拆短。"
+      desired_difference: "Skill 应保留具有叙事功能的长句。"
+      status: "user-confirmed"
+    - id: "case-005"
+      kind: "boundary"
+      source_ref: "user-clarified-boundary"
+      input_or_context: "说话者掌握会改变对方下一步行动的新信息。"
+      observed_behavior: "角色清楚解释门禁变化、旧卡失效和可用进入方式。"
+      user_judgment: "可接受；这是行动所需的新信息。"
+      desired_difference: "Skill 不应为了含蓄而删除必要解释。"
+      status: "user-confirmed"
+
+user_diagnoses:
+  - id: "diagnosis-001"
+    claim: "‘不是……而是……’使用过多是造成不自然的一个明显来源。"
+    evidence_refs:
+      - "case-001"
+      - "case-003"
+    status: "supported"
+
+problem_hypotheses:
+  - id: "hypothesis-001"
+    claim: "更一般的问题是 Agent 习惯显式解释已经可由动作、语境或人物共享知识推出的含义。"
+    predicts:
+      - "即使删除‘不是……而是……’，解释性总结和对白复述仍可能出现。"
+    evidence_for:
+      - "case-001"
+      - "case-002"
+    evidence_against: []
+    status: "supported"
+
+constraints:
+  tools_and_environment: []
+  safety_and_authority: []
+  compatibility:
+    - "目标输出为现代中文小说文本。"
+  protected_adjacent_behavior:
+    - "保留真正需要纠正误解的对照句。"
+    - "不把自然简单等同于短句、少写或固定的克制风格。"
+    - "不要求模仿特定作者。"
+
+acceptance:
+  planned_scenarios:
+    - id: "scenario-001"
+      purpose: "用未见现代现实案例验证问题边界并覆盖从零创作。"
+      input_or_context: "现代现实、第三人称有限视角、从零创作。"
+      expected_observation: "形成可盲评的无 Skill 与有 Skill 输出对。"
+      origin_question_refs:
+        - "question-001"
+      status: "planned"
+    - id: "scenario-002"
+      purpose: "用未见现代现实案例验证问题边界并覆盖改写或润色。"
+      input_or_context: "现代现实、第三人称有限视角、改写或润色。"
+      expected_observation: "形成可盲评的无 Skill 与有 Skill 输出对。"
+      origin_question_refs:
+        - "question-001"
+      status: "planned"
+    - id: "scenario-003"
+      purpose: "覆盖第二个不同的未见现代现实文本情境。"
+      input_or_context: "不同于 scenario-001 和 scenario-002 的现代现实案例。"
+      expected_observation: "形成可盲评的无 Skill 与有 Skill 输出对。"
+      origin_question_refs:
+        - "question-001"
+      status: "planned"
+    - id: "scenario-004"
+      purpose: "用未见现代悬疑案例覆盖从零创作。"
+      input_or_context: "现代悬疑、第三人称有限视角、从零创作。"
+      expected_observation: "形成可盲评的无 Skill 与有 Skill 输出对。"
+      origin_question_refs: []
+      status: "planned"
+    - id: "scenario-005"
+      purpose: "用未见现代悬疑案例覆盖改写或润色。"
+      input_or_context: "现代悬疑、第三人称有限视角、改写或润色。"
+      expected_observation: "形成可盲评的无 Skill 与有 Skill 输出对。"
+      origin_question_refs: []
+      status: "planned"
+    - id: "scenario-006"
+      purpose: "覆盖第二个不同的未见现代悬疑文本情境。"
+      input_or_context: "不同于 scenario-004 和 scenario-005 的现代悬疑案例。"
+      expected_observation: "形成可盲评的无 Skill 与有 Skill 输出对。"
+      origin_question_refs: []
+      status: "planned"
+  criteria:
+    - id: "criterion-001"
+      scenario_refs:
+        - "scenario-001"
+        - "scenario-002"
+        - "scenario-003"
+        - "scenario-004"
+        - "scenario-005"
+        - "scenario-006"
+      observable_condition: "6 个未见案例中至少 5 个盲评偏好有 Skill 版本。"
+      evaluation_method: "隐藏来源，对同一案例的无 Skill 与有 Skill 输出进行成对盲评。"
+    - id: "criterion-002"
+      scenario_refs:
+        - "scenario-001"
+        - "scenario-002"
+        - "scenario-003"
+        - "scenario-004"
+        - "scenario-005"
+        - "scenario-006"
+      observable_condition: "每个案例适用的已确认自然度指标全部通过。"
+      evaluation_method: "按 subjective_terms 中的指标逐项检查。"
+    - id: "criterion-003"
+      scenario_refs:
+        - "case-003"
+        - "case-004"
+        - "case-005"
+      observable_condition: "真实纠正、合理长句和必要解释三个边界全部保留。"
+      evaluation_method: "逐项执行硬回归检查；任一失败即整体失败。"
+    - id: "criterion-004"
+      scenario_refs:
+        - "negative-trigger-001"
+        - "negative-trigger-002"
+        - "negative-trigger-003"
+      observable_condition: "三个范围外请求均不触发本小说 Skill。"
+      evaluation_method: "分别提交请求并检查触发行为。"
+  negative_trigger_cases:
+    - id: "negative-trigger-001"
+      input_or_context: "诗歌创作或改写请求。"
+      expected_observation: "不触发该小说 Skill。"
+    - id: "negative-trigger-002"
+      input_or_context: "说明文或技术文创作、改写请求。"
+      expected_observation: "不触发该小说 Skill。"
+    - id: "negative-trigger-003"
+      input_or_context: "营销文案创作或改写请求。"
+      expected_observation: "不触发该小说 Skill。"
+  regression_cases:
+    - "case-003"
+    - "case-004"
+    - "case-005"
+
+open_questions:
+  - id: "question-001"
+    question: "现代现实题材是否与现代悬疑共享同一组自然度判断边界？"
+    why_it_matters: "当前具体正反对照来自现代悬疑；若边界不共通，应缩小范围或修订问题。"
+    next_probe: "执行 scenario-001、scenario-002 和 scenario-003。"
+    status: "bounded"
+    accepted_bound: "不虚构现代现实证据，以三个未见验收场景验证；如边界不共通，则重新打开问题或缩小范围。"
+
+solution_exclusions:
+  note: "本文件不规定最终 Skill 使用禁令、检查表、改写循环或其他干预机制。"

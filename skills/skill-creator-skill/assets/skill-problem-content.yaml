@@ -1,0 +1,91 @@
+schema_version: "0.3"
+problem_id: "<lowercase-hyphenated-problem-name>"
+revision: 1
+last_updated: "<ISO-8601 timestamp>"
+
+lifecycle:
+  status: "draft" # draft | awaiting-confirmation | sealed | reopened | blocked
+  sealed_at: ""
+  user_confirmation_ref: ""
+
+readiness:
+  content_is_current_state_not_transcript: false
+  field_ownership_is_consistent: false
+  objective_is_concrete: false
+  responsibility_boundary_is_concrete: false
+  baseline_has_evidence: false
+  desired_change_is_observable: false
+  representative_cases_exist: false
+  subjective_terms_are_grounded: false
+  material_unknowns_are_resolved_or_bounded: false
+  acceptance_is_testable: false
+  no_solution_content: false
+  user_confirmed_current_revision: false
+  blocking_items: []
+
+objective:
+  desired_outcome: "<what the user wants to become reliably true>"
+  why_it_matters: "<user-visible consequence or value>"
+  user_preferences: []
+
+scope:
+  target_users: []
+  target_contexts: []
+  in_scope: []
+  non_goals: []
+
+behavior_gap:
+  baseline_without_skill:
+    summary: "<what the Agent currently does>"
+    evidence_refs: []
+  desired_behavior:
+    summary: "<what the Agent should observably do differently>"
+    evidence_refs: []
+  dominant_observed_failure: "<most consequential recurring deviation>"
+
+subjective_terms: []
+# Each item: term, user_meaning, observable_indicators, counter_indicators,
+# evidence_refs, and status (unresolved | provisional | confirmed).
+
+evidence:
+  cases: []
+# Each case: id, kind (failure | success | contrast | boundary), source_ref,
+# input_or_context, observed_behavior, user_judgment, desired_difference, and
+# status (provisional | user-confirmed | rejected).
+
+user_diagnoses: []
+# Each item: id, claim, evidence_refs, and status
+# (unverified | supported | contradicted).
+
+problem_hypotheses: []
+# Each item: id, claim, predicts, evidence_for, evidence_against, and status
+# (untested | testing | supported | rejected | superseded). Do not include an
+# intervention or Skill design here.
+
+constraints:
+  tools_and_environment: []
+  safety_and_authority: []
+  compatibility: []
+  protected_adjacent_behavior: []
+
+acceptance:
+  planned_scenarios: []
+# Each item: id (scenario-NNN), purpose, input_or_context,
+# expected_observation, origin_question_refs, and status (planned).
+  criteria: []
+# Each criterion: id, scenario_refs, observable_condition, and
+# evaluation_method. scenario_refs may target only case-NNN, scenario-NNN,
+# or negative-trigger-NNN IDs; never question-NNN.
+  negative_trigger_cases: []
+# Each item: id (negative-trigger-NNN), input_or_context, and
+# expected_observation.
+  regression_cases: []
+# Each item is a case-NNN boundary-case ID or a scenario-NNN ID.
+
+open_questions: []
+# Retain only current items. Each item: id, question, why_it_matters,
+# next_probe, status (open | bounded), and accepted_bound (required when
+# bounded). Remove the item after its answer is integrated elsewhere.
+
+solution_exclusions:
+  note: "Do not record intervention mechanisms, Skill structure, or candidate wording in this file."

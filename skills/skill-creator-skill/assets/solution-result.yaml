@@ -1,0 +1,27 @@
+schema_version: "0.1"
+solution_id: "solution-001"
+closed_at: "<ISO-8601 timestamp>"
+
+problem_ref:
+  revision: 1
+  sha256: ""
+
+solution_ref:
+  sha256: ""
+
+verdict: "inconclusive" # accepted | rejected | inconclusive
+tested_candidate:
+  revision: 1
+  run_refs: []
+  file_manifest: []
+
+failure_class: "none" # none | solution-hypothesis | problem-content | evaluation | environment
+conclusion: ""
+evidence_refs: []
+preserved_findings: []
+lessons_for_next_solution: []
+known_limits: []
+
+lifecycle:
+  status: "closed"
+  seal_note: "Do not modify this solution directory after recording its terminal result."

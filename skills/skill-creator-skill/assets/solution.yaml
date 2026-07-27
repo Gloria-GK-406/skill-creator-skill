@@ -1,0 +1,39 @@
+schema_version: "0.1"
+solution_id: "solution-001"
+created_at: "<ISO-8601 timestamp>"
+
+lifecycle:
+  status: "draft" # draft | sealed | closed
+  sealed_at: ""
+
+problem_ref:
+  problem_id: "<problem-id>"
+  revision: 1
+  sha256: "<digest from skill-problem-content.sha256>"
+
+inherited_lessons:
+  result_refs: []
+  applicable_findings: []
+
+hypothesis:
+  dominant_failure_mode: "<failure addressed by this solution>"
+  intervention_mechanism: "<how the Skill is expected to change Agent behavior>"
+  causal_rationale: "<why the mechanism should cause the desired change>"
+  predicted_observable_change: "<what an independent run should do differently>"
+  falsified_when: "<evidence showing the mechanism is insufficient or wrong>"
+
+representation:
+  type: "<principle, rule, workflow, loop, decision-table, state-machine, reference, script, or composition>"
+  degree_of_freedom: "<high, medium, low, or mixed>"
+  rationale: ""
+
+candidate_contract:
+  trigger: ""
+  responsibility_boundary: ""
+  intended_result: ""
+  stopping_condition: ""
+
+protected_behavior: []
+risks_and_tradeoffs: []
+
+seal_note: "After sealing, do not modify this hypothesis. Change only candidate implementations or create a new solution."

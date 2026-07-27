@@ -1,0 +1,23 @@
+schema_version: "0.1"
+suite_id: "<problem-id>-evaluation"
+revision: 1
+last_updated: "<ISO-8601 timestamp>"
+
+problem_ref:
+  problem_id: "<problem-id>"
+  revision: 1
+  sha256: "<digest from skill-problem-content.sha256>"
+
+status: "draft" # draft | ready | superseded
+
+cases:
+  - id: "eval-001"
+    kind: "representative" # positive-trigger | negative-trigger | representative | dominant-failure | regression | holdout
+    source_ref: ""
+    request: "<task presented to the test Agent>"
+    provided_artifacts: []
+    hidden_evaluation_context: []
+    observable_pass_condition: "<condition defined before execution>"
+    protected_behavior: []
+
+change_reason: "initial-suite"

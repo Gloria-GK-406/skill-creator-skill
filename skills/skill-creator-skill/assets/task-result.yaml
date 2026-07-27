@@ -1,0 +1,32 @@
+schema_version: "0.1"
+problem_id: "<problem-id>"
+completed_at: "<ISO-8601 timestamp>"
+
+problem_ref:
+  revision: 1
+  sha256: ""
+
+attempts:
+  - solution_id: "solution-001"
+    verdict: "<accepted, rejected, or inconclusive>"
+    result_ref: "solution-001/result.yaml"
+
+selected_solution:
+  solution_id: ""
+  solution_sha256: ""
+  accepted_run_refs: []
+
+final_skill:
+  path: "skill/"
+  source_candidate_ref: ""
+  file_manifest:
+    - path: "SKILL.md"
+      sha256: "<file digest>"
+
+acceptance_evidence: []
+known_limits: []
+remaining_uncertainty: []
+
+lifecycle:
+  status: "complete" # complete | blocked
+  note: "The root skill must exactly match the accepted candidate manifest."
