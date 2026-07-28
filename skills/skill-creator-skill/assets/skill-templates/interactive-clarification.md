@@ -1,6 +1,6 @@
 ---
 name: <skill-name>
-description: <what the Skill clarifies and when it should be used>
+description: Use when <missing user judgments or ambiguous requirements prevent a reliable decision or result>
 ---
 
 # <Skill Title>

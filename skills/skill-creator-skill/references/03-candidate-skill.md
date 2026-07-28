@@ -10,6 +10,7 @@ Resolve the sealed `skill_template` ID through `02a-skill-template-catalog.md`, 
 - If a different template becomes primary, close this solution rather than changing its sealed template choice.
 
 - Define its trigger, responsibility boundary, result, and stopping condition.
+- Write `description` as a trigger-only sentence beginning with `Use when `. Name the observable request or situation that should load the Skill; do not prepend a summary of what the Skill is or does.
 - Encode only the selected intervention, confirmed constraints, and required operating knowledge.
 - Put always-required instructions in `SKILL.md`.
 - Put conditional knowledge in directly linked `references/`.

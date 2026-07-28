@@ -1,6 +1,6 @@
 ---
 name: <skill-name>
-description: <what workflow the Skill executes and when it should be used>
+description: Use when <the observable task requires this staged workflow and its entry conditions are met>
 ---
 
 # <Skill Title>

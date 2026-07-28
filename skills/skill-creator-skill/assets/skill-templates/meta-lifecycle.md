@@ -1,6 +1,6 @@
 ---
 name: <skill-name>
-description: <what reusable capability the Skill manages and when it should be used>
+description: Use when <a reusable capability must be created, updated, validated, packaged, published, or retired>
 ---
 
 # <Skill Title>

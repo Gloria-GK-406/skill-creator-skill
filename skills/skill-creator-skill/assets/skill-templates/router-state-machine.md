@@ -1,6 +1,6 @@
 ---
 name: <skill-name>
-description: <what durable process the Skill routes and when it should be used>
+description: Use when <observable durable state must select the next valid workflow transition>
 ---
 
 # <Skill Title>

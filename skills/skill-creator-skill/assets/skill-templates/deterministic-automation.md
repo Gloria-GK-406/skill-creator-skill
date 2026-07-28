@@ -1,6 +1,6 @@
 ---
 name: <skill-name>
-description: <what deterministic operation the Skill performs and when it should be used>
+description: Use when <a repeatable deterministic operation is required for the supported inputs or outputs>
 ---
 
 # <Skill Title>

@@ -4,7 +4,7 @@ Choose one template by the main mechanism that makes the Skill reliable. Use its
 
 Templates are starting structures, not forms that must be filled completely. When building the candidate, remove unused optional sections and all placeholder text. Add sections only when the sealed problem or chosen solution requires them.
 
-The `description` placeholder inside each asset describes when the generated Skill should trigger. It is part of the generated Skill's required metadata, not an explanation of when to choose that template; template selection belongs only in this catalog.
+The `description` placeholder inside each asset is only an invocation condition. Write it as `Use when <observable request or situation>`. Do not introduce it with a capability summary such as “Creates…”, “Reviews…”, or “This Skill…”. It is part of the generated Skill's required metadata, not an explanation of when to choose that template; template selection belongs only in this catalog.
 
 ## Catalog
 

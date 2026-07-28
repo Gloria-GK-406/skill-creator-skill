@@ -1,6 +1,6 @@
 ---
 name: <skill-name>
-description: <what the Skill does and when it should be used>
+description: Use when <the observable task or decision requires this Skill's domain guidance>
 ---
 
 # <Skill Title>

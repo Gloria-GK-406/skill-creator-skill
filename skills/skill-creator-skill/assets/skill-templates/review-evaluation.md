@@ -1,6 +1,6 @@
 ---
 name: <skill-name>
-description: <what the Skill reviews and when it should be used>
+description: Use when <an artifact or behavior requires evaluation against the defined authority or rubric>
 ---
 
 # <Skill Title>

@@ -1,6 +1,6 @@
 ---
 name: <skill-name>
-description: <what system the Skill operates and when it should be used>
+description: Use when <the user requests the supported operations against the named external system or API>
 ---
 
 # <Skill Title>

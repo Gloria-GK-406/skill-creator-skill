@@ -1,6 +1,6 @@
 ---
 name: skill-creator-skill
-description: Create a new reusable Skill from a user's requirements. Use when the user asks to create or generate a new Skill.
+description: Use when the user asks to create or generate a new reusable Skill.
 ---
 
 # Skill Creator Skill

@@ -1,6 +1,6 @@
 ---
 name: <skill-name>
-description: <what artifact the Skill creates or edits and when it should be used>
+description: Use when <the user needs to create or edit the artifact formats and modes inside this Skill's boundary>
 ---
 
 # <Skill Title>

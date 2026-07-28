@@ -107,6 +107,16 @@ router = skill.join("SKILL.md").read
 errors << "router does not derive problem readiness" unless router.include?("validate_workspace.rb") && router.match?(/derived readiness/i)
 errors << "router does not recognize legacy workspaces" unless router.match?(/supported legacy/i)
 
+router_description = router[/^description:\s*(.+)$/, 1]
+errors << "Creator description must be trigger-only and start with Use when" unless router_description&.start_with?("Use when ")
+
+skill.join("assets/skill-templates").glob("*.md").sort.each do |template|
+  description = template.read[/^description:\s*(.+)$/, 1]
+  unless description&.start_with?("Use when ")
+    errors << "#{template.basename}: generated description placeholder must start with Use when"
+  end
+end
+
 validator = skill.join("scripts/validate_workspace.rb")
 errors << "missing workspace instance validator" unless validator.file?
 

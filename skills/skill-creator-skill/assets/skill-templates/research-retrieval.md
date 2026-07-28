@@ -1,6 +1,6 @@
 ---
 name: <skill-name>
-description: <what the Skill researches and when it should be used>
+description: Use when <a question or decision requires current or external evidence from the supported sources>
 ---
 
 # <Skill Title>
