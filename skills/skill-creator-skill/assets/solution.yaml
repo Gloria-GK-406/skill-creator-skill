@@ -1,9 +1,13 @@
-schema_version: "0.2"
+schema_version: "0.3"
 solution_id: "solution-001"
 problem_sha256: "<digest from skill-problem-content.sha256>"
 status: "draft" # draft | sealed
 
 core_problem_hypothesis: "<hypothesis about the core cause of the problem>"
 solution_hypothesis: "<hypothesis about how a Skill could address that cause>"
+implementation_shape: "single" # single | composite
 skill_template: "<stable template ID from the bundled catalog>"
+composition_ref:
+  path: "" # Required only for composite, for example composition.yaml.
+  sha256: ""
 additional_info: []

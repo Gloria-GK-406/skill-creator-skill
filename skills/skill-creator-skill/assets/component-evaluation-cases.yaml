@@ -1,0 +1,31 @@
+schema_version: "0.1"
+suite_id: "<solution-id>-<target-id>-evaluation"
+suite_scope: "component" # component | interface | path
+revision: 1
+last_updated: "<ISO-8601 timestamp>"
+
+solution_ref:
+  solution_id: "<solution-id>"
+  sha256: "<digest from solution.sha256>"
+composition_ref:
+  path: "composition.yaml"
+  sha256: "<digest from composition.sha256>"
+component_ref:
+  component_id: "<component-id>" # Empty for interface or path suites.
+edge_id: "" # Required for an interface suite.
+path_id: "" # Required for a path suite.
+
+status: "draft" # draft | ready | superseded
+
+cases:
+  - id: "component-eval-001"
+    kind: "representative" # representative | dominant-failure | regression | holdout
+    source_ref: "<captured system run, prior component run, or exact supplied fixture>"
+    request: "<task presented to the component test Agent>"
+    provided_artifacts: []
+    baseline_refs: []
+    observable_pass_condition: "<condition defined before execution>"
+    comparison_condition: "<improvement or preservation required relative to the local baseline>"
+    protected_behavior: []
+
+change_reason: "initial-component-suite"

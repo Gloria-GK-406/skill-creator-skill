@@ -1,5 +1,6 @@
-schema_version: "0.2"
+schema_version: "0.3"
 run_id: "run-001"
+run_scope: "root" # root | component | interface | path
 started_at: "<ISO-8601 timestamp>"
 completed_at: ""
 
@@ -12,13 +13,22 @@ solution_ref:
   sha256: ""
 
 candidate:
+  shape: "single" # single | composite
   revision: 1
   snapshot_path: "candidate-snapshot/"
+  composition_ref:
+    path: ""
+    sha256: ""
   file_manifest:
     - path: "SKILL.md"
       sha256: "<file digest>"
+  components: []
+# For a composite candidate, record every coordinator, worker, and shared-rules Skill:
+# - component_id, role, revision, snapshot_path, and a complete file_manifest.
 
 evaluation_case:
+  suite_scope: "root" # root | component | interface | path
+  target_ref: "root" # root, component ID, edge ID, or path ID
   suite_revision: 1
   suite_sha256: ""
   case_id: "eval-001"
@@ -55,6 +65,6 @@ baseline_comparison:
 
 verdict:
   outcome: "not-run" # not-run | passed | failed | inconclusive
-  failure_class: "none" # none | candidate-implementation | solution-hypothesis | problem-content | evaluation | environment
+  failure_class: "none" # none | candidate-implementation | component-implementation | component-contract | orchestration | composition-architecture | solution-hypothesis | problem-content | evaluation | environment
   evidence_refs: []
   notes: ""

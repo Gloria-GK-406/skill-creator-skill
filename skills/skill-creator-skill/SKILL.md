@@ -18,8 +18,10 @@ Inspect `.skillcreator/<problem-name>/` and load only the reference for the curr
 | `skill-problem-content.yaml` is missing, draft, reopened, blocked, or awaiting confirmation | Read [01-problem-definition.md](references/01-problem-definition.md) and use [01a-problem-content-schema.md](references/01a-problem-content-schema.md) while editing the YAML; when the baseline or Skill-need decision is unresolved, also execute [01b-baseline-reproduction.md](references/01b-baseline-reproduction.md) |
 | The problem is sealed with `skill_need.disposition: no-skill-needed` and no root result exists | [09-close-without-skill.md](references/09-close-without-skill.md) |
 | The problem is sealed with `skill_need.disposition: proceed-to-solution` and no active solution exists | Read [02-solution-hypothesis.md](references/02-solution-hypothesis.md) and select from [02a-skill-template-catalog.md](references/02a-skill-template-catalog.md) |
-| A solution is sealed and its candidate is missing or needs an implementation repair | Read [03-candidate-skill.md](references/03-candidate-skill.md) and resolve its template ID through [02a-skill-template-catalog.md](references/02a-skill-template-catalog.md) |
+| A sealed single solution has no candidate or needs an implementation repair | Read [03-candidate-skill.md](references/03-candidate-skill.md) and resolve its template ID through [02a-skill-template-catalog.md](references/02a-skill-template-catalog.md) |
+| A sealed composite solution needs its bundle or component revisions | Read [03a-composite-candidate.md](references/03a-composite-candidate.md) and resolve every template ID through [02a-skill-template-catalog.md](references/02a-skill-template-catalog.md) |
 | The shared evaluation set is missing or must be corrected | [04-evaluation-set.md](references/04-evaluation-set.md) |
+| A composite candidate lacks required component, interface, or path suites | [04a-composite-evaluation.md](references/04a-composite-evaluation.md) |
 | A candidate and applicable evaluation cases are ready | [05-test-candidate.md](references/05-test-candidate.md) |
 | A run failed or was inconclusive and its cause is not yet routed | [06-diagnose-and-iterate.md](references/06-diagnose-and-iterate.md) |
 | A solution has reached a terminal verdict | [07-close-solution.md](references/07-close-solution.md) |
@@ -35,13 +37,15 @@ After executing a reference, inspect the resulting files again and route from th
 - Do not build a candidate before its solution hypothesis is sealed.
 - Do not edit sealed files silently; use the explicit revision or new-solution path.
 - Bind every test result to the exact candidate snapshot or immutable revision it evaluated.
+- Bind every composite run to the sealed composition digest and exact revisions of all components, not only the component executed locally.
 - Compare candidate behavior with a frozen baseline under materially equivalent conditions; do not treat difference alone as improvement.
+- Treat component and interface suites as solution-local diagnostics; only the root evaluation suite decides the user objective.
 - Evaluate observable actions and results, not private chain-of-thought.
-- Do not edit the promoted root Skill independently of the accepted candidate.
+- Do not edit the promoted root Skill or bundle independently of the accepted candidate.
 
 ## Completion Check
 
 Complete through exactly one terminal path:
 
-- `skill-created`: the root `result.yaml` selects one accepted solution and the promoted root `skill/` exactly matches its accepted candidate manifest.
-- `no-skill-needed`: the root `result.yaml` records the confirmed no-Skill disposition, and no solution or promoted root `skill/` was created for that disposition.
+- `skill-created`: the root `result.yaml` selects one accepted solution and the promoted root `skill/` or `bundle/` exactly matches its accepted candidate manifest.
+- `no-skill-needed`: the root `result.yaml` records the confirmed no-Skill disposition, and no solution, promoted root `skill/`, or promoted root `bundle/` was created for that disposition.

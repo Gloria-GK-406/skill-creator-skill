@@ -16,3 +16,5 @@ For each representative, dominant-failure, or regression case, bind the relevant
 Use the same request and materially equivalent provided artifacts for baseline and candidate runs. If a baseline limitation prevents a fair comparison, fix the evaluation or reopen the problem instead of weakening the comparison after seeing candidate output. Holdout cases may use an independently generated no-Skill baseline that is hidden from candidate authoring.
 
 When correcting a defective evaluation, record why the prior case or condition could not distinguish success. Do not change the Skill solely to satisfy a contaminated or ambiguous test.
+
+This root suite remains authoritative for the user objective regardless of candidate shape. A composite solution may derive component, interface, and path suites inside its own directory, but those suites cannot weaken, replace, or reinterpret root acceptance. For a composite solution, also read [04a-composite-evaluation.md](04a-composite-evaluation.md).

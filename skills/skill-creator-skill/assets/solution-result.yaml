@@ -1,4 +1,4 @@
-schema_version: "0.2"
+schema_version: "0.3"
 solution_id: "solution-001"
 closed_at: "<ISO-8601 timestamp>"
 
@@ -9,19 +9,33 @@ problem_ref:
 solution_ref:
   sha256: ""
 
-verdict: "inconclusive" # accepted | rejected | inconclusive
+verdict: "inconclusive" # accepted | rejected | inconclusive | superseded
 tested_candidate:
+  shape: "single" # single | composite
   revision: 1
-  run_refs: []
+  composition_ref:
+    path: ""
+    sha256: ""
+  component_revisions: []
+  run_refs_by_scope:
+    root: []
+    component: []
+    interface: []
+    path: []
   baseline_comparison_refs: []
   file_manifest: []
 
-failure_class: "none" # none | solution-hypothesis | problem-content | evaluation | environment
+failure_class: "none" # none | component-implementation | component-contract | orchestration | composition-architecture | solution-hypothesis | problem-content | evaluation | environment
 conclusion: ""
 evidence_refs: []
 preserved_findings: []
 lessons_for_next_solution: []
 known_limits: []
+
+transition:
+  reason: "none" # none | decomposition-required | composition-revision-required
+  successor_solution_id: ""
+  evidence_refs: []
 
 lifecycle:
   status: "closed"

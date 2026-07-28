@@ -1,6 +1,6 @@
 # Build or Repair the Candidate Skill
 
-Create one complete Skill under `solution-NNN/skill/` from the sealed core problem hypothesis, solution hypothesis, and selected Skill template.
+Create one complete Skill under `solution-NNN/skill/` from the sealed core problem hypothesis, solution hypothesis, and selected Skill template when `implementation_shape` is `single`. For `composite`, read and execute [03a-composite-candidate.md](03a-composite-candidate.md) instead.
 
 Resolve the sealed `skill_template` ID through `02a-skill-template-catalog.md`, then use the matching file in `assets/skill-templates/` as the starting `SKILL.md`. The asset is a minimal structure, not a questionnaire:
 
@@ -21,5 +21,7 @@ Resolve the sealed `skill_template` ID through `02a-skill-template-catalog.md`, 
 Treat each structurally valid state as one testable candidate revision. Before testing, remove stale files, validate the complete Skill, and be able to snapshot every file with a manifest. Do not edit a revision while its test is running.
 
 Small implementation changes may create the next candidate revision within the same solution, but must not change the sealed core problem hypothesis, solution hypothesis, or Skill template. Apply one evidence-backed change at a time so the next comparison can attribute the effect.
+
+If candidate execution or test evidence shows that one stage has an independently callable input/output contract, independent acceptance, and credible reuse or separate evolution value, do not split it inside the current single-Skill solution. Route the evidence through `06-diagnose-and-iterate.md`, close the solution as `superseded` with `decomposition-required`, and create a composite successor. Stage count or file length alone is not decomposition evidence.
 
 Return to the router after the candidate passes structural validation. The test stage owns subagent execution and baseline comparison; do not judge the hypothesis from authoring intuition.
