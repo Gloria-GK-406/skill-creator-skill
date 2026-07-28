@@ -219,14 +219,17 @@ class WorkspaceValidator
   end
 
   def validate_current_problem(path, problem)
-    validate_allowed_keys(problem, %w[schema_version problem_id revision status confirmation_ref objective scope behavior baseline skill_decision evidence subjective_terms user_diagnoses problem_hypotheses constraints acceptance open_questions], "problem")
+    validate_allowed_keys(problem, %w[schema_version problem_id revision status confirmation_ref existing_skills objective scope behavior baseline skill_decision evidence subjective_terms user_diagnoses problem_hypotheses constraints acceptance open_questions], "problem")
     forbidden = %w[last_updated lifecycle readiness solution_exclusions]
     forbidden.each { |key| error("problem: unsupported derived or constant field #{key}") if problem.key?(key) }
 
-    required = %w[problem_id revision status objective scope behavior baseline skill_decision evidence constraints acceptance open_questions]
+    required = %w[problem_id revision status existing_skills objective scope behavior baseline skill_decision evidence constraints acceptance open_questions]
     required.each { |key| error("problem: missing #{key}") unless problem.key?(key) }
     error("problem.status: invalid #{problem["status"].inspect}") unless PROBLEM_STATUSES.include?(problem["status"])
     error("problem.revision: expected positive integer") unless problem["revision"].is_a?(Integer) && problem["revision"] > 0
+    unless problem["existing_skills"].is_a?(Array) && problem["existing_skills"].all? { |path_value| nonempty?(path_value) }
+      error("problem.existing_skills: expected a list of nonempty Skill root paths")
+    end
 
     if problem["status"] == "sealed"
       error("problem.confirmation_ref: required when sealed") unless nonempty?(problem["confirmation_ref"])
@@ -478,15 +481,24 @@ class WorkspaceValidator
       error("#{relative(path)}: unsupported schema_version #{solution["schema_version"].inspect}")
       return
     end
-    validate_allowed_keys(solution, %w[schema_version solution_id status problem_ref core_problem_hypothesis solution_hypothesis implementation_shape skill_template composition_sha256], relative(path))
+    validate_allowed_keys(solution, %w[schema_version solution_id status problem_ref core_problem_hypothesis solution_hypothesis lifecycle_action implementation_shape skill_template composition_sha256], relative(path))
     error("#{relative(path)}: invalid status #{solution["status"].inspect}") unless %w[draft sealed].include?(solution["status"])
     verify_sidecar(path, required: solution["status"] == "sealed")
     if solution["status"] != "sealed" && (dir.join("results").directory? || dir.join("result.yaml").file?)
       error("#{relative(path)}: solution with runs or a result must be sealed")
     end
     error("#{relative(path)}: solution_id does not match directory") unless solution["solution_id"] == dir.basename.to_s
-    %w[core_problem_hypothesis solution_hypothesis skill_template].each do |key|
+    %w[core_problem_hypothesis solution_hypothesis lifecycle_action skill_template].each do |key|
       error("#{relative(path)}: missing #{key}") unless nonempty?(solution[key])
+    end
+    action = solution["lifecycle_action"]
+    error("#{relative(path)}: invalid lifecycle_action") unless %w[create patch rewrite split merge].include?(action)
+    existing_count = Array(problem["existing_skills"]).length
+    if existing_count.zero?
+      error("#{relative(path)}: creation requires lifecycle_action create") unless action == "create"
+    else
+      error("#{relative(path)}: existing Skills require a modification lifecycle_action") if action == "create"
+      error("#{relative(path)}: merge requires at least two existing Skills") if action == "merge" && existing_count < 2
     end
     error("#{relative(path)}: problem_ref does not bind a known problem revision") unless known_problem_ref?(solution["problem_ref"], problem)
     shape = solution["implementation_shape"]
@@ -1099,7 +1111,8 @@ class WorkspaceValidator
     verify_sidecar(path)
     validate_allowed_keys(result, %w[schema_version outcome problem_ref attempts accepted_solution artifact known_limits remaining_uncertainty], "result.yaml")
     error("result.yaml: problem_ref mismatch") unless result.dig("problem_ref", "revision") == problem["revision"] && result.dig("problem_ref", "sha256") == digest(@root.join("skill-problem-content.yaml"))
-    unless result["outcome"] == "skill-created"
+    expected_outcome = Array(problem["existing_skills"]).empty? ? "skill-created" : "skill-updated"
+    unless result["outcome"] == expected_outcome
       error("result.yaml: invalid outcome #{result["outcome"].inspect}")
       return
     end

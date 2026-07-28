@@ -1,8 +1,10 @@
 # Build or Repair the Candidate Skill
 
-Create one complete Skill under `solution-NNN/skill/` from the sealed core problem hypothesis, solution hypothesis, and selected Skill template when `implementation_shape` is `single`. For `composite`, read and execute [03a-composite-candidate.md](03a-composite-candidate.md) instead.
+Create one complete Skill under `solution-NNN/skill/` from the sealed core problem hypothesis, solution hypothesis, lifecycle action, and selected Skill template when `implementation_shape` is `single`. For `composite`, read and execute [03a-composite-candidate.md](03a-composite-candidate.md) instead.
 
-Resolve the sealed `skill_template` ID through `02a-skill-template-catalog.md`, then use the matching file in `assets/skill-templates/` as the starting `SKILL.md`. The asset is a minimal structure, not a questionnaire:
+For `create`, start from the selected template. For `patch` or `rewrite`, first copy the complete frozen existing Skill into the candidate directory. Patch only the evidenced bounded defect when its structure remains sound. Rewrite only the parts justified by the sealed hypothesis, while preserving unrelated resources and validated behavior. Never edit the source Skill during candidate construction. For `split` or `merge`, use the composite path when independently callable responsibilities remain separate; do not force a bundle when the accepted result is genuinely one Skill.
+
+Resolve the sealed `skill_template` ID through `02a-skill-template-catalog.md`. For `create`, use the matching file in `assets/skill-templates/` as the starting `SKILL.md`; for modification, use it as a structural reference rather than overwriting validated existing content. The asset is a minimal structure, not a questionnaire:
 
 - Replace every placeholder with content justified by the sealed problem and solution.
 - Remove unused optional sections instead of filling them with generic prose.

@@ -24,6 +24,7 @@ errors << "problem template needs one top-level status" unless problem["status"]
 reject_keys(errors, problem, "problem template", %w[last_updated lifecycle readiness solution_exclusions user_diagnoses problem_hypotheses subjective_terms])
 errors << "problem template must retain baseline state" unless problem.key?("baseline")
 errors << "problem template must retain the Skill decision" unless problem.key?("skill_decision")
+errors << "problem template must distinguish creation from modification without a lifecycle object" unless problem["existing_skills"] == []
 errors << "problem template must unify planned and negative cases" unless problem.dig("acceptance", "scenarios") == []
 errors << "problem template must not retain a separate negative-trigger collection" if problem.fetch("acceptance", {}).key?("negative_trigger_cases")
 
@@ -37,6 +38,7 @@ errors << "baseline observation must carry digest-bound artifacts" unless baseli
 solution = load_yaml(skill.join("assets/solution.yaml"), errors)
 errors << "solution template must use optimized schema 0.4" unless solution["schema_version"] == "0.4"
 errors << "solution must bind problem revision and digest" unless solution.dig("problem_ref", "revision") == 1 && solution.dig("problem_ref", "sha256")
+errors << "solution must choose one lifecycle action" unless solution["lifecycle_action"] == "create"
 reject_keys(errors, solution, "solution template", %w[problem_sha256 composition_ref additional_info])
 errors << "single solution must omit composite-only state" if solution.key?("composition_sha256")
 

@@ -4,6 +4,9 @@ revision: 1
 status: "draft" # draft | awaiting-confirmation | sealed | reopened | blocked
 # Add confirmation_ref only after the user confirms the sealed semantic revision.
 
+existing_skills: []
+# Leave empty when creating a Skill. For modification, list each existing Skill root path.
+
 objective:
   outcome: "<what the user wants to become reliably true>"
   value: "<user-visible consequence or value>"
@@ -15,7 +18,7 @@ scope:
   excludes: []
 
 behavior:
-  baseline: "<observable behavior without the candidate Skill>"
+  baseline: "<observable behavior without a Skill, or with the current Skill being modified>"
   desired: "<observable behavior that should differ or remain protected>"
   dominant_gap: "<single most consequential recurring deviation, or empty for a normative contract>"
 

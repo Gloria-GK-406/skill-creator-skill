@@ -19,6 +19,8 @@ Assess three questions separately:
 2. Did the result meet the predeclared observable condition?
 3. Did it improve against or preserve the frozen baseline without damaging protected behavior?
 
+For modification, compare against the frozen existing-Skill run and explicitly check the protected nearby behavior identified during problem definition. Do not count preservation of exact prose, headings, field order, or implementation shape as a benefit unless a real consumer depends on it.
+
 A passing functional run requires activation when applicable, followed Skill behavior, met acceptance, `improved` or required `preserved` comparison, and `verdict.route: none`. A passing `negative-trigger` run records `activated: no`; use `followed: yes` when the Agent demonstrably applied the Skill's trigger boundary, or `followed: not-applicable` when non-activation means no Skill instruction was executed. It must still meet acceptance and preserve normal behavior. A failed run records the diagnostic route from `06-diagnose-and-iterate.md`; `decomposition-required` is a first-class route. Seal the completed run and write `test-run.sha256` before changing any candidate.
 
 For subjective comparison, blind the baseline and candidate mechanisms when practical and preserve the user's judgment as an artifact or external reference.

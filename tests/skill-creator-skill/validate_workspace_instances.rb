@@ -65,6 +65,7 @@ Dir.mktmpdir("creator-workspace-") do |dir|
     "revision" => 1,
     "status" => "sealed",
     "confirmation_ref" => "user-turn-001",
+    "existing_skills" => [],
     "objective" => {"outcome" => "Create lean schemas", "value" => "Reduce noise", "preferences" => []},
     "scope" => {"applies_to" => ["schema design"], "includes" => ["review"], "excludes" => []},
     "behavior" => {"baseline" => "Adds unused fields", "desired" => "Keeps consumed fields", "dominant_gap" => "Unsupported structure"},
@@ -125,6 +126,7 @@ Dir.mktmpdir("creator-workspace-") do |dir|
     "problem_ref" => {"revision" => 1, "sha256" => digest(problem_path)},
     "core_problem_hypothesis" => "The Agent treats background as fields",
     "solution_hypothesis" => "Gate fields by consumers",
+    "lifecycle_action" => "create",
     "implementation_shape" => "single",
     "skill_template" => "workflow-methodology"
   }
@@ -788,6 +790,7 @@ Dir.mktmpdir("creator-no-skill-") do |dir|
     "revision" => 1,
     "status" => "sealed",
     "confirmation_ref" => "user-turn",
+    "existing_skills" => [],
     "objective" => {"outcome" => "Preserve correct behavior", "value" => "Avoid needless instructions", "preferences" => []},
     "scope" => {"applies_to" => ["current task"], "includes" => ["decision"], "excludes" => []},
     "behavior" => {"baseline" => "Already correct", "desired" => "Remain correct", "dominant_gap" => ""},

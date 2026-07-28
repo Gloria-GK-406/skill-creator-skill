@@ -1,6 +1,6 @@
 # Skill Creator Skill
 
-A Codex plugin repository for creating, structuring, and validating reusable skills.
+A Codex plugin repository for creating, modifying, and validating reusable skills.
 
 ## Structure
 

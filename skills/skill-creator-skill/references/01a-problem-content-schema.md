@@ -23,6 +23,10 @@ Use this contract for `skill-problem-content.yaml` schema `0.6`. The file is pri
 
 Readiness is derived. Never add `readiness`, `last_updated`, constant exclusion notes, or a second lifecycle object.
 
+## Existing Skill Targets
+
+`existing_skills` is an always-present shallow list of Skill root paths. Leave it empty when creating a Skill. For modification, list the actual Skill roots whose current behavior will form the baseline. The router and baseline stage consume this list; it is not a lifecycle decision and does not imply patch, rewrite, split, or merge.
+
 ## Core Sections
 
 ### `objective`
@@ -39,7 +43,7 @@ Readiness is derived. Never add `readiness`, `last_updated`, constant exclusion 
 
 ### `behavior`
 
-- `baseline`: observable no-Skill behavior without causal speculation.
+- `baseline`: observable behavior without a Skill for creation, or with the frozen current Skill for modification, without causal speculation.
 - `desired`: observable change or preservation.
 - `dominant_gap`: one organizing deviation; use an empty string for a normative contract with no observed failure.
 
@@ -94,7 +98,7 @@ The validator decides readiness from content. A current problem cannot seal unle
 - evidence, acceptance scenarios, and criteria are nonempty and internally referenced correctly;
 - no open question remains;
 - the Skill decision is `proceed-to-solution` or `no-skill-needed` with a supported rationale;
-- corrective creation has failure evidence, while normative creation has confirmed contract value or challenge evidence;
+- a corrective intervention has failure evidence, while a normative intervention has confirmed contract value or challenge evidence;
 - `confirmation_ref` exists and the problem checksum verifies.
 
 Fix canonical content when this gate fails. Do not add a Boolean that merely claims the condition is true.

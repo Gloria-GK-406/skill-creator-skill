@@ -1,11 +1,11 @@
 ---
 name: skill-creator-skill
-description: Use when the user asks to create or generate a new reusable Skill.
+description: Use when the user asks to create or modify a reusable Skill.
 ---
 
 # Skill Creator Skill
 
-Decide whether a Skill is warranted, then create one only by separating the confirmed need from competing solution hypotheses, testing each hypothesis through an isolated candidate, and promoting only a candidate that meets the confirmed objective.
+Decide whether a new or changed Skill is warranted, then deliver one only by separating the confirmed need from competing solution hypotheses, testing each hypothesis through an isolated candidate, and promoting only a candidate that meets the confirmed objective without losing protected existing behavior.
 
 ## Route from Observable State
 
@@ -36,7 +36,8 @@ Only a solution whose `problem_ref` binds the current sealed problem revision ca
 
 - Keep problem content, solution hypotheses, candidate Skills, test evidence, and conclusions in their assigned files.
 - Do not begin a solution before the problem is confirmed, sealed, and explicitly disposed to `proceed-to-solution`.
-- Establish the no-Skill baseline before deciding whether intervention is warranted. Failure to reproduce is evidence to route, not automatic proof of either a real gap or a false claim.
+- Establish the pre-change baseline before deciding whether intervention is warranted. Use no Skill for creation and the exact current Skill for modification. Failure to reproduce is evidence to route, not automatic proof of either a real gap or a false claim.
+- When `existing_skills` is nonempty, establish the baseline with those exact Skills loaded, preserve complete snapshots, and treat unrelated validated behavior as protected by default.
 - Do not build a candidate before its solution hypothesis is sealed.
 - Do not edit sealed files silently; use the explicit revision or new-solution path. Seal current evaluation, run, solution-result, and task-result records with their required checksum sidecars.
 - Bind every test result to the exact candidate snapshot or immutable revision it evaluated.
@@ -51,5 +52,5 @@ Only a solution whose `problem_ref` binds the current sealed problem revision ca
 
 Complete through exactly one terminal path:
 
-- `skill-created`: the root `result.yaml` binds one accepted solution result and the promoted root `skill/` or `bundle/` exactly matches its accepted candidate manifest; `result.sha256` verifies.
+- `skill-created` or `skill-updated`: the root `result.yaml` binds one accepted solution result and the promoted root `skill/` or `bundle/` exactly matches its accepted candidate manifest; `result.sha256` verifies. For `skill-updated`, the authorized target is synchronized from that exact promoted artifact only after verifying it has not drifted from the frozen baseline.
 - `no-skill-needed`: the root `result.yaml` records the confirmed no-Skill disposition, and no solution, promoted root `skill/`, or promoted root `bundle/` was created for that disposition.

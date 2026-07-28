@@ -11,7 +11,7 @@ case:
 
 execution:
   mode: "fresh-subagent" # fresh-subagent | independent-session | supplied-sample
-  skill_loaded: false
+  skill_loaded: false # Set true when baselining an existing Skill before modification.
   model: ""
   tools: []
   conditions: []

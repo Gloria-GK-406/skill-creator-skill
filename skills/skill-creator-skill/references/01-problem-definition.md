@@ -8,11 +8,12 @@ Create the file from `assets/skill-problem-content.yaml`. Give each fact one aut
 
 | Information | Canonical field |
 | --- | --- |
+| Existing Skill roots, if any | `existing_skills` |
 | User outcome, value, and preferences | `objective` |
 | Applicable context, included work, and exclusions | `scope` |
 | Observed baseline, desired behavior, and dominant gap | `behavior` |
-| Frozen no-Skill evidence and limitations | `baseline` |
-| Whether creation should proceed | `skill_decision` |
+| Frozen pre-change evidence and limitations | `baseline` |
+| Whether a Skill intervention should proceed | `skill_decision` |
 | Observed or user-confirmed examples and boundaries | `evidence` |
 | Environment, safety, compatibility, and protected behavior | `constraints` |
 | Future scenarios, decision criteria, and regressions | `acceptance` |
@@ -25,13 +26,14 @@ Add optional `subjective_terms`, `user_diagnoses`, or `problem_hypotheses` colle
 Start from the user's own evidence and ask one focused group at a time:
 
 1. Establish the observable outcome and value.
-2. Ask whether the problem is repeatable, intermittent, or sample-only and obtain the smallest exact request, artifacts, context, and observed failure.
-3. Execute [01b-baseline-reproduction.md](01b-baseline-reproduction.md).
-4. Obtain the smallest contrast or boundary that resolves the highest-impact unknown, especially for subjective qualities.
-5. Clarify applicable scope, exclusions, environment, safety, compatibility, and protected nearby behavior.
-6. Separate observed behavior and user judgments from causal diagnoses.
-7. Classify the need as corrective or normative and decide whether to collect evidence, proceed, or close without a Skill.
-8. Express future coverage as acceptance scenarios and criteria; do not present a planned scenario as observed evidence.
+2. When `existing_skills` is nonempty, read each Skill and its directly referenced resources, identify its trigger, responsibility boundary, workflow, outputs, and current validations, and preserve an exact snapshot for baseline execution.
+3. Ask whether the problem is repeatable, intermittent, or sample-only and obtain the smallest exact request, artifacts, context, and observed failure.
+4. Execute [01b-baseline-reproduction.md](01b-baseline-reproduction.md).
+5. Obtain the smallest contrast or boundary that resolves the highest-impact unknown, especially for subjective qualities.
+6. Clarify applicable scope, exclusions, environment, safety, compatibility, and protected nearby behavior.
+7. Separate observed behavior and user judgments from causal diagnoses.
+8. Classify the need as corrective or normative and decide whether to collect evidence, proceed, or close without a Skill change.
+9. Express future coverage as acceptance scenarios and criteria; do not present a planned scenario as observed evidence.
 
 Do not re-ask an answered question. Integrate its answer and remove it from `open_questions`. Examples reveal a boundary but do not prove a universal prohibition without user confirmation.
 
@@ -42,7 +44,7 @@ Before confirmation:
 1. Remove placeholders, transcript fragments, obsolete questions, duplicate prose, empty optional sections, and solution content.
 2. Ensure evidence and scenario IDs are unique and all typed references resolve.
 3. Ensure the baseline references sealed digest-bound runs and states material limits.
-4. Ensure corrective creation has demonstrated failure evidence; ensure normative creation has confirmed standalone contract value or challenge evidence.
+4. Ensure a corrective intervention has demonstrated failure evidence; ensure a normative intervention has confirmed standalone contract value or challenge evidence.
 5. Ensure criteria distinguish success from merely different output, define comparisons, and protect valid nearby behavior.
 6. Set `status: awaiting-confirmation` and run `ruby scripts/validate_workspace.rb <problem-directory>`.
 

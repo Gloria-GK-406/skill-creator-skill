@@ -1,5 +1,5 @@
 schema_version: "0.4"
-outcome: "skill-created"
+outcome: "skill-created" # skill-created | skill-updated
 
 problem_ref:
   revision: 1

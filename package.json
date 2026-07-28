@@ -1,7 +1,7 @@
 {
   "name": "skill-creator-skill",
   "version": "0.1.0",
-  "description": "Codex skill for creating, structuring, and validating reusable skills.",
+  "description": "Codex skill for creating, modifying, and validating reusable skills.",
   "license": "MIT",
   "homepage": "https://github.com/Gloria-GK-406/skill-creator-skill",
   "repository": {

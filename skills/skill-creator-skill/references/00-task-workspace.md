@@ -15,7 +15,7 @@ Create or resume this task-scoped workspace inside the working project:
     │   └── run-001/
     │       ├── baseline-run.yaml
     │       ├── baseline-run.sha256
-    │       └── artifacts/               # Exact no-Skill output, logs, traces, and supplied samples.
+    │       └── artifacts/               # Exact pre-change Skill snapshot, output, logs, traces, and supplied samples.
     ├── evaluation/
     │   ├── cases.yaml
     │   ├── cases.sha256
@@ -61,6 +61,8 @@ Use the bundled templates as follows:
 - Copy `assets/no-skill-result.yaml` to the root `result.yaml` instead when the sealed disposition is `no-skill-needed`.
 
 Treat these YAML files as canonical state. Store large raw evidence in referenced files and bind each evidence artifact with SHA-256. Omit conditional fields and directories that do not apply: a single candidate carries no empty composite state, and a root run carries no component list. Do not create composite files for a single solution merely because its workflow contains multiple stages.
+
+In `skill-problem-content.yaml`, keep `existing_skills` empty for creation. For modification, list the existing Skill root paths before baseline work begins. This list identifies the objects to inspect and freeze; it does not predetermine whether the eventual solution will patch, rewrite, split, or merge them.
 
 Resolve `scripts/validate_workspace.rb` relative to this Skill's root and run it against `.skillcreator/<problem-name>` after creating the problem template and at every seal, close, or promotion boundary. The validator reports derived readiness; do not add readiness booleans to the problem file. Known 0.1–0.5 problem workspaces may return `SUPPORTED LEGACY` and remain unchanged. Reopen a legacy problem into the current contract only when new semantic work is required.
 
