@@ -83,6 +83,24 @@ Dir.mktmpdir("creator-workspace-") do |dir|
   stdout, stderr, status = run_validator(validator, task)
   abort "valid current workspace failed: #{stdout}#{stderr}" unless status.success? && stdout.include?("VALID current workspace")
 
+  problem["existing_skills"] = ["/tmp/existing-skill"]
+  baseline["execution"]["skill_loaded"] = true
+  write_yaml(baseline_path, baseline)
+  seal(baseline_path)
+  problem["baseline"]["runs"][0]["sha256"] = digest(baseline_path)
+  write_yaml(problem_path, problem)
+  seal(problem_path)
+  stdout, stderr, status = run_validator(validator, task)
+  abort "valid existing-Skill baseline failed: #{stdout}#{stderr}" unless status.success?
+
+  problem["existing_skills"] = []
+  baseline["execution"]["skill_loaded"] = false
+  write_yaml(baseline_path, baseline)
+  seal(baseline_path)
+  problem["baseline"]["runs"][0]["sha256"] = digest(baseline_path)
+  write_yaml(problem_path, problem)
+  seal(problem_path)
+
   evaluation_input = task.join("evaluation/artifacts/input.txt")
   evaluation_input.dirname.mkpath
   evaluation_input.write("design a lean schema")

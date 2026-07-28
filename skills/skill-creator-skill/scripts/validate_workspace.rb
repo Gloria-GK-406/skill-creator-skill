@@ -416,7 +416,11 @@ class WorkspaceValidator
         validate_allowed_keys(baseline, %w[schema_version status source case execution observation outcome notes], relative(path))
         error("#{relative(path)}: invalid status #{baseline["status"].inspect}") unless %w[draft sealed].include?(baseline["status"])
         error("#{relative(path)}: accepted baseline must be sealed") unless baseline["status"] == "sealed"
-        error("#{relative(path)}: candidate Skill was loaded") unless baseline.dig("execution", "skill_loaded") == false
+        expected_skill_loaded = !Array(problem["existing_skills"]).empty?
+        unless baseline.dig("execution", "skill_loaded") == expected_skill_loaded
+          mode = expected_skill_loaded ? "existing-Skill modification" : "new-Skill creation"
+          error("#{relative(path)}: skill_loaded must be #{expected_skill_loaded} for #{mode}")
+        end
         error("#{relative(path)}: baseline outcome does not match problem ref") unless baseline["outcome"] == ref["outcome"]
         error("#{relative(path)}: invalid baseline outcome") unless %w[reproduced reproducible-sample not-reproduced inconclusive blocked].include?(baseline["outcome"])
         error("#{relative(path)}: invalid source claim") unless BASELINE_CLAIMS.include?(baseline.dig("source", "claim"))
