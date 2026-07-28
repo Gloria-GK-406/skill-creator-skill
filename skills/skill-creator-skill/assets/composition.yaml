@@ -1,42 +1,25 @@
-schema_version: "0.1"
-composition_id: "<solution-id>-composition"
-revision: 1
+schema_version: "0.2"
 status: "draft" # draft | sealed
-
-problem_ref:
-  revision: 1
-  sha256: "<digest from skill-problem-content.sha256>"
-solution_id: "<solution-id>"
-
-coordinator_id: "<coordinator-component-id>"
 
 components:
   - id: "<component-id>"
     role: "coordinator" # coordinator | worker | shared-rules
     source: "generated" # generated | reused
-    source_ref: "" # Required for reused Skills; empty for generated Skills.
-    source_sha256: "" # Pin reused Skill content; generated content is pinned by candidate manifests.
-    skill_path: "bundle/skills/<component-id>/"
+# For reused content only, add source_ref and source_sha256.
     skill_template: "<stable template ID from the bundled catalog>"
     responsibility: "<one independently testable responsibility>"
-    independently_callable: true
     input_contract: []
     output_contract: []
     acceptance_contract: []
-    depends_on: []
-    evaluation_ref: "evaluation/components/<component-id>/cases.yaml"
 
 edges:
   - id: "<edge-id>"
     from: "<upstream-component-id>"
     to: "<downstream-component-id>"
     transfer_contract: []
-    evaluation_ref: "evaluation/interfaces/<edge-id>/cases.yaml"
+    invalid_transfer_behavior: "<stop or recovery behavior>"
 
 paths:
   - id: "<path-id>"
     component_sequence: ["<coordinator-component-id>", "<component-id>"]
-    purpose: "<representative or failure-bearing route through the composition>"
-    evaluation_ref: "evaluation/paths/<path-id>/cases.yaml"
-
-change_reason: "initial-decomposition"
+    purpose: "<representative or failure-bearing route>"

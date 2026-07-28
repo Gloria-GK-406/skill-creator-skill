@@ -1,11 +1,10 @@
 # Close the Task Without Creating a Skill
 
-Use this terminal path only when the sealed problem records `skill_need.disposition: no-skill-needed` and the user confirmed that disposition.
+Use this terminal path only when the sealed problem has `skill_decision.disposition: no-skill-needed`.
 
-1. Verify the problem checksum and every referenced baseline run checksum.
-2. Confirm the decision is supported by controlled no-Skill evidence and does not merely reflect an inconclusive or mismatched reproduction attempt.
-3. Copy `assets/no-skill-result.yaml` to the root `result.yaml`.
-4. Record the corrective or normative basis, baseline runs, decisive evidence, concise rationale, and concrete conditions that should trigger reconsideration.
-5. Do not create a solution directory, root `skill/`, or root `bundle/`. If one already exists from an earlier problem revision, preserve it as historical evidence but do not present it as the outcome of this revision.
+1. Verify the problem and baseline run checksums and confirm the decision is supported by controlled evidence rather than an inconclusive or mismatched attempt.
+2. Create root `result.yaml` from `assets/no-skill-result.yaml`.
+3. Bind `problem_ref` to the sealed problem and list only concrete conditions that should trigger reconsideration.
+4. Seal with `result.sha256` and run the workspace validator.
 
-Complete the task with outcome `no-skill-needed`. This is a successful decision that no intervention currently has demonstrated incremental value, not a claim that the reported behavior can never occur.
+Do not create a solution directory, root `skill/`, or root `bundle/`. This is a successful conclusion that no intervention currently has demonstrated incremental value, not a claim that the behavior can never occur.

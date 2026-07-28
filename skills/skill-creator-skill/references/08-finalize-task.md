@@ -1,13 +1,12 @@
 # Finalize the Skill Creation Task
 
-When one solution passes the agreed evaluation:
+After one solution is accepted:
 
-1. Confirm it has an accepted `result.yaml` whose run evidence includes successful root baseline comparisons and regression coverage. A composite result must additionally reference successful required component, interface, and impacted-path runs for the same complete-bundle revision.
-2. For `single`, copy its exact accepted candidate into the root `skill/` directory. For `composite`, copy the exact accepted complete bundle into the root `bundle/` directory, including its sealed composition manifest and every bound component revision.
-3. Verify the promoted files match the accepted candidate snapshot or complete-bundle file manifest.
-4. Copy `assets/task-result.yaml` to the root `result.yaml`, keep `outcome: skill-created`, and record the artifact shape, problem revision, all attempted solutions, selected solution, acceptance evidence, final file manifest, component manifests when applicable, known limits, and remaining uncertainty.
-5. Mark the task complete only after every promoted Skill passes structural validation and the promoted artifact passes the agreed behavioral, interface, path, and root regression tests applicable to its shape.
+1. Verify its `result.yaml` and checksum, its cited passing runs, and one consistent accepted candidate revision and manifest.
+2. Copy that exact single candidate to root `skill/`, or the exact composite bundle to root `bundle/`.
+3. Verify every promoted file against the accepted complete manifest and reject any undeclared extra file.
+4. Create root `result.yaml` from `assets/task-result.yaml`.
+5. Record each attempted solution's terminal result by path and digest, identify the one accepted solution and its solution digest, and bind the promoted artifact to one accepted passing root run plus its exact manifest. Add `composition_sha256` only for composite output.
+6. Record only material known limits and remaining uncertainty, seal with `result.sha256`, then run the workspace validator.
 
-Treat the root `skill/` or `bundle/` as the final promoted artifact. Do not edit it independently of the accepted solution; start another tested candidate revision or solution if further changes are needed.
-
-Confirm that the sealed problem contains no solution design, every test result identifies the exact candidate and component set it evaluated, every closed solution has a terminal result, the root result selects one accepted solution, and the promoted Skill or bundle exactly matches the accepted candidate.
+The validator must establish that the selected attempt is accepted, the source run belongs to it, the result and run agree on one candidate manifest, and the promoted files match that manifest. Do not edit the promoted artifact independently; further changes require another tested revision or solution.

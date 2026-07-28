@@ -1,41 +1,38 @@
 # Build a Composite Candidate
 
-Use this stage only when `solution.yaml` has `implementation_shape: composite`. During solution definition, execute **Seal the Composition** before sealing `solution.yaml`; after both files are sealed, execute **Build the Bundle**. A composite solution is a coordinator plus independently callable component Skills; it is not a folder split made only to shorten files.
+Use this stage only for `implementation_shape: composite`. A composite candidate is one coordinator plus independently callable component Skills, not a folder split made only to shorten files.
 
 ## Seal the Composition
 
-Create `composition.yaml` from `assets/composition.yaml` before sealing the solution:
+Create `composition.yaml` from the bundled asset before sealing `solution.yaml`:
 
-- define exactly one coordinator;
-- give every component one responsibility, explicit input/output contracts, independent acceptance, and an evaluation path;
-- include generated, reused, and shared-rules Skills only when each is independently callable from its declared contract;
-- pin every reused Skill to an exact source reference and digest; generated content is pinned later by candidate manifests;
-- define every inter-component transfer as a typed edge;
-- keep root user acceptance out of component contracts;
-- reject dependency cycles unless the workflow explicitly models a bounded loop with a stopping condition.
+- define exactly one component with `role: coordinator`;
+- give every component one responsibility plus nonempty input, output, and acceptance contracts;
+- use `source: generated` without source fields, or `source: reused` with an exact `source_ref` and `source_sha256`;
+- define every transfer as an edge with a contract and explicit invalid-transfer stop or recovery behavior;
+- define representative multi-component paths as ordered component sequences;
+- keep root user acceptance in the root evaluation, not in component contracts;
+- reject cycles. A bounded iterative process belongs inside an independently terminating component, not in the composition graph.
 
-Set the manifest to `sealed`, write `composition.sha256`, and stop editing it. Adding or removing a component, changing a responsibility boundary, changing an edge contract, or changing the main control-flow topology requires closing this solution and creating a successor with a new composition revision.
+Component Skill paths and scoped evaluation paths are derived from component, edge, and path IDs. Do not persist duplicate path fields, coordinator IDs, dependency lists, or “independently callable” booleans.
+
+A reused `source_ref` is either an absolute filesystem path or a problem-workspace-relative path. For a file, `source_sha256` is that file's digest. For a directory, it is the SHA-256 of the canonical manifest formed by sorting every regular file by relative path and concatenating `<file-sha256><two spaces><relative-path><newline>`. Symbolic links are invalid. The validator resolves the source and verifies this digest; a plausible-looking hash alone is not a pin.
+
+Set `status: sealed`, write `composition.sha256`, and stop editing. Add that digest to the composite `solution.yaml`. Any change to component membership, responsibilities, edge contracts, or main topology requires a successor solution.
 
 ## Build the Bundle
 
-Create the candidate under:
+Build under the fixed layout:
 
 ```text
 solution-NNN/
 ├── composition.yaml
 ├── composition.sha256
-├── bundle/
-│   └── skills/
-│       ├── <coordinator-id>/
-│       └── <component-id>/
-├── component-revisions/
-│   └── <component-id>/revision-NNN/
-└── candidate-revisions/
-    └── revision-NNN/                    # Immutable snapshot of the complete bundle.
+├── bundle/skills/<component-id>/
+├── component-revisions/<component-id>/revision-NNN/
+└── candidate-revisions/revision-NNN/
 ```
 
-Use the solution's primary template for the coordinator. Resolve each component's template from the sealed composition manifest. Keep routing, stage order, input/output selection, and completion gates in the coordinator; keep the independently executable method inside the component Skill. Do not duplicate the same operating instructions in both.
+Use the solution's primary template for the coordinator and each component's declared template for that component. Keep routing, stage order, and completion gates in the coordinator; keep independently executable methods in components. Do not duplicate operating instructions.
 
-Every component change creates an immutable component revision and a new immutable complete-bundle candidate revision. Record a manifest for the entire bundle and for each component. A local component test may execute one component with frozen boundary artifacts, but it must still identify the complete bundle revision from which that component came.
-
-Validate every Skill structurally, validate all declared paths and component IDs against `composition.yaml`, and return to the router. Component and interface suites are created only through `04a-composite-evaluation.md`.
+Every component edit creates a new immutable component revision and complete-bundle revision. Manifest every file in both scopes. In each run, `candidate.component_revisions` contains exactly one entry per composition component: `id`, positive `revision`, fixed `snapshot_path: skills/<component-id>/`, and a complete component-local `file_manifest`. Every component manifest must be an exact subset of the complete bundle manifest. Validate each Skill and the composition before routing to evaluation.

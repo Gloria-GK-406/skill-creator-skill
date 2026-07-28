@@ -14,131 +14,104 @@ rescue StandardError => e
   {}
 end
 
-baseline_asset = skill.join("assets/baseline-run.yaml")
-errors << "missing baseline run asset" unless baseline_asset.file?
-if baseline_asset.file?
-  baseline_run = load_yaml(baseline_asset, errors)
-  errors << "baseline template must default to no Skill loaded" unless baseline_run.dig("execution", "skill_loaded") == false
+def reject_keys(errors, object, label, keys)
+  keys.each { |key| errors << "#{label} retains unsupported #{key}" if object.key?(key) }
 end
 
 problem = load_yaml(skill.join("assets/skill-problem-content.yaml"), errors)
-readiness = problem.fetch("readiness", {})
-baseline = problem.fetch("baseline_reproduction", {})
-skill_need = problem.fetch("skill_need", {})
-errors << "missing readiness.baseline_is_established" unless readiness.key?("baseline_is_established")
-errors << "legacy readiness.baseline_is_reproducible is still present" if readiness.key?("baseline_is_reproducible")
-errors << "missing readiness.skill_need_is_resolved" unless readiness.key?("skill_need_is_resolved")
-errors << "missing baseline_reproduction record" if baseline.empty?
-errors << "baseline status must begin as not-attempted" unless baseline["status"] == "not-attempted"
-errors << "missing skill_need decision" if skill_need.empty?
-errors << "skill need basis must begin unclassified" unless skill_need["basis"] == "unclassified"
-errors << "skill need disposition must begin undecided" unless skill_need["disposition"] == "undecided"
+errors << "problem template must use optimized schema 0.6" unless problem["schema_version"] == "0.6"
+errors << "problem template needs one top-level status" unless problem["status"] == "draft"
+reject_keys(errors, problem, "problem template", %w[last_updated lifecycle readiness solution_exclusions user_diagnoses problem_hypotheses subjective_terms])
+errors << "problem template must retain baseline state" unless problem.key?("baseline")
+errors << "problem template must retain the Skill decision" unless problem.key?("skill_decision")
+errors << "problem template must unify planned and negative cases" unless problem.dig("acceptance", "scenarios") == []
+errors << "problem template must not retain a separate negative-trigger collection" if problem.fetch("acceptance", {}).key?("negative_trigger_cases")
 
-router = skill.join("SKILL.md").read
-errors << "router does not expose baseline reproduction instructions" unless router.include?("01b-baseline-reproduction.md")
-errors << "router does not intercept legacy sealed problems without a baseline decision" unless router.match?(/sealed problem.*baseline_is_established/i)
-errors << "router does not route no-skill-needed" unless router.include?("09-close-without-skill.md")
-errors << "router completion does not allow no-skill-needed" unless router.match?(/no-skill-needed/i)
-
-baseline_reference = skill.join("references/01b-baseline-reproduction.md")
-if baseline_reference.file?
-  text = baseline_reference.read
-  errors << "baseline stage does not ask whether the failure is reproducible" unless text.match?(/reproducib/i)
-  errors << "baseline stage does not forbid loading the candidate Skill" unless text.match?(/without (?:the )?candidate Skill|do not load (?:a |the )?candidate Skill|no candidate Skill loaded/i)
-  errors << "baseline stage does not require an independent execution context" unless text.match?(/fresh subagent|independent session/i)
-  errors << "baseline stage does not distinguish corrective and normative needs" unless text.include?("corrective") && text.include?("normative")
-  errors << "baseline stage does not route insufficient evidence" unless text.include?("collect-more-evidence") && text.include?("no-skill-needed")
-end
-
-no_skill_asset = skill.join("assets/no-skill-result.yaml")
-errors << "missing no-skill result asset" unless no_skill_asset.file?
-if no_skill_asset.file?
-  no_skill_result = load_yaml(no_skill_asset, errors)
-  errors << "no-skill result has wrong outcome" unless no_skill_result["outcome"] == "no-skill-needed"
-end
-
-no_skill_reference = skill.join("references/09-close-without-skill.md")
-errors << "missing no-skill close stage" unless no_skill_reference.file?
-
-skill_result = load_yaml(skill.join("assets/task-result.yaml"), errors)
-errors << "created-Skill result has no explicit outcome" unless skill_result["outcome"] == "skill-created"
-
-solution_reference = skill.join("references/02-solution-hypothesis.md").read
-errors << "solution stage does not require proceed-to-solution" unless solution_reference.include?("proceed-to-solution")
+baseline = load_yaml(skill.join("assets/baseline-run.yaml"), errors)
+errors << "baseline template must use optimized schema 0.2" unless baseline["schema_version"] == "0.2"
+errors << "baseline template must default to draft" unless baseline["status"] == "draft"
+errors << "baseline template must default to no Skill loaded" unless baseline.dig("execution", "skill_loaded") == false
+reject_keys(errors, baseline, "baseline template", %w[run_id started_at completed_at assessment evidence_manifest])
+errors << "baseline observation must carry digest-bound artifacts" unless baseline.dig("observation", "artifacts", 0)&.key?("sha256")
 
 solution = load_yaml(skill.join("assets/solution.yaml"), errors)
-errors << "solution does not declare an implementation shape" unless solution["implementation_shape"] == "single"
-errors << "solution does not reserve a conditional composition reference" unless solution.key?("composition_ref")
-
-composition_asset = skill.join("assets/composition.yaml")
-errors << "missing composition asset" unless composition_asset.file?
-if composition_asset.file?
-  composition = load_yaml(composition_asset, errors)
-  errors << "composition does not identify one coordinator" unless composition.key?("coordinator_id")
-  errors << "composition does not define components" unless composition.key?("components")
-  errors << "composition does not define edges" unless composition.key?("edges")
-  errors << "composition does not define impacted paths" unless composition.key?("paths")
-  component = composition.fetch("components", []).first || {}
-  errors << "composition components do not declare independent callability" unless component.key?("independently_callable")
-  errors << "composition cannot pin reused Skill content" unless component.key?("source_ref") && component.key?("source_sha256")
-end
-
-component_evaluation_asset = skill.join("assets/component-evaluation-cases.yaml")
-errors << "missing component evaluation asset" unless component_evaluation_asset.file?
-if component_evaluation_asset.file?
-  component_evaluation = load_yaml(component_evaluation_asset, errors)
-  errors << "component evaluation does not declare component scope" unless component_evaluation["suite_scope"] == "component"
-  errors << "component evaluation does not bind a component" unless component_evaluation.key?("component_ref")
-end
+errors << "solution template must use optimized schema 0.4" unless solution["schema_version"] == "0.4"
+errors << "solution must bind problem revision and digest" unless solution.dig("problem_ref", "revision") == 1 && solution.dig("problem_ref", "sha256")
+reject_keys(errors, solution, "solution template", %w[problem_sha256 composition_ref additional_info])
+errors << "single solution must omit composite-only state" if solution.key?("composition_sha256")
 
 evaluation = load_yaml(skill.join("assets/evaluation-cases.yaml"), errors)
+errors << "evaluation template must use optimized schema 0.3" unless evaluation["schema_version"] == "0.3"
+reject_keys(errors, evaluation, "evaluation template", %w[suite_id last_updated change_reason])
 evaluation_case = evaluation.fetch("cases", []).first || {}
-errors << "evaluation cases do not bind baseline evidence" unless evaluation_case.key?("baseline_refs")
-errors << "evaluation cases do not define an improvement comparison" unless evaluation_case.key?("comparison_condition")
+errors << "evaluation case lacks observable pass condition" unless evaluation_case.key?("observable_pass_condition")
+errors << "evaluation case lacks comparison condition" unless evaluation_case.key?("comparison_condition")
+provided = evaluation_case.fetch("provided_artifacts", []).first || {}
+errors << "evaluation artifacts are not digest-bound" unless provided.key?("path") && provided.key?("sha256")
+
+component_evaluation = load_yaml(skill.join("assets/component-evaluation-cases.yaml"), errors)
+errors << "component evaluation template must use optimized schema 0.2" unless component_evaluation["schema_version"] == "0.2"
+errors << "component evaluation must use one scope" unless component_evaluation["scope"] == "component"
+errors << "component evaluation must use one target_ref" unless component_evaluation["target_ref"] == "<component-id>"
+reject_keys(errors, component_evaluation, "component evaluation", %w[suite_id suite_scope last_updated component_ref edge_id path_id change_reason])
+
+composition = load_yaml(skill.join("assets/composition.yaml"), errors)
+errors << "composition template must use optimized schema 0.2" unless composition["schema_version"] == "0.2"
+reject_keys(errors, composition, "composition template", %w[composition_id revision problem_ref solution_id coordinator_id change_reason])
+component = composition.fetch("components", []).first || {}
+errors << "composition needs coordinator role as its only coordinator source" unless component["role"] == "coordinator"
+reject_keys(errors, component, "composition component", %w[independently_callable skill_path depends_on evaluation_ref source_ref source_sha256])
+edge = composition.fetch("edges", []).first || {}
+errors << "edge must state invalid transfer behavior" unless edge.key?("invalid_transfer_behavior")
+errors << "edge evaluation path must be derived" if edge.key?("evaluation_ref")
+path = composition.fetch("paths", []).first || {}
+errors << "path evaluation path must be derived" if path.key?("evaluation_ref")
 
 run = load_yaml(skill.join("assets/test-run.yaml"), errors)
-observations = run.fetch("observations", {})
-errors << "test run does not record Skill execution separately" unless observations.key?("skill_execution")
-errors << "test run does not record acceptance separately" unless run.key?("acceptance_assessment")
-errors << "test run does not record baseline comparison" unless run.key?("baseline_comparison")
-errors << "test run cannot identify root, component, interface, or path scope" unless run.key?("run_scope")
-errors << "test run cannot bind a composite manifest" unless run.fetch("candidate", {}).key?("composition_ref")
-errors << "test run cannot bind exact component revisions" unless run.fetch("candidate", {}).key?("components")
-errors << "test run cannot identify the evaluated component or edge" unless run.fetch("evaluation_case", {}).key?("target_ref")
-
-test_reference = skill.join("references/05-test-candidate.md").read
-errors << "candidate test does not require a fresh subagent" unless test_reference.match?(/fresh subagent/i)
-errors << "candidate test does not require baseline comparison" unless test_reference.match?(/baseline/i)
-errors << "candidate test does not define component-local iteration" unless test_reference.match?(/component/i) && test_reference.match?(/local/i)
-errors << "candidate test does not require interface and impacted-path regression" unless test_reference.match?(/interface/i) && test_reference.match?(/impacted path/i)
-errors << "candidate test does not require final root regression" unless test_reference.match?(/root evaluation|root regression/i)
-
-diagnosis = skill.join("references/06-diagnose-and-iterate.md").read
-errors << "diagnosis does not separate Skill following from baseline improvement" unless diagnosis.match?(/followed the candidate Skill/i) && diagnosis.match?(/baseline/i)
-errors << "diagnosis does not route decomposition as a non-rejection transition" unless diagnosis.include?("decomposition-required") && diagnosis.include?("superseded")
-errors << "diagnosis does not distinguish component, orchestration, and composition failures" unless diagnosis.include?("component-implementation") && diagnosis.include?("orchestration") && diagnosis.include?("composition-architecture")
+errors << "test-run template must use optimized schema 0.4" unless run["schema_version"] == "0.4"
+errors << "test run must default to draft" unless run["status"] == "draft"
+errors << "test run must identify one scope" unless run["scope"] == "root"
+reject_keys(errors, run, "test-run template", %w[run_id run_scope started_at completed_at problem_ref evaluation_case acceptance_assessment baseline_comparison])
+candidate = run.fetch("candidate", {})
+errors << "candidate manifest missing" unless candidate.fetch("file_manifest", []).first&.key?("sha256")
+reject_keys(errors, candidate, "single candidate", %w[shape composition_ref components])
+errors << "test run must bind a complete evaluation snapshot" unless run.dig("evaluation", "snapshot", "path") && run.dig("evaluation", "snapshot", "sha256")
+artifact = run.dig("observation", "artifacts", 0) || {}
+errors << "test output artifact is not digest-bound" unless artifact.key?("path") && artifact.key?("sha256")
+errors << "test run must separate Skill execution" unless run.dig("assessment", "skill_execution")
+errors << "test run must separate acceptance" unless run.dig("assessment", "acceptance")
+errors << "test run must separate baseline comparison" unless run.dig("assessment", "comparison")
+errors << "test run cannot route decomposition" unless run.dig("verdict", "route") == "none" && skill.join("assets/test-run.yaml").read.include?("decomposition-required")
 
 solution_result = load_yaml(skill.join("assets/solution-result.yaml"), errors)
-errors << "solution result cannot seal a superseded solution" unless solution_result.dig("transition", "reason") == "none"
-errors << "solution result cannot identify a successor solution" unless solution_result.dig("transition", "successor_solution_id") == ""
-run_refs_by_scope = solution_result.dig("tested_candidate", "run_refs_by_scope") || {}
-errors << "solution result does not separate root and scoped evidence" unless %w[root component interface path].all? { |scope| run_refs_by_scope.key?(scope) }
+errors << "solution result must use optimized schema 0.4" unless solution_result["schema_version"] == "0.4"
+reject_keys(errors, solution_result, "solution result", %w[closed_at problem_ref lifecycle evidence_refs])
+run_ref = solution_result.dig("tested_candidate", "runs", "root", 0) || {}
+errors << "solution result run refs need path and digest" unless run_ref.key?("path") && run_ref.key?("sha256")
+errors << "solution result must not duplicate baseline comparison refs" if solution_result.dig("tested_candidate", "baseline_comparison_refs")
+errors << "non-superseded result must omit transition" if solution_result.key?("transition")
 
 task_result = load_yaml(skill.join("assets/task-result.yaml"), errors)
-final_artifact = task_result.fetch("final_artifact", {})
-errors << "task result cannot promote either one Skill or a bundle" unless final_artifact["shape"] == "single"
-errors << "task result cannot record promoted components" unless final_artifact.key?("components")
-accepted_scoped = task_result.dig("selected_solution", "accepted_scoped_run_refs") || {}
-errors << "task result does not preserve accepted scoped runs" unless %w[component interface path].all? { |scope| accepted_scoped.key?(scope) }
+errors << "task result must use optimized schema 0.4" unless task_result["schema_version"] == "0.4"
+reject_keys(errors, task_result, "task result", %w[problem_id completed_at selected_solution acceptance_evidence lifecycle])
+attempt_ref = task_result.dig("attempts", 0, "result") || {}
+errors << "task attempt result needs path and digest" unless attempt_ref.key?("path") && attempt_ref.key?("sha256")
+errors << "final artifact needs source digest" unless task_result.dig("artifact", "source", "sha256")
+
+no_skill = load_yaml(skill.join("assets/no-skill-result.yaml"), errors)
+errors << "no-Skill result must use optimized schema 0.2" unless no_skill["schema_version"] == "0.2"
+reject_keys(errors, no_skill, "no-Skill result", %w[problem_id completed_at decision lifecycle])
+errors << "no-Skill result must keep reconsider conditions" unless no_skill.key?("reconsider_when")
 
 router = skill.join("SKILL.md").read
-errors << "router does not expose composite-candidate instructions" unless router.include?("03a-composite-candidate.md")
-errors << "router does not expose composite-evaluation instructions" unless router.include?("04a-composite-evaluation.md")
-errors << "missing composite-candidate stage" unless skill.join("references/03a-composite-candidate.md").file?
-errors << "missing composite-evaluation stage" unless skill.join("references/04a-composite-evaluation.md").file?
+errors << "router does not derive problem readiness" unless router.include?("validate_workspace.rb") && router.match?(/derived readiness/i)
+errors << "router does not recognize legacy workspaces" unless router.match?(/supported legacy/i)
+
+validator = skill.join("scripts/validate_workspace.rb")
+errors << "missing workspace instance validator" unless validator.file?
 
 if errors.empty?
-  puts "PASS baseline and candidate-test workflow contract"
+  puts "PASS optimized Creator schema contract"
 else
   warn errors.join("\n")
   exit 1

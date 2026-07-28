@@ -1,0 +1,60 @@
+verdict: approved
+challenge_dispositions: []
+review_scope:
+  kind: change
+  baseline: 2f8748d32af79379ed044f1498723ce11347bdc5
+  change_set: complete current uncommitted task worktree after change-final-rereview-2 remediation
+prior_finding_dispositions:
+  - id: RF-001
+    disposition: resolved
+    evidence:
+      - "Accepted root and composite results now require passing exact-snapshot evidence for every authoritative ready case."
+  - id: RF-002
+    disposition: resolved
+    evidence:
+      - "Reused source references are resolved and verified against exact file or canonical complete-directory digests; missing and wrong-digest reproductions are rejected."
+  - id: RF-003
+    disposition: resolved
+    evidence:
+      - "Preserved suites used by runs are validated for supported schema, ready status, revision identity, binding, checksum, and case content."
+  - id: RF-004
+    disposition: resolved
+    evidence:
+      - "Terminal single/composite conditions and assessment/verdict evidence references are enforced."
+  - id: FF-002
+    disposition: resolved
+    evidence:
+      - "result.attempts[] now has mapping and allowed-key validation; the injected readiness field is rejected."
+  - id: FF-001R
+    disposition: resolved
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:695-714 establishes mapping shape and allowed keys for all seven current-run top-level nested sections before traversal."
+      - "tests/skill-creator-skill/validate_workspace_instances.rb:202-213 exercises all seven scalar-section counterexamples and requires actionable, stack-free rejection."
+      - "The digest-consistent candidate-scalar reproduction now exits nonzero with `candidate: expected mapping` and no TypeError or Ruby stack trace."
+  - id: FF-001R2
+    disposition: resolved
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:715-719 now requires evaluation.snapshot to be a mapping before use and validates its allowed keys."
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:984-990 includes evaluation.snapshot in the downstream accepted-run malformed guard before the three-level dig at line 999."
+      - "tests/skill-creator-skill/validate_workspace_instances.rb:214-225 adds the scalar-snapshot regression."
+      - "Fresh replay of the original digest-consistent snapshot counterexample now reports `evaluation.snapshot: expected mapping` and `malformed run sections evaluation.snapshot`, exits nonzero, and emits no TypeError or stack trace."
+blocking_findings: []
+non_blocking_findings:
+  - id: FR3-N001
+    summary: The focused current-run mapping audit found no remaining unsafe nested mapping traversal in the accepted run path.
+    evidence:
+      - "Top-level solution_ref, candidate, evaluation, environment, observation, assessment, and verdict are guarded."
+      - "evaluation.snapshot and the three assessment subsections are separately guarded before deeper traversal."
+      - "Manifest entries and reference mappings are consumed by verify_manifest/verify_ref, which return actionable errors for non-mapping inputs."
+      - "Composite component revision entries are checked through unique_ids and mapping guards before field use."
+  - id: FR3-N002
+    summary: Fresh focused tests and syntax checks pass on the approved change.
+    evidence:
+      - "ruby tests/skill-creator-skill/validate_workflow_contract.rb: PASS optimized Creator schema contract"
+      - "ruby tests/skill-creator-skill/validate_workspace_instances.rb: PASS current and legacy workspace validation"
+      - "ruby -c skills/skill-creator-skill/scripts/validate_workspace.rb: Syntax OK"
+      - "ruby -c tests/skill-creator-skill/validate_workspace_instances.rb: Syntax OK"
+      - "git diff --check: no errors"
+  - id: FR3-N003
+    summary: Completion verification must still replace the stale earlier forward-test evidence and should exercise a complete composite root promotion when practical.
+    disposition: Review approval does not replace the configured verification gate.

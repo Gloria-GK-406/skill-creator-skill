@@ -1,16 +1,16 @@
 # Close a Solution
 
-Write `solution-NNN/result.yaml` when the solution is accepted, rejected, superseded, or no longer testable. Reference the sealed solution, tested candidate or complete-bundle revision, evaluation evidence, failure class, conclusion, preserved findings, and lessons for any next solution.
+Create `solution-NNN/result.yaml` from the bundled asset when the route is terminal.
 
-Accept a single solution only when all required root cases show the intended Skill execution, meet their acceptance conditions, satisfy the predeclared baseline comparison as improvement or required preservation, and pass regression coverage. Accept a composite solution only when required component and interface suites pass, impacted path suites pass, and the same complete-bundle revision passes the entire root suite. Record the supporting candidate run and baseline comparison refs. Do not accept from a candidate-only or component-only output with no verified root baseline.
+Bind `solution_ref.sha256`, the exact tested candidate revision and complete manifest, and every supporting run by path and SHA-256. Group run refs under their actual `root`, `component`, `interface`, or `path` scope. An accepted result requires a passing root run owned by this solution for every case in the authoritative ready root suite, all on one candidate revision and manifest. A composite accepted result also binds the composition digest and exact component revisions and cites a passing matching-snapshot run for every case in each required generated-component, interface, and path suite on that same complete-bundle revision.
 
-Use `superseded` rather than `rejected` when evidence preserves the core route but requires a new implementation boundary:
+Record a concise conclusion, preserved findings, lessons, and known limits. Do not duplicate per-run assessments.
 
-- `decomposition-required`: a single candidate must become a coordinator plus independently callable components;
-- `composition-revision-required`: a composite candidate needs different component membership, responsibility boundaries, edge contracts, or main topology.
+Use `superseded` when the core route remains plausible but its implementation boundary must change:
 
-Record the transition reason, evidence, and next zero-padded solution ID. A superseded solution is terminal and immutable; its successor may reuse preserved findings but must create and seal its own solution and, when composite, its own composition manifest.
+- `decomposition-required` turns a single candidate into a coordinator plus independently callable components;
+- `composition-revision-required` changes component membership, responsibility boundaries, edge contracts, or main topology.
 
-After writing the result, treat the solution directory as closed and do not modify its hypothesis, candidate, results, or conclusion. The closed state is recorded in `result.yaml`; do not rewrite the sealed `solution.yaml`. A new hypothesis requires a new solution directory.
+Only a superseded result adds `transition` with `reason`, `successor_solution_id`, and digest-bound evidence refs. Other verdicts omit it.
 
-Return to the router. An accepted solution proceeds to finalization; a rejected or superseded solution proceeds to the recorded successor unless the problem itself must be reopened.
+Seal the result with `result.sha256`. The closed solution directory is immutable; do not rewrite `solution.yaml`, candidate revisions, evaluations, runs, or the conclusion. Return to the router for final promotion, a successor solution, or problem reopening.

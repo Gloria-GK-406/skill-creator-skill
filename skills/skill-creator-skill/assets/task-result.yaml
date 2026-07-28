@@ -1,42 +1,31 @@
-schema_version: "0.3"
-problem_id: "<problem-id>"
-completed_at: "<ISO-8601 timestamp>"
+schema_version: "0.4"
 outcome: "skill-created"
 
 problem_ref:
   revision: 1
-  sha256: ""
+  sha256: "<verified skill-problem-content.yaml digest>"
 
 attempts:
   - solution_id: "solution-001"
-    verdict: "<accepted, rejected, inconclusive, or superseded>"
-    result_ref: "solution-001/result.yaml"
+    verdict: "accepted" # accepted | rejected | inconclusive | superseded
+    result:
+      path: "solution-001/result.yaml"
+      sha256: "<verified solution result digest>"
 
-selected_solution:
-  solution_id: ""
-  solution_sha256: ""
-  accepted_run_refs: []
-  accepted_scoped_run_refs:
-    component: []
-    interface: []
-    path: []
+accepted_solution:
+  solution_id: "solution-001"
+  solution_sha256: "<verified solution.yaml digest>"
 
-final_artifact:
+artifact:
   shape: "single" # single | composite
   path: "skill/"
-  source_candidate_ref: ""
-  composition_ref:
-    path: ""
-    sha256: ""
+  source:
+    path: "solution-001/results/run-001/test-run.yaml"
+    sha256: "<verified accepted run digest>"
   file_manifest:
     - path: "SKILL.md"
       sha256: "<file digest>"
-  components: []
+# For composite only, add composition_sha256.
 
-acceptance_evidence: []
 known_limits: []
 remaining_uncertainty: []
-
-lifecycle:
-  status: "complete" # complete | blocked
-  note: "The promoted Skill or bundle must exactly match the accepted candidate manifest."

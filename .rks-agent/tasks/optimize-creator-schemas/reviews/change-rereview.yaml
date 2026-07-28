@@ -1,0 +1,108 @@
+verdict: changes-required
+challenge_dispositions: []
+review_scope:
+  kind: change
+  baseline: 2f8748d32af79379ed044f1498723ce11347bdc5
+  change_set: complete uncommitted task worktree
+prior_finding_dispositions:
+  - id: BF-001
+    disposition: resolved
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:283-285 now derives readiness for both awaiting-confirmation and sealed problems."
+      - "tests/skill-creator-skill/validate_workspace_instances.rb:622-632 rejects the untouched incomplete template at awaiting-confirmation."
+  - id: BF-002
+    disposition: resolved
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:127-159 compares complete manifests with every regular file and rejects symbolic links."
+      - "Candidate and promoted roots request complete validation at lines 670 and 927, with extra-file tests at tests/skill-creator-skill/validate_workspace_instances.rb:202-214."
+  - id: BF-003
+    disposition: resolved
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:812-827 confines cited runs to the closing solution results directory, checks solution ownership, and checks the scope group."
+      - "tests/skill-creator-skill/validate_workspace_instances.rb:226-244 covers an out-of-solution run reference."
+  - id: BF-004
+    disposition: partially-resolved
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:722-754 now checks one component revision and complete local manifest per composition component."
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:849-880 now requires a passing run for each generated-component, edge, and path target."
+      - "The remaining acceptance-coverage and reused-source defects are recorded as RF-001 and RF-002 below."
+  - id: BF-005
+    disposition: partially-resolved
+    evidence:
+      - "Current problem, evaluation, solution, composition, scoped suite, run, verdict, route, and assessment enum checks were added, and evaluation_case_declared? requires ready status."
+      - "The remaining preserved-suite and nested shape-condition defects are recorded as RF-003 and RF-004 below."
+blocking_findings:
+  - id: RF-001
+    summary: Accepted solutions can omit ready evaluation cases while still being declared complete.
+    requirements:
+      - RQ-003
+      - RQ-005
+      - RQ-007
+      - SC-2
+      - SC-4
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:832-837 requires only a nonempty root run list; it never compares cited evaluation snapshots with every case in the ready root suite."
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:861-879 requires one passing run per composite target, not one passing run per case in each required scoped suite."
+      - "references/06-diagnose-and-iterate.md:17 still says the entire root suite must pass, while references/07-close-solution.md:5 was weakened from all required root cases to merely passing root runs."
+      - "Fresh counterexample: copy the forward-test terminal workspace, retain only run-001 in solution-002/result.yaml, update the solution-result and root-result checksums, and validation returns `VALID current workspace schema_version 0.6` although eval-002 and eval-003 are uncited."
+    impact: A representative pass can promote a candidate without its negative-trigger, regression, or holdout cases, so root acceptance authority and the preserved evaluation lifecycle are not enforceable.
+    required_change: At accepted solution closure, require exactly one or otherwise explicitly sufficient passing run for every case in the applicable ready root suite and every required scoped suite, using the immutable case snapshots and target identity; add omitted-case negative tests for both single and composite acceptance.
+  - id: RF-002
+    summary: Reused component source pins are syntactic strings rather than verified content bindings.
+    requirements:
+      - RQ-004
+      - RQ-005
+      - AC-004
+      - SC-3
+      - SC-4
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:527-530 checks only that source_ref is nonempty and source_sha256 looks like 64 hex characters; it never resolves the source or verifies the digest."
+      - "Fresh counterexample: add a sealed composite solution whose reused worker has source_ref `/definitely/missing/SKILL.md` and source_sha256 of 64 zeroes; with otherwise valid topology, the validator returns `VALID current workspace schema_version 0.6`."
+    impact: The composition's reusable component pinning can name nonexistent or different content, defeating the sole source of truth promised by the optimized composite schema.
+    required_change: Define the supported source_ref address space, resolve it deterministically, verify source_sha256 against that exact file or complete directory manifest, and add missing-source and digest-mismatch tests.
+  - id: RF-003
+    summary: Preserved ready evaluation suites are trusted without validating their schema, revision, problem or solution binding, scope, or target.
+    requirements:
+      - RQ-002
+      - RQ-005
+      - RQ-006
+      - SC-2
+      - SC-4
+      - SC-5
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:757-775 scans revision directories but checks only status, checksum, and case equality; root and scoped revision files are not passed through their current suite validators."
+      - "Fresh counterexample: mark the current root suite superseded, set evaluation/revisions/revision-001/cases.yaml to revision `banana` with a nonexistent problem revision and zero digest, reseal both files, and validation returns `VALID current workspace schema_version 0.6` using that preserved suite for the accepted runs."
+    impact: A malformed or unrelated preserved suite can authorize current acceptance, so BF-005's ready-suite requirement and historical audit trace are not actually enforced.
+    required_change: Validate every preserved suite used by a run against its supported schema, positive revision, directory revision identity, known problem or exact solution/composition binding, scope and target, ready status, and checksum; add malformed-preserved-suite and draft-only negative tests.
+  - id: RF-004
+    summary: Terminal nested shape conditions are not validated, and assessment evidence references need not resolve to digest-bound artifacts.
+    requirements:
+      - RQ-001
+      - RQ-002
+      - RQ-005
+      - SC-1
+      - SC-2
+      - SC-4
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:788 validates only top-level solution-result keys; a single accepted result containing composite-only tested_candidate.composition_sha256 and component_revisions is accepted."
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:896-946 does not validate nested artifact keys or require/verify artifact.composition_sha256 for composite output; a single task result with a bogus composite-only composition_sha256 is accepted."
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:680 verifies observation artifacts, but lines 690-710 never require assessment or verdict evidence_refs to name those manifested artifacts. A fresh forward-workspace copy with nonexistent acceptance and verdict evidence refs validates successfully after its enclosing digests are updated."
+    impact: Shape-inapplicable state can re-enter supposedly lean records, composite promotion identity can be incomplete, and assessment claims can cite evidence that does not exist despite a valid run checksum.
+    required_change: Validate nested allowed and required keys plus single/composite conditions for solution and task results, verify composite promotion composition identity, and require every assessment and verdict evidence ref to resolve to one declared digest-bound observation artifact or an explicitly typed external reference.
+non_blocking_findings:
+  - id: RN-001
+    summary: The focused implementation checks pass, but they do not cover the accepted-case completeness, reused-source, preserved-suite, terminal-shape, or evidence-ref counterexamples above.
+    evidence:
+      - "ruby tests/skill-creator-skill/validate_workflow_contract.rb: PASS optimized Creator schema contract"
+      - "ruby tests/skill-creator-skill/validate_workspace_instances.rb: PASS current and legacy workspace validation"
+      - "ruby -c for the validator and instance test: Syntax OK"
+      - "Creator Skill quick_validate: Skill is valid!"
+      - "All bundled asset YAML files parse successfully and git diff --check passes."
+  - id: RN-002
+    summary: Known committed legacy problem workspaces remain readable and unchanged.
+    evidence:
+      - "The four committed natural-fiction workspaces returned SUPPORTED LEGACY for versions 0.1, 0.2, 0.3, and 0.5; before and after SHA-256 values matched."
+  - id: RN-003
+    summary: The forward test demonstrates a usable single-Skill terminal route but does not cover composite creation and its stated clarification branch was not executed.
+    evidence:
+      - ".rks-agent/tasks/optimize-creator-schemas/verification/forward-test.md"

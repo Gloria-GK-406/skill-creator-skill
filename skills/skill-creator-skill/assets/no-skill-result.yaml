@@ -1,19 +1,8 @@
-schema_version: "0.1"
-problem_id: "<problem-id>"
-completed_at: "<ISO-8601 timestamp>"
+schema_version: "0.2"
 outcome: "no-skill-needed"
 
 problem_ref:
   revision: 1
   sha256: "<verified skill-problem-content.yaml digest>"
 
-decision:
-  basis: "<corrective | normative>"
-  baseline_run_refs: []
-  evidence_refs: []
-  rationale: "<why a Skill has no demonstrated incremental value>"
-  reconsider_when: []
-
-lifecycle:
-  status: "complete"
-  note: "No solution directory or promoted Skill is created for this disposition."
+reconsider_when: []

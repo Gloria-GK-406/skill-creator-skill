@@ -1,0 +1,60 @@
+verdict: changes-required
+challenge_dispositions: []
+review_scope:
+  kind: change
+  baseline: 2f8748d32af79379ed044f1498723ce11347bdc5
+  change_set: complete current uncommitted task worktree after remediation of change-final-review.yaml
+prior_finding_dispositions:
+  - id: RF-001
+    disposition: resolved
+    evidence:
+      - "Omitted ready root cases are rejected, and composite acceptance checks every case of every required generated-component, interface, and path suite."
+  - id: RF-002
+    disposition: resolved
+    evidence:
+      - "Missing and digest-mismatched reused sources were independently reproduced and rejected."
+  - id: RF-003
+    disposition: resolved
+    evidence:
+      - "A malformed preserved ready suite was independently reproduced and rejected for revision, directory, problem binding, and authoritative-suite failures."
+  - id: RF-004
+    disposition: resolved
+    evidence:
+      - "Single/composite terminal shape pollution and unresolved evidence references were independently reproduced and rejected."
+  - id: FF-001
+    disposition: partially-resolved
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:716-737 now reports actionable mapping errors for assessment and each assessment subsection without raising."
+      - "tests/skill-creator-skill/validate_workspace_instances.rb:203-210 adds the corresponding malformed-assessment regression."
+      - "Other current-run nested structures are still traversed with Hash#dig before their mapping shape is established; the remaining defect is FF-001R below."
+  - id: FF-002
+    disposition: resolved
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:1071-1077 now requires every result.attempts[] item to be a mapping and allows only solution_id, verdict, and result."
+      - "tests/skill-creator-skill/validate_workspace_instances.rb:215-223 proves that a reintroduced readiness field is rejected."
+blocking_findings:
+  - id: FF-001R
+    summary: Non-assessment current-run nested structures still crash the validator when their YAML shape is malformed.
+    requirements:
+      - RQ-005
+      - SC-4
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:697-715 traverses solution_ref, candidate, evaluation, and observation with Hash#dig before checking that each value is a mapping; verdict is likewise indexed at lines 742-744 without a mapping guard."
+      - "Fresh post-remediation counterexample: replace a sealed run's candidate mapping with scalar `malformed`, recompute the run, solution-result, and task-result digest chain, then run the validator. It raises uncaught `TypeError: String does not have #dig method` at line 704 and prints a Ruby stack trace."
+      - "This is the same schema-error class and acceptance impact as FF-001, not a new scope expansion: the prior required change explicitly covered every nested current-run section."
+    impact: The validator still lacks a stable, actionable failure contract for ordinary syntactically valid YAML shape errors, and one malformed deterministic section prevents all remaining workspace diagnostics.
+    required_change: Before any nested traversal, require current-run solution_ref, candidate, evaluation, environment, observation, assessment, and verdict to be mappings; validate their allowed keys and the expected list/mapping children, then skip dependent checks safely after a shape error. Add at least one non-assessment scalar-shape regression that asserts no TypeError or stack trace.
+non_blocking_findings:
+  - id: FRN-001
+    summary: Both focused suites remain green after the partial remediation.
+    evidence:
+      - "ruby tests/skill-creator-skill/validate_workflow_contract.rb: PASS optimized Creator schema contract"
+      - "ruby tests/skill-creator-skill/validate_workspace_instances.rb: PASS current and legacy workspace validation"
+  - id: FRN-002
+    summary: The positive composite solution-level evidence chain passes, but a positive composite root result and promoted bundle remain unexercised.
+    evidence:
+      - "tests/skill-creator-skill/validate_workspace_instances.rb constructs root, component, interface, and path passes on one bundle identity before temporarily validating the composite solution result without a root task result."
+  - id: FRN-003
+    summary: The prior forward-test record remains stale and must be replaced in the verification stage.
+    evidence:
+      - "The current validator correctly rejects its old over-deep baseline evidence relative path; this is stale evidence rather than a validator regression."

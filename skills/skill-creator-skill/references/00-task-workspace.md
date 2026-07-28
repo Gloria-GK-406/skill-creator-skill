@@ -8,13 +8,18 @@ Create or resume this task-scoped workspace inside the working project:
     ├── skill-problem-content.yaml
     ├── skill-problem-content.sha256
     ├── problem-history/                 # Create only if a sealed problem is reopened.
+    │   └── revision-001/
+    │       ├── skill-problem-content.yaml
+    │       └── skill-problem-content.sha256
     ├── baseline/
     │   └── run-001/
     │       ├── baseline-run.yaml
     │       ├── baseline-run.sha256
     │       └── artifacts/               # Exact no-Skill output, logs, traces, and supplied samples.
     ├── evaluation/
-    │   └── cases.yaml
+    │   ├── cases.yaml
+    │   ├── cases.sha256
+    │   └── revisions/                    # Create only when a ready suite is superseded.
     ├── solution-001/
     │   ├── solution.yaml
     │   ├── solution.sha256
@@ -26,12 +31,16 @@ Create or resume this task-scoped workspace inside the working project:
     │   ├── results/
     │   │   └── run-001/
     │   │       ├── test-run.yaml
+    │   │       ├── test-run.sha256
+    │   │       ├── evaluation-case.yaml  # Complete immutable case snapshot used by this run.
     │   │       ├── candidate-snapshot/  # Exact Skill tested, unless an immutable revision is referenced.
     │   │       └── artifacts/           # Outputs, logs, traces, and rendered results.
-    │   └── result.yaml                  # Terminal conclusion for this hypothesis.
+    │   ├── result.yaml                  # Terminal conclusion for this hypothesis.
+    │   └── result.sha256
     ├── solution-002/
     │   └── ...
     ├── result.yaml                      # Skill-created or no-skill-needed task conclusion.
+    ├── result.sha256
     ├── skill/                           # Create only for an accepted single candidate.
     └── bundle/                          # Create only for an accepted composite candidate.
 ```
@@ -51,6 +60,8 @@ Use the bundled templates as follows:
 - Copy `assets/task-result.yaml` to the root `result.yaml` only when producing the overall conclusion.
 - Copy `assets/no-skill-result.yaml` to the root `result.yaml` instead when the sealed disposition is `no-skill-needed`.
 
-Treat these YAML files as canonical state. Store large raw evidence in the referenced directories instead of embedding it in YAML. Do not create composite files for a single solution merely because its workflow contains multiple stages.
+Treat these YAML files as canonical state. Store large raw evidence in referenced files and bind each evidence artifact with SHA-256. Omit conditional fields and directories that do not apply: a single candidate carries no empty composite state, and a root run carries no component list. Do not create composite files for a single solution merely because its workflow contains multiple stages.
+
+Resolve `scripts/validate_workspace.rb` relative to this Skill's root and run it against `.skillcreator/<problem-name>` after creating the problem template and at every seal, close, or promotion boundary. The validator reports derived readiness; do not add readiness booleans to the problem file. Known 0.1–0.5 problem workspaces may return `SUPPORTED LEGACY` and remain unchanged. Reopen a legacy problem into the current contract only when new semantic work is required.
 
 After creating the workspace and problem template, return to the router. Do not create a baseline run until the initial problem description can supply an exact request, artifact, or other reproducible input. Do not create evaluation or solution files yet.

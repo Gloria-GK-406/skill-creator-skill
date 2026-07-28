@@ -1,0 +1,83 @@
+verdict: changes-required
+challenge_dispositions: []
+blocking_findings:
+  - id: BF-001
+    summary: The validator does not derive readiness at the documented awaiting-confirmation gate.
+    requirements:
+      - RQ-001
+      - RQ-005
+      - RQ-007
+      - SC-1
+      - SC-4
+    evidence:
+      - "skills/skill-creator-skill/references/01-problem-definition.md:47 tells the Agent to set awaiting-confirmation and run the validator before asking for confirmation."
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:253 calls derive_readiness only when status is sealed."
+      - "A workspace containing the untouched problem template with only status changed to awaiting-confirmation returned: VALID current workspace schema_version 0.6, despite not-attempted baseline, no runs, no evidence, and no acceptance cases or criteria."
+    impact: The workflow can present and confirm an unready semantic revision; readiness defects are discovered only after it has been marked sealed, contradicting the documented pre-confirmation gate.
+    required_change: Derive and report readiness for awaiting-confirmation as well as sealed state, and add a negative instance test for an incomplete awaiting-confirmation problem.
+  - id: BF-002
+    summary: Artifact manifests prove listed files but do not prove that the candidate or promoted artifact contains only those files.
+    requirements:
+      - RQ-002
+      - RQ-003
+      - RQ-005
+      - SC-2
+      - SC-4
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:122-129 verifies only manifest entries and never enumerates the manifest root for undeclared files."
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:761 applies that incomplete check to the promoted artifact."
+      - "Adding skill/UNDECLARED.md to a copy of the fresh forward-test terminal workspace still returned: VALID current workspace schema_version 0.6."
+    impact: A promoted Skill or bundle can differ materially from the accepted candidate while retaining all declared files and digests, so exact candidate and promotion identity is not established.
+    required_change: Validate manifest completeness against all regular files under each candidate snapshot and promoted artifact root, with narrowly documented exclusions if any; add extra-file tamper tests for both candidate and promotion.
+  - id: BF-003
+    summary: An accepted solution result can cite passing runs owned by a different solution.
+    requirements:
+      - RQ-003
+      - RQ-005
+      - AC-003
+      - SC-2
+      - SC-4
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:691-706 resolves accepted run refs relative to the solution directory but neither confines them to that directory nor checks each run.solution_ref against the closing solution."
+      - "In a copy of the forward-test workspace, solution-002/result.yaml was amended with ../solution-001/results/run-999/test-run.yaml; the foreign run was sealed for solution-001 with the same candidate revision and manifest. After updating declared digests, the validator returned: VALID current workspace schema_version 0.6."
+    impact: Terminal evidence can be mixed across solution hypotheses and even problem revisions, defeating exact accepted-solution traceability.
+    required_change: Require every result run path to remain inside the closing solution, require run.solution_ref to match that solution ID and digest, and require each run scope to match the runs mapping key; add a cross-solution negative test.
+  - id: BF-004
+    summary: Composite acceptance does not enforce the required scoped evidence or exact component-revision bindings.
+    requirements:
+      - RQ-002
+      - RQ-004
+      - RQ-005
+      - RQ-007
+      - SC-2
+      - SC-3
+      - SC-4
+    evidence:
+      - "skills/skill-creator-skill/references/07-close-solution.md:5 requires accepted composite results to cite required component, interface, and path runs for the same complete-bundle revision."
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:687-706 requires only a root run and candidate revision/manifest equality for every accepted result, regardless of implementation_shape."
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:647-648 checks only that component_revisions is a nonempty array; it does not validate component IDs, revisions, or manifests against the candidate snapshot and composition."
+    impact: A composite solution can be accepted without demonstrating its component, transfer, and path boundaries, or with arbitrary component revision metadata, which removes the local-iteration evidence boundary central to this task.
+    required_change: For composite results, derive required scoped targets from the sealed composition and ready suites, require passing matching-scope runs for each required target on one bundle revision/manifest, and validate each component revision and manifest against actual snapshot content.
+  - id: BF-005
+    summary: Lifecycle and verdict enums are not consistently validated, and runs can use non-ready evaluation suites.
+    requirements:
+      - RQ-005
+      - SC-4
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:394-420 does not validate evaluation status or revision, while lines 665-669 accept a matching case from any suite status."
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:429-456, 459-520, and 608-650 do not enforce the declared status enums for solution, composition, or test-run records."
+      - "Changing evaluation/cases.yaml status to banana in a copy of the fresh forward-test terminal workspace, then updating its sidecar, still returned: VALID current workspace schema_version 0.6."
+    impact: Invalid lifecycle states and mutable draft evaluation sources can pass deterministic validation, contrary to the schema comments and lifecycle-validation requirement.
+    required_change: Enforce all documented status, scope, verdict, route, assessment, and revision enums/conditions; require test snapshots to originate from a ready current or preserved suite; add invalid-state and draft-suite negative tests.
+non_blocking_findings:
+  - id: NB-001
+    summary: Existing focused tests, Ruby syntax checks, YAML parsing, Skill quick validation, and historical fixture recognition pass, but the instance test suite does not cover the blocking counterexamples above.
+    evidence:
+      - "ruby tests/skill-creator-skill/validate_workflow_contract.rb: PASS optimized Creator schema contract"
+      - "ruby tests/skill-creator-skill/validate_workspace_instances.rb: PASS current and legacy workspace validation"
+      - "quick_validate.py skills/skill-creator-skill: Skill is valid!"
+      - "All four committed historical problem workspaces returned SUPPORTED LEGACY without modification during this review."
+  - id: NB-002
+    summary: The fresh forward test is useful and candidly records its unexecuted clarification branch, but one execution per case is limited behavioral evidence and does not mitigate the deterministic validation gaps.
+    evidence:
+      - ".rks-agent/tasks/optimize-creator-schemas/verification/forward-test.md"

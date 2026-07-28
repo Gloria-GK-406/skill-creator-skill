@@ -1,70 +1,58 @@
-schema_version: "0.3"
-run_id: "run-001"
-run_scope: "root" # root | component | interface | path
-started_at: "<ISO-8601 timestamp>"
-completed_at: ""
-
-problem_ref:
-  revision: 1
-  sha256: ""
+schema_version: "0.4"
+status: "draft" # draft | sealed
+scope: "root" # root | component | interface | path
 
 solution_ref:
   solution_id: "solution-001"
-  sha256: ""
+  sha256: "<digest from solution.sha256>"
 
 candidate:
-  shape: "single" # single | composite
   revision: 1
   snapshot_path: "candidate-snapshot/"
-  composition_ref:
-    path: ""
-    sha256: ""
   file_manifest:
     - path: "SKILL.md"
       sha256: "<file digest>"
-  components: []
-# For a composite candidate, record every coordinator, worker, and shared-rules Skill:
-# - component_id, role, revision, snapshot_path, and a complete file_manifest.
+# For composite only, add composition_sha256 and component_revisions.
+# Each component revision: id, positive revision, snapshot_path
+# (`skills/<component-id>/`), and complete component-local file_manifest.
 
-evaluation_case:
-  suite_scope: "root" # root | component | interface | path
+evaluation:
   target_ref: "root" # root, component ID, edge ID, or path ID
-  suite_revision: 1
-  suite_sha256: ""
-  case_id: "eval-001"
-  request: "<exact request given to the test Agent>"
-  provided_artifacts: []
-  observable_pass_condition: "<copied before execution; do not reveal unless normal for the task>"
-  comparison_condition: "<copied before execution; keep hidden from the test Agent unless normal for the task>"
+  snapshot:
+    path: "evaluation-case.yaml"
+    sha256: "<file digest>"
 
 environment:
   model: ""
   tools: []
-  relevant_conditions: []
+  conditions: []
 
-observations:
+observation:
+  actions: []
+  summary: ""
+  artifacts:
+    - kind: "output" # request | input | output | log | trace
+      path: "artifacts/<output-file>"
+      sha256: "<file digest>"
+
+assessment:
   skill_execution:
     activated: "unknown" # unknown | yes | no | not-applicable
-    followed: "unknown" # unknown | yes | partial | no
+    followed: "unknown" # unknown | yes | partial | no | not-applicable
     evidence_refs: []
-  actions: []
-  result_summary: ""
-  artifact_refs: []
-
-acceptance_assessment:
-  outcome: "not-assessed" # not-assessed | met | unmet | inconclusive
-  evidence_refs: []
-  notes: ""
-
-baseline_comparison:
-  baseline_refs: []
-# Each item: run_ref, sha256, and evidence_case_refs copied from the evaluation case.
-  outcome: "not-assessed" # not-assessed | improved | preserved | unchanged | regressed | incomparable
-  evidence_refs: []
-  notes: ""
+  acceptance:
+    outcome: "not-assessed" # not-assessed | met | unmet | inconclusive
+    evidence_refs: []
+    notes: ""
+  comparison:
+    baseline_refs: []
+# Each baseline ref: path and sha256.
+    outcome: "not-assessed" # not-assessed | improved | preserved | unchanged | regressed | incomparable
+    evidence_refs: []
+    notes: ""
 
 verdict:
   outcome: "not-run" # not-run | passed | failed | inconclusive
-  failure_class: "none" # none | candidate-implementation | component-implementation | component-contract | orchestration | composition-architecture | solution-hypothesis | problem-content | evaluation | environment
+  route: "none" # none | candidate-implementation | decomposition-required | component-implementation | component-contract | orchestration | composition-architecture | solution-hypothesis | problem-content | evaluation | environment
   evidence_refs: []
   notes: ""

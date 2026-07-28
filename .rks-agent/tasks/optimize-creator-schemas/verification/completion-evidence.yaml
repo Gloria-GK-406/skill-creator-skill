@@ -1,0 +1,48 @@
+decision: pass
+claim: >-
+  The optimized skill-creator-skill schemas are lean at Agent-authored boundaries,
+  deterministic at evidence boundaries, compatible with committed legacy workspaces,
+  and capable of completing a fresh realistic Skill-creation workflow.
+evidence:
+  - condition: SC-1
+    result: pass
+    evidence:
+      - "validate_workflow_contract.rb passes field-level assertions for all ten optimized templates."
+      - "The final forward workspace uses current schemas without readiness flags, fixed lifecycle notes, or empty composite-only branches."
+  - condition: SC-2
+    result: pass
+    evidence:
+      - "validate_workspace_instances.rb passes tamper, manifest-completeness, exact-case, result-chain, and promotion-identity tests."
+      - "All ten checksum sidecars in the final forward workspace verify successfully."
+  - condition: SC-3
+    result: pass
+    evidence:
+      - "Composition contract tests pass for coordinator uniqueness, generated/reused component identity, edge-derived dependencies, target scope, pinned reused sources, and complete composite acceptance evidence."
+  - condition: SC-4
+    result: pass
+    evidence:
+      - "The real-workspace validator test suite passes current valid instances and deliberate invalid lifecycle, shape, graph, reference, digest, evidence, and promotion cases."
+      - "Malformed current-run mappings, including evaluation.snapshot, are rejected with actionable diagnostics and no Ruby stack trace."
+  - condition: SC-5
+    result: pass
+    evidence:
+      - "Committed fixtures return explicit SUPPORTED LEGACY outcomes for schema versions 0.1, 0.2, 0.3, and 0.5."
+      - "git diff against baseline shows no changes under tests/skill-creator-skill/runs."
+      - "The source checkout remains at baseline 2f8748d32af79379ed044f1498723ce11347bdc5; its unrelated untracked schema-design-001 evidence remains untouched."
+  - condition: SC-6
+    result: pass
+    evidence:
+      - "RED: the current contract test run against an archive of baseline 2f8748d failed with exit 1 and enumerated the retained bloat, missing digest fields, old versions, and absent workspace validator."
+      - "GREEN: validate_workflow_contract.rb and validate_workspace_instances.rb both pass on the current worktree."
+      - "Ruby syntax checks, quick_validate.py, all asset YAML parsing, local Markdown link checks, and git diff --check pass."
+  - condition: SC-7
+    result: pass
+    evidence:
+      - "verification/forward-test.md records the fresh isolated terminal workspace and its complete skill-created route."
+      - "The representative and positive-trigger cases pass with activation/following yes; the negative-trigger case passes with activation no and following yes."
+      - "The promoted Skill passes quick validation and is byte-identical to the accepted candidate."
+  - condition: independent-review
+    result: pass
+    evidence:
+      - "reviews/change-final-rereview-3.yaml records verdict approved with no blocking findings."
+unverified_conditions: []

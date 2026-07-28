@@ -1,42 +1,27 @@
-schema_version: "0.3"
+schema_version: "0.4"
 solution_id: "solution-001"
-closed_at: "<ISO-8601 timestamp>"
-
-problem_ref:
-  revision: 1
-  sha256: ""
+verdict: "inconclusive" # accepted | rejected | inconclusive | superseded
 
 solution_ref:
-  sha256: ""
+  sha256: "<digest from solution.sha256>"
 
-verdict: "inconclusive" # accepted | rejected | inconclusive | superseded
 tested_candidate:
-  shape: "single" # single | composite
   revision: 1
-  composition_ref:
-    path: ""
-    sha256: ""
-  component_revisions: []
-  run_refs_by_scope:
-    root: []
-    component: []
-    interface: []
-    path: []
-  baseline_comparison_refs: []
-  file_manifest: []
+  runs:
+    root:
+      - path: "results/run-001/test-run.yaml"
+        sha256: "<verified test-run.yaml digest>"
+# For composite only, add component, interface, and path run lists.
+  file_manifest:
+    - path: "SKILL.md"
+      sha256: "<file digest>"
+# For composite only, add composition_sha256 and the exact component_revisions
+# copied from the accepted runs.
 
-failure_class: "none" # none | component-implementation | component-contract | orchestration | composition-architecture | solution-hypothesis | problem-content | evaluation | environment
+failure_class: "none" # none | candidate-implementation | component-implementation | component-contract | orchestration | composition-architecture | solution-hypothesis | problem-content | evaluation | environment
 conclusion: ""
-evidence_refs: []
 preserved_findings: []
 lessons_for_next_solution: []
 known_limits: []
-
-transition:
-  reason: "none" # none | decomposition-required | composition-revision-required
-  successor_solution_id: ""
-  evidence_refs: []
-
-lifecycle:
-  status: "closed"
-  seal_note: "Do not modify this solution directory after recording its terminal result."
+# For superseded only, add transition with reason, successor_solution_id,
+# and digest-bound evidence refs.

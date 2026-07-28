@@ -1,0 +1,47 @@
+verdict: changes-required
+challenge_dispositions: []
+review_scope:
+  kind: change
+  baseline: 2f8748d32af79379ed044f1498723ce11347bdc5
+  change_set: complete current uncommitted task worktree after change-final-rereview remediation
+prior_finding_dispositions:
+  - id: RF-001
+    disposition: resolved
+  - id: RF-002
+    disposition: resolved
+  - id: RF-003
+    disposition: resolved
+  - id: RF-004
+    disposition: resolved
+  - id: FF-002
+    disposition: resolved
+    evidence:
+      - "result.attempts[] now has mapping and allowed-key validation, and the readiness counterexample is rejected."
+  - id: FF-001R
+    disposition: partially-resolved
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:695-714 now validates the seven top-level current-run sections as mappings before any top-level dig."
+      - "tests/skill-creator-skill/validate_workspace_instances.rb:202-213 mutates each of those seven sections to a scalar and requires an actionable, stack-free rejection."
+      - "The requested candidate counterexample now exits nonzero with `candidate: expected mapping`, no TypeError, and safe downstream malformed-run diagnostics."
+      - "A required nested mapping remains unsafe, as recorded in FF-001R2."
+blocking_findings:
+  - id: FF-001R2
+    summary: A scalar evaluation.snapshot still causes an uncaught downstream TypeError after the top-level mapping remediation.
+    requirements:
+      - RQ-005
+      - SC-4
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:715 calls validate_allowed_keys on evaluation.snapshot, but that helper silently returns for non-mappings and does not record a shape error."
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:980-994 considers an accepted run structurally safe when evaluation is a mapping, then traverses evaluation.snapshot.path with a three-level dig without checking that snapshot is a mapping."
+      - "Fresh counterexample: replace a sealed run's evaluation.snapshot mapping with scalar `malformed`, recompute the run, solution-result, and task-result digest chain, and run the validator. It raises uncaught `TypeError: String does not have #dig method` at line 992 with a Ruby stack trace."
+    impact: A syntactically valid current-schema record can still abort deterministic validation instead of producing the actionable location-and-reason rejection required by the specification.
+    required_change: Require evaluation.snapshot to be a mapping before validation, make malformed nested child shape stop dependent run checks safely, include snapshot in the accepted-run downstream guard, and add a digest-consistent scalar-snapshot regression asserting nonzero status, no TypeError/stack trace, and an expected-mapping diagnostic.
+non_blocking_findings:
+  - id: FR2-N001
+    summary: The exact requested candidate counterexample is fixed.
+    evidence:
+      - "Post-remediation replay reports `candidate: expected mapping`, `malformed run sections candidate`, and no internal exception."
+  - id: FR2-N002
+    summary: Focused tests and structural checks reported by the executor are green, but they do not cover the remaining nested snapshot counterexample.
+    evidence:
+      - "The seven-section regression covers solution_ref, candidate, evaluation, environment, observation, assessment, and verdict only at their top level."

@@ -1,6 +1,6 @@
 # Define Composite Evaluation Suites
 
-Create solution-local diagnostic suites only after `composition.yaml` is sealed. Copy `assets/component-evaluation-cases.yaml` as needed:
+After sealing `composition.yaml`, create only the scoped diagnostic suites the current composition needs:
 
 ```text
 solution-NNN/evaluation/
@@ -9,18 +9,12 @@ solution-NNN/evaluation/
 └── paths/<path-id>/cases.yaml
 ```
 
-## Component Suites
+Each suite uses one `scope` and one matching `target_ref`, binds the sealed solution and composition digests, and follows the same case contract as the root suite. The directory name is the target identity; do not add separate component, edge, or path reference fields.
 
-Give each generated component a suite derived from its sealed responsibility and acceptance contract. Use exact boundary inputs captured from a root or path run when available. A synthetic fixture must satisfy the same recorded input contract and state its limitation.
+- Component suites test one responsibility with contract-valid boundary inputs and a local baseline such as a prior component revision, captured failing run, reused Skill, or no-Skill execution of that component task.
+- Interface suites verify transfer contracts, information preservation, and declared behavior for invalid transfers.
+- Path suites verify routing, handoff, state advancement, and the partial outcome across a representative multi-component sequence.
 
-Freeze a local baseline from one of: the corresponding behavior in the prior single candidate, a captured failing system run, the prior component revision, an existing reused Skill, or a no-Skill execution of the component task. Record which source was used. Do not compare a component directly with the root no-Skill output when they perform different tasks.
+Bind supplied artifacts and baselines by digest. Define all conditions before execution. Seal a ready suite with `cases.sha256`; preserve replaced revisions under a `revisions/` child rather than editing them in place. Every scoped run receives a complete `evaluation-case.yaml` snapshot.
 
-## Interface Suites
-
-Give each edge a suite that verifies upstream output satisfies the downstream input contract, required information is preserved, and an invalid transfer produces the declared recovery or stop behavior. Interface success does not prove either component's full behavior.
-
-## Path Suites
-
-Create path suites for representative routes through more than one component, especially routes containing a failed or changed node. A path suite verifies routing, state advancement, handoff, and the resulting partial outcome without replacing the root evaluation.
-
-Define every condition before execution. Agent-created suites are implementation diagnostics; only the root suite derived from the sealed problem decides whether the user objective is met.
+Scoped suites diagnose implementation and architecture. Only the root suite decides whether the user's objective is met.

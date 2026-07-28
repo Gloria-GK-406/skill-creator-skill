@@ -1,58 +1,48 @@
 # Establish and Freeze the Baseline
 
-Establish what the Agent does before any candidate Skill exists, then decide whether a Skill has enough expected value to justify intervention. Failure to reproduce is evidence to interpret, not an automatic blocker or proof that the user's concern is false.
+Establish what happens without a candidate Skill, then decide whether intervention has demonstrated value. Failure to reproduce is evidence with limited scope, not proof that the user's concern is false.
 
-## Ask for Reproducibility
+## Establish the Source
 
-Ask one focused group of questions:
+Ask whether the issue is repeatable, intermittent, or known only from a preserved sample. Obtain the smallest exact request, input artifacts, relevant context, and observable claimed failure. Record this as `source.claim`, `source.user_ref`, and `case` in the next `baseline/run-NNN/baseline-run.yaml`.
 
-- Is the problem repeatable, intermittent, or known only from a saved example?
-- What exact request, input artifacts, relevant context, and environment produced it?
-- Which observable part of the output or action demonstrates the failure?
+A general complaint is not reproducible evidence. A supplied sample qualifies only when its input and output or trace are complete enough to become a later evaluation case.
 
-Record the answer in `baseline_reproduction.reproducibility_claim` and preserve its source reference. Do not accept “the Agent usually does this” as sufficient evidence without an executable input or preserved input/output pair.
+## Run Without a Candidate
 
-## Attempt a No-Skill Reproduction
+When safe and available:
 
-When execution is safe and available:
+1. Create the next run from `assets/baseline-run.yaml`.
+2. Use a fresh subagent or independent session without a candidate Skill.
+3. Provide the exact request and normal task-local artifacts without suspected causes, expected corrections, or later verdicts.
+4. Keep model, tools, and material conditions representative; record differences in `execution.conditions`.
+5. Preserve each request, input, output, log, or trace under `artifacts/` and bind it in `observation.artifacts` by path and SHA-256.
+6. When judgment is subjective or ambiguous, obtain and preserve the user's judgment reference.
 
-1. Create the next `baseline/run-NNN/` directory from `assets/baseline-run.yaml`.
-2. Use a fresh subagent or independent session with no candidate Skill loaded.
-3. Provide the exact user request and normal task-local artifacts. Do not reveal the proposed solution, expected corrected answer, suspected cause, or later acceptance verdict.
-4. Keep the model, tools, context, and environment representative of intended use and record material differences.
-5. Preserve the complete output, observable actions, logs, and artifacts.
-6. Ask the user to confirm whether the observed result actually exhibits the reported problem when that judgment is subjective or ambiguous.
+Choose a small trial count before seeing results. Do not keep sampling until a desired failure appears.
 
-Set the run outcome to `reproduced` only when the claimed failure is observably present and, where necessary, user-confirmed. For a reportedly repeatable or intermittent failure, choose a small bounded number of independent trials before seeing their results. If no failure appears, use `not-reproduced` and preserve the attempt count, conditions, outputs, and limitations; do not keep retrying until a desired failure appears.
+Set `outcome` to:
 
-## Accept a Reproducible Sample
+- `reproduced` when the claimed failure is observed and, when needed, user-confirmed;
+- `reproducible-sample` for a complete supplied input/output pair;
+- `not-reproduced` after a controlled attempt that did not show the failure;
+- `inconclusive` or `blocked` when the attempt cannot support a decision.
 
-Use `reproducible-sample` only when the user supplies an exact input or context together with the observed output or trace, and the pair is sufficiently complete to run as a later evaluation case. Preserve both under the run's `artifacts/`, set execution mode to `supplied-sample`, and record why a fresh execution was unavailable or unnecessary.
+Set `status: sealed`, write `baseline-run.sha256`, and stop editing the accepted run.
 
-A description without the exact input/output evidence is not a reproducible sample. `inconclusive` and `blocked` do not establish a baseline. `not-reproduced` can establish what was observed under the tested conditions, but it does not establish that the reported behavior is impossible.
+## Decide Whether to Proceed
 
-## Decide Whether a Skill Is Needed
+Update the problem's compact `baseline` with the claim, status, digest-bound run refs, corresponding `case-*` evidence refs, and material limits. Then classify `skill_decision.basis`:
 
-After recording the baseline, classify the user need:
+- `corrective`: repair a demonstrated behavior gap;
+- `normative`: preserve a user-confirmed reusable contract or policy even if the controlled baseline already behaves correctly.
 
-- `corrective`: the proposed Skill is intended to repair an observed behavior gap.
-- `normative`: the user requires a durable behavior contract, policy, preference, or reusable operating method independently of whether the current Agent failed once.
+Choose one disposition:
 
-Then set one disposition:
+- `collect-more-evidence` when missing artifacts, environment mismatch, intermittency, or ambiguous judgment prevents a responsible decision;
+- `proceed-to-solution` when a corrective gap is demonstrated, or a normative contract has confirmed standalone value or representative challenge evidence;
+- `no-skill-needed` when controlled evidence already satisfies the requirement and the user confirms that codification has no independent value.
 
-- `collect-more-evidence`: the environment mismatch, intermittency, missing artifact, ambiguous judgment, or weak coverage prevents a responsible decision. Keep the problem unsealed and name the evidence needed next.
-- `proceed-to-solution`: a corrective gap is demonstrated, or a normative contract has user-confirmed standalone value or representative challenge evidence. State that value without proposing how the Skill will implement it.
-- `no-skill-needed`: controlled baseline evidence shows no material gap, the current behavior already satisfies the requirement, and the user confirms that codifying it has no independent value.
+Do not silently convert an unobserved corrective claim into a normative requirement or invent a failure to justify creation. The validator derives whether the baseline and decision are ready; do not add readiness fields.
 
-Do not turn an unobserved corrective claim into a normative requirement without asking the user. Do not create synthetic failures merely to justify a Skill. A `no-skill-needed` conclusion completes the creation task successfully without a solution directory or promoted Skill.
-
-## Record and Freeze
-
-1. Add corresponding `failure`, `success`, `contrast`, or `boundary` items to `evidence.cases` whose `source_ref` points to the baseline run.
-2. Record the evidence case IDs and artifact SHA-256 values in `baseline-run.yaml`.
-3. Write `baseline-run.sha256`, verify it, and stop editing the accepted run.
-4. Update the compact `baseline_reproduction` summary in `skill-problem-content.yaml` with the claim, accepted outcome, run paths and digests, evidence refs, and material limitations.
-5. Set `readiness.baseline_is_established` to true for verified `reproduced`, `reproducible-sample`, or controlled `not-reproduced` evidence sufficient to support the stated limits.
-6. Record `skill_need.basis`, disposition, and concise rationale. Set `readiness.skill_need_is_resolved` only for a user-confirmed `proceed-to-solution` or `no-skill-needed` decision.
-
-If the disposition proceeds, later candidate tests must receive the same request and materially equivalent artifacts and must compare observable behavior against this frozen baseline. A normative candidate may satisfy comparison through required preservation when the baseline already behaved correctly. Do not give the baseline output or hidden user judgment to the test subagent unless a normal user would have supplied it.
+Later candidate tests must use materially equivalent requests and artifacts and compare against these frozen runs. If equivalence is impossible, report the comparison as `incomparable`.

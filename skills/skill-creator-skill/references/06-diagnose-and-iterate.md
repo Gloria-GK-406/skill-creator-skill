@@ -13,6 +13,6 @@ Classify failures from three observations: whether the Agent followed the candid
 - **Evaluation failure:** The test was contaminated, ambiguous, leaked hidden expectations, used a non-equivalent baseline, or could not distinguish improvement. Correct the evaluation and rerun without changing the solution solely to satisfy a defective test.
 - **Environment failure:** Tools, permissions, model availability, or infrastructure caused the result. Correct or report the environment without changing the Skill hypothesis.
 
-Record the classification and evidence in the test run before returning to the router. Keep the solution only while its core hypothesis remains plausible and the next change is an implementation repair. Do not accumulate speculative instructions to make one failing example pass.
+Record the classification as `verdict.route` with digest-bound evidence before sealing the run and returning to the router. Use `decomposition-required` when a single Skill must split; this is not a generic solution-hypothesis failure. Keep the solution only while its core hypothesis remains plausible and the next change is an implementation repair. Do not accumulate speculative instructions to make one failing example pass.
 
 A component, interface, or path pass is diagnostic evidence only. Accept a composite solution only after every required local suite passes and the same complete-bundle revision passes the entire root suite against the frozen user-level baselines.

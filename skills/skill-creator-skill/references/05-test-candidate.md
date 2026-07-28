@@ -1,38 +1,37 @@
 # Test the Candidate
 
-For each run, create `solution-NNN/results/run-NNN/` and complete `test-run.yaml`.
+For each execution, create `solution-NNN/results/run-NNN/` from `assets/test-run.yaml`.
 
-Set `run_scope` and `evaluation_case.target_ref` before execution. Use `root` for the task-level suite, `component` for one component, `interface` for one edge, and `path` for an affected multi-component route.
+Before execution:
 
-Use a fresh subagent for each independent candidate run when subagents are available; otherwise use a fresh independent session and record that limitation. Present the task as normal work using the candidate Skill at its snapshot path. Do not ask the subagent to review or test the Skill.
+1. Set `scope` to `root`, `component`, `interface`, or `path`, and set `evaluation.target_ref` to `root` or the matching composition ID.
+2. Bind `solution_ref` to the sealed solution.
+3. Snapshot the exact tested Skill or bundle and record its complete `candidate.file_manifest`; a manifest is complete only when it lists every regular file under the snapshot and no absent file. For composite work, also add `candidate.composition_sha256` and one exact component revision and complete component-local manifest per composition component.
+4. Copy the complete selected case, unchanged, to `evaluation-case.yaml` and bind it in `evaluation.snapshot` by path and SHA-256. The validator must find that exact case in the current or preserved sealed suite for `scope` and `evaluation.target_ref`.
 
-Provide only the candidate Skill, exact test request, and normal task-local artifacts. Do not reveal the baseline output, hidden comparison condition, expected answer, suspected defect, previous verdict, or solution rationale unless the real user experience would include it.
+Use a fresh subagent when available, otherwise a fresh independent session and record the limitation. Present normal work using the candidate Skill. Supply only the request and artifacts a real user would provide; do not leak baseline output, hidden comparison conditions, suspected defects, previous verdicts, or solution rationale.
 
-Before execution, preserve the exact tested Skill or bundle in `candidate-snapshot/` or reference an immutable revision. Record a SHA-256 manifest for its files. A composite run must also bind the sealed composition digest and the exact revision, path, and complete file manifest of every coordinator, worker, and shared-rules component, even when the run executes only one component.
+Keep material conditions equivalent to the bound baseline. Paths in `assessment.comparison.baseline_refs` are problem-workspace-relative and carry the verified baseline-run digest. Preserve externally observable actions and every request, input, output, log, or trace in `observation.artifacts` with digest. Every assessment and verdict `evidence_refs` item must name one of those observation artifact paths, resolve to an artifact declared by a bound baseline run, or use an explicit nonempty `external:<reference>` form. Do not use private chain-of-thought as evidence.
 
-Keep the request, supplied artifacts, model, tools, and material conditions equivalent to the bound baseline. If equivalence cannot be maintained, mark the comparison `incomparable` rather than claiming improvement.
+Assess three questions separately:
 
-Observe external evidence: Skill activation, whether its required process was followed, questions, files read, tool calls, state transitions, produced artifacts, stopping behavior, and final results. Do not use private chain-of-thought as evidence. Store raw outputs and logs in `artifacts/`.
+1. Did the Skill activate when appropriate and were its material instructions followed?
+2. Did the result meet the predeclared observable condition?
+3. Did it improve against or preserve the frozen baseline without damaging protected behavior?
 
-After execution, evaluate three questions separately:
+A passing functional run requires activation when applicable, followed Skill behavior, met acceptance, `improved` or required `preserved` comparison, and `verdict.route: none`. A passing `negative-trigger` run records `activated: no`; use `followed: yes` when the Agent demonstrably applied the Skill's trigger boundary, or `followed: not-applicable` when non-activation means no Skill instruction was executed. It must still meet acceptance and preserve normal behavior. A failed run records the diagnostic route from `06-diagnose-and-iterate.md`; `decomposition-required` is a first-class route. Seal the completed run and write `test-run.sha256` before changing any candidate.
 
-1. Did the candidate Skill activate when it should and did the Agent follow its material instructions?
-2. Did the result meet the case's predeclared observable pass condition?
-3. Did the result satisfy the predeclared comparison condition against the frozen baseline without damaging protected behavior?
-
-Record `observations.skill_execution`, `acceptance_assessment`, and `baseline_comparison` before the overall verdict. A run passes only when the required Skill behavior was followed, acceptance was met, and the comparison condition was satisfied as improvement or required preservation. For subjective comparisons, show the baseline and candidate outputs to the user without disclosing which mechanism produced which output when practical, then preserve their judgment reference.
-
-After recording the run, return to the router. Do not edit the candidate until the failure has been classified.
+For subjective comparison, blind the baseline and candidate mechanisms when practical and preserve the user's judgment as an artifact or external reference.
 
 ## Composite Local Loop
 
-When a composite run isolates a `component-implementation` failure and the sealed responsibility, edge contracts, and topology remain valid:
+For an isolated component or coordinator implementation failure with valid sealed contracts:
 
-1. freeze the failing component input, output, local baseline, and complete bundle identity;
-2. revise only that component and create a new component revision plus a new complete-bundle revision;
-3. rerun the component suite until it passes or evidence changes the failure classification;
-4. run every directly affected interface suite;
-5. run every impacted path containing the changed component or shared dependency;
-6. run the complete root evaluation suite against its frozen root baselines.
+1. freeze the failing boundary artifacts and complete bundle identity;
+2. revise only the failing component or coordinator, producing a new component revision and complete-bundle revision;
+3. rerun its local suite;
+4. rerun every directly affected interface;
+5. rerun every impacted path;
+6. run the complete root suite on that same bundle revision.
 
-Apply the same sequence to a coordinator implementation repair, beginning with its routing or state-transition cases. Do not rerun the full root loop after every local edit, but do not accept the solution until interface, impacted path, and root regression all pass on the same complete-bundle revision.
+Local passes are diagnostic only. Do not accept until affected interfaces and paths plus the root suite pass on one complete bundle revision.

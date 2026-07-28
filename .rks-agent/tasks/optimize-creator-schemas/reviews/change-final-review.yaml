@@ -1,0 +1,81 @@
+verdict: changes-required
+challenge_dispositions: []
+review_scope:
+  kind: change
+  baseline: 2f8748d32af79379ed044f1498723ce11347bdc5
+  change_set: complete current uncommitted task worktree, including untracked validator, tests, and SDD artifacts
+prior_finding_dispositions:
+  - id: RF-001
+    disposition: resolved
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:964-988 selects the authoritative ready root suite and requires a passing exact-snapshot run for every case."
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:1003-1023 requires a passing exact-snapshot run for every case of every required composite component, interface, and path target."
+      - "Fresh reproduction removed eval-002 and eval-003 run refs from a digest-consistent forward-workspace copy; validation rejected it with `accepted solution lacks a passing root run` for both cases."
+  - id: RF-002
+    disposition: resolved
+    evidence:
+      - "skills/skill-creator-skill/references/03a-composite-candidate.md defines absolute and problem-workspace-relative source_ref resolution plus exact file and canonical-directory digests."
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:574-605 resolves the source, rejects missing or symbolic-link content, and verifies file or complete-directory content digests."
+      - "Fresh reproductions rejected `/definitely/missing/SKILL.md` as nonexistent and rejected an existing `skill/SKILL.md` pinned with 64 zeroes as a reused-source digest mismatch."
+  - id: RF-003
+    disposition: resolved
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:826-878 validates every current or preserved suite used by a run for ready status, checksum, positive and directory-consistent revision, supported schema, exact root or scoped binding, case shape, artifact refs, and unique IDs."
+      - "Fresh reproduction superseded the current suite and changed preserved revision-001 to revision `banana` with an unrelated problem_ref; validation rejected the revision, directory identity, problem binding, and absence of an authoritative ready suite."
+  - id: RF-004
+    disposition: resolved
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:890-906 and 1069-1082 enforce terminal single/composite shape fields and composite composition identity."
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:758-788 requires assessment and verdict evidence_refs to resolve to manifested observation evidence, bound baseline artifacts, or an explicit nonempty external reference."
+      - "Fresh reproductions rejected composite-only composition_sha256 in both a single solution result and a single promoted artifact, and rejected a nonexistent assessment evidence ref."
+blocking_findings:
+  - id: FF-001
+    summary: Malformed nested current-run structures crash the validator instead of producing an actionable schema error.
+    requirements:
+      - RQ-005
+      - SC-4
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:693-755 calls nested Hash#dig operations without first proving that candidate, evaluation, observation, assessment, and verdict are mappings."
+      - "Fresh counterexample: replace a sealed run's assessment mapping with the scalar `malformed`, update the run, solution-result, and task-result digests, then run the validator. It exits through an uncaught `TypeError: String does not have #dig method` at line 716 with a Ruby stack trace."
+      - "The specification requires invalid state to be rejected with an actionable location and reason, and SC-4 requires deterministic real-instance validation."
+    impact: A syntactically valid YAML instance with a common shape error can terminate validation before other diagnostics and gives no stable schema-level error contract to the Agent or program consumer.
+    required_change: Validate the mapping/list shape of every nested current-run section before traversing it, skip dependent checks after a shape failure, and add a negative instance test asserting a stable actionable diagnostic with no uncaught exception.
+  - id: FF-002
+    summary: Unsupported nested fields can reintroduce the exact derived schema state that the optimized contract removes.
+    requirements:
+      - RQ-001
+      - RQ-005
+      - SC-1
+      - SC-4
+    evidence:
+      - "skills/skill-creator-skill/scripts/validate_workspace.rb:1046-1057 validates attempt values and referenced results but never applies validate_allowed_keys to result.attempts[] entries."
+      - "Fresh counterexample: add `readiness: true` to a root result attempt, recompute result.sha256, and validate an otherwise valid terminal workspace; the validator returns `VALID current workspace schema_version 0.6`."
+      - "The same validation pattern leaves several other nested records dependent on value checks rather than a declared allowed-key boundary."
+    impact: A generated current-schema workspace can accumulate ignored readiness or compatibility metadata while still being declared valid, undermining the central lean-schema invariant and allowing contradictory duplicate state to become durable.
+    required_change: Apply explicit mapping shape and allowed-key validation to every deterministic nested record, beginning with result.attempts[] and current test-run sections; add negative tests that prove derived and unknown nested fields are rejected.
+non_blocking_findings:
+  - id: FN-001
+    summary: The four prior RF counterexamples are now rejected, and the new positive composite solution-level evidence chain passes.
+    evidence:
+      - "ruby tests/skill-creator-skill/validate_workflow_contract.rb: PASS optimized Creator schema contract"
+      - "ruby tests/skill-creator-skill/validate_workspace_instances.rb: PASS current and legacy workspace validation"
+      - "tests/skill-creator-skill/validate_workspace_instances.rb:640-685 constructs passing root, generated-component, interface, and path evidence on one bundle identity and requires validation success."
+  - id: FN-002
+    summary: The positive composite test closes and validates the solution evidence chain but does not exercise a composite root task result and promoted bundle.
+    evidence:
+      - "tests/skill-creator-skill/validate_workspace_instances.rb:679-689 temporarily removes the root task result, validates solution-002/result.yaml, restores the single-Skill task result, and then deletes solution-002."
+    recommendation: Add one positive composite task-result and exact bundle-promotion fixture during remediation or completion verification so the preserved composite promotion route has executable coverage.
+  - id: FN-003
+    summary: The recorded forward-test claim is stale under the stricter evidence-ref validation and must be replaced during the configured verification stage.
+    evidence:
+      - "Running the current validator against `/tmp/creator-forward-k6FWyQ/.skillcreator/concise-decision-record` now rejects solution-002/results/run-001/test-run.yaml because `../../../../baseline/run-001/artifacts/output.md` does not resolve to a bound baseline artifact."
+      - ".rks-agent/tasks/optimize-creator-schemas/verification/forward-test.md still reports that workspace as VALID."
+    disposition: "This is not a product-code regression: the strengthened validator correctly catches an older invalid relative path. It is incomplete/stale verification evidence and must not be used for final completion until a fresh final forward workspace passes unchanged current code."
+  - id: FN-004
+    summary: Structural and syntax checks are green on the reviewed change.
+    evidence:
+      - "ruby -c skills/skill-creator-skill/scripts/validate_workspace.rb: Syntax OK"
+      - "ruby -c tests/skill-creator-skill/validate_workspace_instances.rb: Syntax OK"
+      - "All bundled asset YAML files parse successfully."
+      - "Creator Skill quick_validate: Skill is valid!"
+      - "git diff --check: no errors"
