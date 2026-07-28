@@ -1,6 +1,13 @@
 # Build or Repair the Candidate Skill
 
-Create one complete Skill under `solution-NNN/skill/` from the sealed solution hypothesis.
+Create one complete Skill under `solution-NNN/skill/` from the sealed core problem hypothesis, solution hypothesis, and selected Skill template.
+
+Resolve the sealed `skill_template` ID through `02a-skill-template-catalog.md`, then use the matching file in `assets/skill-templates/` as the starting `SKILL.md`. The asset is a minimal structure, not a questionnaire:
+
+- Replace every placeholder with content justified by the sealed problem and solution.
+- Remove unused optional sections instead of filling them with generic prose.
+- Add or borrow a small section only when the sealed problem requires it; do not merge another full template into the candidate.
+- If a different template becomes primary, close this solution rather than changing its sealed template choice.
 
 - Define its trigger, responsibility boundary, result, and stopping condition.
 - Encode only the selected intervention, confirmed constraints, and required operating knowledge.
@@ -11,6 +18,8 @@ Create one complete Skill under `solution-NNN/skill/` from the sealed solution h
 - Remove conversation history, apologies, temporary rationales, and obsolete patches.
 - Validate structure and metadata before behavioral testing.
 
-Track a candidate revision. Small implementation changes may update the candidate within the same solution, but must not change the sealed causal hypothesis.
+Treat each structurally valid state as one testable candidate revision. Before testing, remove stale files, validate the complete Skill, and be able to snapshot every file with a manifest. Do not edit a revision while its test is running.
 
-Within one solution, prefer one causal implementation change at a time and remove superseded instructions. Return to the router after the candidate passes structural validation.
+Small implementation changes may create the next candidate revision within the same solution, but must not change the sealed core problem hypothesis, solution hypothesis, or Skill template. Apply one evidence-backed change at a time so the next comparison can attribute the effect.
+
+Return to the router after the candidate passes structural validation. The test stage owns subagent execution and baseline comparison; do not judge the hypothesis from authoring intuition.

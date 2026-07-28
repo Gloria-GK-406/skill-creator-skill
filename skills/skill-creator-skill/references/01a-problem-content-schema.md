@@ -9,6 +9,8 @@ Use this contract while editing `skill-problem-content.yaml`. Treat field types,
 - [Readiness](#readiness)
 - [Objective and Scope](#objective-and-scope)
 - [Behavior Gap](#behavior-gap)
+- [Baseline Reproduction](#baseline-reproduction)
+- [Skill Need Decision](#skill-need-decision)
 - [Subjective Terms](#subjective-terms)
 - [Evidence](#evidence)
 - [Diagnoses and Problem Hypotheses](#diagnoses-and-problem-hypotheses)
@@ -64,11 +66,13 @@ Set each Boolean from the normalized YAML itself. Do not set readiness from conf
 | `objective_is_concrete` | The desired outcome and user-visible value are specific enough to distinguish success. |
 | `responsibility_boundary_is_concrete` | Users, contexts, included tasks, non-goals, constraints, and responsibility limits are resolved or explicitly bounded. |
 | `baseline_has_evidence` | At least one concrete observed output, trace, artifact, or controlled observation supports the baseline. A complaint alone does not qualify. |
-| `desired_change_is_observable` | The desired behavior describes an externally inspectable difference, not an internal intention. |
+| `baseline_is_established` | Baseline status is `reproduced`, `reproducible-sample`, or `not-reproduced` after a controlled attempt; accepted runs use no candidate Skill or an exact supplied sample; every digest verifies; evidence refs resolve to concrete cases; and limitations are recorded. |
+| `desired_behavior_is_observable` | The desired behavior or normative requirement is externally inspectable, not an internal intention. |
 | `representative_cases_exist` | Evidence includes enough failure, success or contrast, and boundary material to define the dominant gap. A planned scenario is not existing evidence. |
 | `subjective_terms_are_grounded` | Every material subjective term is tied to confirmed evidence and observable indicators, or the term remains in an open question. |
 | `material_unknowns_are_resolved_or_bounded` | No material unknown exists outside `open_questions`, and every retained question is either actionable `open` or explicitly accepted as `bounded`. |
 | `acceptance_is_testable` | Criteria specify valid scenarios, observable conditions, evaluation methods, thresholds when needed, negative triggers, and regressions. |
+| `skill_need_is_resolved` | `skill_need.basis` is `corrective` or `normative`, disposition is `proceed-to-solution` or `no-skill-needed`, its rationale is supported by baseline evidence and user value, and the user confirmed the decision. |
 | `no_solution_content` | No intervention, instruction wording, Skill structure, or candidate design appears in the problem file. |
 | `user_confirmed_current_revision` | The user has confirmed the normalized semantic content of this revision. Set only while sealing. |
 
@@ -95,6 +99,37 @@ Use `readiness.blocking_items` as a list of `question-*` IDs whose `open` status
 | `behavior_gap.desired_behavior.summary` | Observable behavior that should differ after the Skill. Do not specify how instructions will cause it. |
 | `behavior_gap.desired_behavior.evidence_refs` | `case-*` IDs showing accepted outcomes, contrasts, or boundaries supporting the desired behavior. |
 | `behavior_gap.dominant_observed_failure` | The single most consequential recurring deviation that organizes the problem. Use one synthesized statement. |
+
+For a normative request with no observed failure, state that no failure was observed in `baseline_without_skill.summary`, describe the required behavior in `desired_behavior.summary`, and leave `dominant_observed_failure` as an empty string. Do not invent a defect to justify the Skill.
+
+## Baseline Reproduction
+
+`baseline_reproduction` summarizes immutable evidence stored under `baseline/run-NNN/`; it does not embed raw outputs.
+
+| Field | Meaning and use |
+| --- | --- |
+| `reproducibility_claim` | User-reported frequency: `unknown`, `repeatable`, `intermittent`, or `sample-only`. This claim is not itself proof. |
+| `user_statement_ref` | External reference to the user's reproducibility statement or supplied sample. |
+| `status` | `not-attempted`, `reproduced`, `reproducible-sample`, `not-reproduced`, `inconclusive`, or `blocked`. The first and last two are unresolved; `not-reproduced` is a valid established observation, not proof that no problem can ever occur. |
+| `runs` | Accepted baseline run records, each containing `run_ref`, `sha256`, and `outcome`. Use paths under `baseline/run-NNN/`. |
+| `evidence_refs` | `case-*` IDs from `evidence.cases` that summarize the accepted baseline behavior. |
+| `limitations` | Material mismatch, intermittency, or coverage limit that later comparisons must preserve. Use `[]` only when none exists. |
+
+The accepted run must use a fresh subagent or independent session without the candidate Skill, or use `supplied-sample` with an exact preserved input/output pair. A `not-reproduced` conclusion requires controlled attempts under representative conditions and an explicit record of their limits. Do not mark a general complaint or planned scenario as established evidence.
+
+## Skill Need Decision
+
+Keep `skill_need` compact:
+
+| Field | Meaning and use |
+| --- | --- |
+| `basis` | `corrective` for repairing a demonstrated behavior gap; `normative` for enforcing or packaging an explicit user-required behavior contract. Use `unclassified` only while investigating. |
+| `disposition` | `undecided`, `collect-more-evidence`, `proceed-to-solution`, or `no-skill-needed`. Only the last two resolve the stage. |
+| `rationale` | One concise evidence-backed reason why a Skill has sufficient expected value or why no intervention is warranted. Do not place a solution design here. |
+
+For a corrective basis, use `proceed-to-solution` only when a reproduced failure or exact historical sample demonstrates a material gap. Otherwise collect more evidence or conclude no Skill is needed.
+
+For a normative basis, reproduction of a prior failure is not required. Proceed only when the user confirms that the durable behavior contract itself has value or representative challenge cases demonstrate risk. If no-Skill behavior already satisfies the requirement and codifying it has no independent value, use `no-skill-needed`.
 
 ## Subjective Terms
 
@@ -229,5 +264,9 @@ Before requesting confirmation, verify all of the following:
 6. Every regression reference resolves to a boundary `case-*` or a planned `scenario-*`.
 7. No planned scenario is presented as observed evidence.
 8. No answered or obsolete question remains.
+9. Every `baseline_reproduction.evidence_refs` value resolves to `evidence.cases`, every accepted run path exists, and its recorded SHA-256 verifies.
+10. `readiness.baseline_is_established` is false unless status is `reproduced`, `reproducible-sample`, or controlled `not-reproduced`, and each accepted execution confirms `skill_loaded: false` or `mode: supplied-sample`.
+11. `readiness.skill_need_is_resolved` is false for `undecided` or `collect-more-evidence`, or when basis, rationale, evidence, and user confirmation do not support the chosen terminal disposition.
+12. A corrective `proceed-to-solution` has failure evidence; a normative `proceed-to-solution` has confirmed standalone contract value or challenge evidence; `no-skill-needed` has evidence showing insufficient incremental value.
 
 Do not seal while any integrity check fails.

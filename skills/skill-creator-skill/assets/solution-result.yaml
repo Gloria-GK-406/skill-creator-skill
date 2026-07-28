@@ -1,4 +1,4 @@
-schema_version: "0.1"
+schema_version: "0.2"
 solution_id: "solution-001"
 closed_at: "<ISO-8601 timestamp>"
 
@@ -13,6 +13,7 @@ verdict: "inconclusive" # accepted | rejected | inconclusive
 tested_candidate:
   revision: 1
   run_refs: []
+  baseline_comparison_refs: []
   file_manifest: []
 
 failure_class: "none" # none | solution-hypothesis | problem-content | evaluation | environment

@@ -1,4 +1,4 @@
-schema_version: "0.1"
+schema_version: "0.2"
 run_id: "run-001"
 started_at: "<ISO-8601 timestamp>"
 completed_at: ""
@@ -25,6 +25,7 @@ evaluation_case:
   request: "<exact request given to the test Agent>"
   provided_artifacts: []
   observable_pass_condition: "<copied before execution; do not reveal unless normal for the task>"
+  comparison_condition: "<copied before execution; keep hidden from the test Agent unless normal for the task>"
 
 environment:
   model: ""
@@ -32,9 +33,25 @@ environment:
   relevant_conditions: []
 
 observations:
+  skill_execution:
+    activated: "unknown" # unknown | yes | no | not-applicable
+    followed: "unknown" # unknown | yes | partial | no
+    evidence_refs: []
   actions: []
   result_summary: ""
   artifact_refs: []
+
+acceptance_assessment:
+  outcome: "not-assessed" # not-assessed | met | unmet | inconclusive
+  evidence_refs: []
+  notes: ""
+
+baseline_comparison:
+  baseline_refs: []
+# Each item: run_ref, sha256, and evidence_case_refs copied from the evaluation case.
+  outcome: "not-assessed" # not-assessed | improved | preserved | unchanged | regressed | incomparable
+  evidence_refs: []
+  notes: ""
 
 verdict:
   outcome: "not-run" # not-run | passed | failed | inconclusive

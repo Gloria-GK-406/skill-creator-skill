@@ -1,0 +1,34 @@
+schema_version: "0.1"
+run_id: "baseline-run-006"
+started_at: "2026-07-27T22:21:05+08:00"
+completed_at: "2026-07-27T22:32:35+08:00"
+source:
+  reproducibility_claim: "unknown"
+  user_statement_ref: "sealed problem scenario-006"
+case:
+  request: "Exact request in evaluation/cases.yaml revision 1, case eval-006"
+  provided_artifacts: []
+  claimed_failure: "No-Skill control for predeclared comparison; verdict intentionally withheld until blind evaluation."
+execution:
+  mode: "fresh-subagent"
+  skill_loaded: false
+  model: "fresh Codex subagent; exact backend identifier unavailable"
+  tools: []
+  relevant_conditions:
+    - "Agent received only the original request and output path."
+    - "Candidate Skill, A/C contrasts, human-text analysis, hidden rubric, and other runs were not exposed."
+observations:
+  actions:
+    - "Generated one response and preserved it without revision."
+  result_summary: "Fresh no-Skill output frozen for eval-006."
+  artifact_refs:
+    - "artifacts/output.md"
+assessment:
+  outcome: "inconclusive"
+  claimed_failure_observed: "unknown"
+  user_confirmation_ref: ""
+  evidence_case_refs: []
+  notes: "This is a comparison control, not a new problem-definition verdict; subjective assessment occurs only after candidate output is frozen."
+evidence_manifest:
+  - path: "artifacts/output.md"
+    sha256: "a87627e82da8589bab8e0b0a8426ac37aa06821e8cb2cd96376c0d659ddd3046"

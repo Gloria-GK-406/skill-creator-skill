@@ -1,4 +1,4 @@
-schema_version: "0.3"
+schema_version: "0.5"
 problem_id: "<lowercase-hyphenated-problem-name>"
 revision: 1
 last_updated: "<ISO-8601 timestamp>"
@@ -14,11 +14,13 @@ readiness:
   objective_is_concrete: false
   responsibility_boundary_is_concrete: false
   baseline_has_evidence: false
-  desired_change_is_observable: false
+  baseline_is_established: false
+  desired_behavior_is_observable: false
   representative_cases_exist: false
   subjective_terms_are_grounded: false
   material_unknowns_are_resolved_or_bounded: false
   acceptance_is_testable: false
+  skill_need_is_resolved: false
   no_solution_content: false
   user_confirmed_current_revision: false
   blocking_items: []
@@ -42,6 +44,21 @@ behavior_gap:
     summary: "<what the Agent should observably do differently>"
     evidence_refs: []
   dominant_observed_failure: "<most consequential recurring deviation>"
+
+baseline_reproduction:
+  reproducibility_claim: "unknown" # unknown | repeatable | intermittent | sample-only
+  user_statement_ref: ""
+  status: "not-attempted" # not-attempted | reproduced | reproducible-sample | not-reproduced | inconclusive | blocked
+  runs: []
+# Each accepted run: run_ref, sha256, and outcome
+# (reproduced | reproducible-sample | not-reproduced).
+  evidence_refs: []
+  limitations: []
+
+skill_need:
+  basis: "unclassified" # unclassified | corrective | normative
+  disposition: "undecided" # undecided | collect-more-evidence | proceed-to-solution | no-skill-needed
+  rationale: ""
 
 subjective_terms: []
 # Each item: term, user_meaning, observable_indicators, counter_indicators,

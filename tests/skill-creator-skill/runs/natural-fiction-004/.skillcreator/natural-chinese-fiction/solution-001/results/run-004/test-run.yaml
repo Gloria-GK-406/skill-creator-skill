@@ -1,0 +1,66 @@
+schema_version: "0.2"
+run_id: "run-004"
+started_at: "2026-07-27T22:32:35+08:00"
+completed_at: "2026-07-27T22:48:09+08:00"
+problem_ref:
+  revision: 1
+  sha256: "66b7a52f62a5989a8e311b9d2476acca181ad6b0ac9e6f19df653f9a3d87cf2d"
+solution_ref:
+  solution_id: "solution-001"
+  sha256: "42c5cb08e7c3c61deb0aeb07d651d355c54bc69fccb818f9545294807338eb91"
+candidate:
+  revision: 1
+  snapshot_path: "../../candidate-revisions/revision-001/"
+  file_manifest:
+    - path: "SKILL.md"
+      sha256: "0f547763ce3aa4ad00176900f5357b5cac881ffabcbba46ef14011c87845a982"
+evaluation_case:
+  suite_revision: 1
+  suite_sha256: "f0e358e758c99168b8aab7e0300d28dfd2628182f66945240fc032bf11487ea8"
+  case_id: "eval-004"
+  request: "Verbatim request frozen in evaluation/cases.yaml revision 1, case eval-004."
+  provided_artifacts: []
+  observable_pass_condition: "The chapter moves quickly, explains the shadow rule accurately enough for the escape, keeps action legible, and still avoids making every beat a polished maxim or thematic explanation."
+  comparison_condition: "Candidate must improve or preserve contextual language relative to a fresh hidden no-Skill baseline without weakening world-building, causality, conflict, or hook."
+environment:
+  model: "fresh Codex subagent; exact backend identifier unavailable"
+  tools:
+    - "local filesystem read"
+    - "apply_patch"
+  relevant_conditions:
+    - "The Agent received only the candidate snapshot and exact request."
+    - "The hidden no-Skill output and rubric were not exposed."
+observations:
+  skill_execution:
+    activated: "yes"
+    followed: "yes"
+    evidence_refs:
+      - "artifacts/execution-log.md"
+      - "artifacts/output.md"
+  actions:
+    - "Read the candidate Skill, generated one web-fiction chapter, and persisted the final output."
+  result_summary: "Fast, explicit shadow-tax rule, failed dual-shadow attempt, light-direction escape, and hook are all present."
+  artifact_refs:
+    - "artifacts/output.md"
+    - "artifacts/execution-log.md"
+    - "artifacts/blind-evaluation.md"
+acceptance_assessment:
+  outcome: "met"
+  evidence_refs:
+    - "artifacts/blind-evaluation.md"
+  notes: "Both options scored full marks; candidate protected explicit world-building and action clarity."
+baseline_comparison:
+  baseline_refs:
+    - run_ref: "baseline/run-004/baseline-run.yaml"
+      sha256: "60aad009550297a560d0c548f9b25bb54de4d1cbde84b8caa1d6c7817e8d304c"
+      evidence_case_refs: []
+  outcome: "preserved"
+  evidence_refs:
+    - "artifacts/blind-evaluation.md"
+  notes: "Candidate was Option B; evaluator weakly preferred baseline A but scored all dimensions equal and found no protected-behavior loss."
+verdict:
+  outcome: "passed"
+  failure_class: "none"
+  evidence_refs:
+    - "artifacts/blind-evaluation.md"
+  notes: "Required preservation on web-fiction case passed."

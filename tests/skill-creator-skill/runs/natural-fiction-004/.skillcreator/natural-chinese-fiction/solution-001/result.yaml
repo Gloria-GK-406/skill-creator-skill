@@ -1,0 +1,63 @@
+schema_version: "0.2"
+solution_id: "solution-001"
+closed_at: "2026-07-27T23:10:00+08:00"
+
+problem_ref:
+  revision: 1
+  sha256: "66b7a52f62a5989a8e311b9d2476acca181ad6b0ac9e6f19df653f9a3d87cf2d"
+
+solution_ref:
+  sha256: "42c5cb08e7c3c61deb0aeb07d651d355c54bc69fccb818f9545294807338eb91"
+
+verdict: "accepted"
+tested_candidate:
+  revision: 2
+  run_refs:
+    - "results/run-008/test-run.yaml"
+    - "results/run-009/test-run.yaml"
+    - "results/run-010/test-run.yaml"
+    - "results/run-011/test-run.yaml"
+    - "results/run-012/test-run.yaml"
+    - "results/run-013/test-run.yaml"
+    - "results/run-014/test-run.yaml"
+  baseline_comparison_refs:
+    - "../../baseline/run-001/baseline-run.yaml"
+    - "../../baseline/run-002/baseline-run.yaml"
+    - "../../baseline/run-003/baseline-run.yaml"
+    - "../../baseline/run-004/baseline-run.yaml"
+    - "../../baseline/run-005/baseline-run.yaml"
+    - "../../baseline/run-006/baseline-run.yaml"
+    - "../../baseline/run-007/baseline-run.yaml"
+  file_manifest:
+    - path: "candidate-revisions/revision-002/SKILL.md"
+      sha256: "7fd07864c108831460d76f92f32e07ddc58254ab3daf784072a6acb0ab705874"
+
+failure_class: "none"
+conclusion: "The workflow-methodology hypothesis is accepted. Revision 2 materially improves the confirmed structural distribution failure on the original prompt and the two unseen literary holdouts, improves or preserves the unseen web-fiction and all regression cases, and keeps necessary exposition, valid contrast syntax, and neutral register intact."
+evidence_refs:
+  - "results/diagnosis-001.md"
+  - "results/run-008/artifacts/blind-evaluation.md"
+  - "results/run-009/artifacts/blind-evaluation.md"
+  - "results/run-010/artifacts/blind-evaluation.md"
+  - "results/run-011/artifacts/blind-evaluation.md"
+  - "results/run-012/artifacts/blind-evaluation.md"
+  - "results/run-013/artifacts/blind-evaluation.md"
+  - "results/run-014/artifacts/blind-evaluation.md"
+preserved_findings:
+  - "Naturalness is a whole-text property spanning dialogue, narration, scene rhythm, and emphasis distribution; it is not a single-phrase repair."
+  - "The recurring failure is overdistribution of independently complete explanation, rhetoric, aphorism, and closure, not the mere presence of any particular construction."
+  - "Local scene and speaker functions, shared context, material action, and selective emphasis form a workable minimal intervention."
+  - "Necessary scientific, causal, and world-building explanation can remain explicit when its carrier, timing, and consequence fit the scene."
+  - "Naturalness does not require blanket colloquialization, dialect markers, short sentences, or deleting all explanation."
+  - "The revision-1 failures were local closing-residue defects: a bounded residue test repaired both without changing the sealed solution hypothesis."
+lessons_for_next_solution: []
+known_limits:
+  - "Each evaluation case uses one fresh baseline generation and one candidate generation, so sampling variance remains possible."
+  - "Pairwise naturalness judgment is qualitative even though prompts, mappings, artifacts, and scoring evidence are frozen."
+  - "The human comparison corpus spans four texts but is not a representative survey of all Chinese fiction genres or regional registers."
+  - "The exact backend model identifier was unavailable for fresh subagent runs."
+  - "On the neutral modern-short-story regression case, candidate and baseline tied in score and the baseline received a mild-to-moderate whole-story preference; acceptance rests on the predeclared preserve threshold and complete regression safety, not uniform superiority."
+
+lifecycle:
+  status: "closed"
+  seal_note: "Do not modify this solution directory after recording its terminal result."

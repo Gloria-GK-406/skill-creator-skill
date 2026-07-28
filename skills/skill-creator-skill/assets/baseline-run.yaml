@@ -1,0 +1,36 @@
+schema_version: "0.1"
+run_id: "baseline-run-001"
+started_at: "<ISO-8601 timestamp>"
+completed_at: ""
+
+source:
+  reproducibility_claim: "unknown" # unknown | repeatable | intermittent | sample-only
+  user_statement_ref: ""
+
+case:
+  request: "<exact request or input presented without a candidate Skill>"
+  provided_artifacts: []
+  claimed_failure: "<observable behavior being reproduced>"
+
+execution:
+  mode: "fresh-subagent" # fresh-subagent | independent-session | supplied-sample
+  skill_loaded: false
+  model: ""
+  tools: []
+  relevant_conditions: []
+
+observations:
+  actions: []
+  result_summary: ""
+  artifact_refs: []
+
+assessment:
+  outcome: "not-run" # not-run | reproduced | reproducible-sample | not-reproduced | inconclusive | blocked
+  claimed_failure_observed: "unknown" # unknown | yes | no | partial
+  user_confirmation_ref: ""
+  evidence_case_refs: []
+  notes: ""
+
+evidence_manifest:
+  - path: "artifacts/<output-file>"
+    sha256: "<file digest>"

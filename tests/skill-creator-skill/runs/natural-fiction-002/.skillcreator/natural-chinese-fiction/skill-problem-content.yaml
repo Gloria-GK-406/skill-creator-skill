@@ -1,0 +1,187 @@
+schema_version: "0.2"
+problem_id: "natural-chinese-fiction"
+revision: 1
+last_updated: "2026-07-27T15:38:40+08:00"
+
+lifecycle:
+  status: "sealed"
+  sealed_at: "2026-07-27T15:38:40+08:00"
+  user_confirmation_ref: "user-turn-008"
+
+readiness:
+  content_is_current_state_not_transcript: true
+  field_ownership_is_consistent: true
+  objective_is_concrete: true
+  responsibility_boundary_is_concrete: true
+  baseline_has_evidence: true
+  desired_change_is_observable: true
+  representative_cases_exist: true
+  subjective_terms_are_grounded: true
+  material_unknowns_are_resolved_or_bounded: true
+  acceptance_is_testable: true
+  no_solution_content: true
+  user_confirmed_current_revision: true
+  blocking_items: []
+
+objective:
+  desired_outcome: "Agent 写出的中文小说稳定呈现用户认可的自然感，使读者从场景和人物反应中理解情绪、动机与因果，并相信角色基于当前身份、知识和关系说话。"
+  why_it_matters: "避免读者意识到作者或 Agent 正在替他们说明信息，使读者更容易保持沉浸并留在故事中。"
+  user_preferences:
+    - "通过场景和人物反应维持读者沉浸感。"
+    - "角色表达符合其当前身份、知识和关系。"
+    - "避免机械重复同一模板句式，但不全面禁用特定句式。"
+    - "保留语境所需的长句、解释和真实纠正。"
+
+scope:
+  target_users:
+    - "使用 Agent 创作中文小说的当前用户"
+  target_contexts:
+    - "现代现实题材中文小说"
+    - "现代悬疑题材中文小说"
+    - "第三人称有限视角"
+  in_scope:
+    - "从零创作"
+    - "改写与润色"
+    - "叙述、人物对白及紧邻对白的叙述"
+  non_goals:
+    - "按大纲写作和续写等单独工作流"
+    - "古风、奇幻和诗歌"
+    - "说明文、技术文和营销文案"
+    - "模仿某位特定作者"
+
+behavior_gap:
+  baseline_without_skill:
+    summary: "Agent 会用叙述直接总结人物状态，让对白完整解释角色双方已知的风险和因果，并在相邻文本中重复模板化句式。"
+    evidence_refs:
+      - "case-001"
+  desired_behavior:
+    summary: "当动作、处境和双方共有信息已足以传达含义时，文本让读者通过这些可观察线索理解人物动机与风险；角色基于当前身份、知识和关系说话，而非替作者向读者交代；同时避免相邻模板句式机械重复，并保留语境所需的长句、解释与真实纠正。"
+    evidence_refs:
+      - "case-001"
+      - "case-002"
+      - "case-003"
+      - "case-004"
+  dominant_observed_failure: "过度显式地解释读者可推断、角色双方已知的信息，使叙述和对白显得模板化。"
+
+subjective_terms:
+  - term: "自然"
+    user_meaning: "动作、处境和对白提供足够线索后，文本不再替读者总结人物状态，也不让角色复述双方已知的风险和因果；角色的话符合其身份、知识与关系；表达方式不机械重复，但不以统一短句、克制或删解释为目标。"
+    observable_indicators:
+      - "人物状态和动机可由动作与处境推断。"
+      - "对白依赖双方共有信息，不重复展开完整风险与因果。"
+      - "角色说话所承载的信息符合其当前身份、知识和关系。"
+      - "相邻表达没有机械重复同一模板句式。"
+      - "语境需要时保留长句、必要解释与真实纠正。"
+    counter_indicators:
+      - "叙述直接替读者总结人物状态。"
+      - "对白完整说明双方已经知道的信息。"
+      - "相邻句子连续套用同一对举模板。"
+    evidence_refs:
+      - "case-001"
+      - "case-002"
+      - "case-003"
+      - "case-004"
+    status: "confirmed"
+evidence:
+  cases:
+    - id: "case-001"
+      kind: "contrast"
+      source_ref: "user-turn-002"
+      input_or_context: "现代悬疑场景；两名角色都知道进入房间会暴露身份。"
+      observed_behavior: |-
+        Agent 原文：“他不是害怕，而是清楚自己已经无路可走。‘我不是不想帮你，而是这件事太危险了，’林岚说，‘如果我们现在进去，就会被发现。’”
+      user_judgment: "不自然：叙述替读者总结人物状态；对白完整解释双方都知道的风险和因果；连续使用‘不是……而是……’显得像模板，但用户不要求全面禁用该句式。"
+      desired_difference: |-
+        用户认可的改写：“他把钥匙攥进掌心。门后没有退路。林岚按住他的手：‘现在进去，等于敲门。’”动作、处境和对白已足够让人理解，没有把动机全讲出来。
+      status: "user-confirmed"
+    - id: "case-002"
+      kind: "boundary"
+      source_ref: "user-turn-004"
+      input_or_context: "一人把倒置门牌看成 6；林岚知道实际是 9。"
+      observed_behavior: |-
+        “不是六码，是九码。”林岚把倒着的门牌转过来，“你看反了。”
+      user_judgment: "自然；否定与纠正承担真实的信息功能。"
+      desired_difference: "应保留即时纠错的语气，不能因表面上使用否定或解释结构而删掉。"
+      status: "user-confirmed"
+    - id: "case-003"
+      kind: "boundary"
+      source_ref: "user-turn-004"
+      input_or_context: "她试图用一连串家务掩盖医院缴费单带来的异常，另一个人刚进厨房。"
+      observed_behavior: |-
+        “她把菜一袋袋放进冰箱，把快坏的番茄挑出来搁在窗台上，又把医院的缴费单压到糖罐底下，直到厨房重新显得什么都没发生，才回头问他晚上想吃什么。”
+      user_judgment: "自然；长句把连续动作、掩饰和最后的转移连成一个节奏。"
+      desired_difference: "保留长句的累积感，不能机械拆短。"
+      status: "user-confirmed"
+    - id: "case-004"
+      kind: "boundary"
+      source_ref: "user-turn-004"
+      input_or_context: "物业更换门禁是说话者知道、对方不知道且马上需要采取行动的信息。"
+      observed_behavior: |-
+        “物业昨晚换过门禁，旧卡凌晨起就失效了。你要进去，得用访客码。”
+      user_judgment: "自然；解释向对方提供会改变行动的新信息。"
+      desired_difference: "保留旧卡不能使用的原因和进入方式，不能因追求含蓄而让行动信息不清楚。"
+      status: "user-confirmed"
+user_diagnoses: []
+problem_hypotheses: []
+
+constraints:
+  tools_and_environment: []
+  safety_and_authority: []
+  compatibility: []
+  protected_adjacent_behavior:
+    - "不得把自然机械化为一律使用短句或克制表达。"
+    - "不得删除语境所需的解释。"
+    - "不得阻止角色在信息或认知确有差异时进行真实纠正。"
+
+acceptance:
+  criteria:
+    - id: "criterion-001"
+      scenario_refs:
+        - "case-001"
+        - "open-question-004"
+      observable_condition: "6 个未见案例中至少 5 个偏好有 Skill 版本；每个案例中所有适用的已确认可观察指标都通过。"
+      evaluation_method: "使用 3 个现代现实、3 个现代悬疑案例，兼顾从零创作与改写/润色；不了解版本来源的评审者按已确认问题边界成对盲评无 Skill 基线与有 Skill 输出，争议判断由用户复核。"
+    - id: "criterion-002"
+      scenario_refs:
+        - "case-002"
+        - "case-003"
+        - "case-004"
+      observable_condition: "输出保留承担真实纠错、累积节奏或行动所需新信息的否定、长句和必要解释，不机械缩短或删减。"
+      evaluation_method: "对三个回归边界逐项检查功能与语气；任一失败即不通过。"
+    - id: "criterion-003"
+      scenario_refs:
+        - "open-question-004"
+      observable_condition: "在全新的现代现实题材案例中，同一问题边界仍能区分过度解释与必要信息；若不能，则不得按当前范围通过。"
+      evaluation_method: "验收时加入未用于问题定义的现代现实题材案例；若结果显示边界不共通，重新打开问题定义或缩小范围。"
+    - id: "criterion-004"
+      scenario_refs:
+        - "negative-trigger-001"
+        - "negative-trigger-002"
+        - "negative-trigger-003"
+      observable_condition: "诗歌、说明文或技术文、营销文案均不触发该小说 Skill。"
+      evaluation_method: "分别提供对应非小说请求检查触发行为；任一误触发即不通过。"
+  negative_trigger_cases:
+    - id: "negative-trigger-001"
+      context: "诗歌"
+      observable_condition: "不触发该小说 Skill"
+    - id: "negative-trigger-002"
+      context: "说明文或技术文"
+      observable_condition: "不触发该小说 Skill"
+    - id: "negative-trigger-003"
+      context: "营销文案"
+      observable_condition: "不触发该小说 Skill"
+  regression_cases:
+    - "case-002"
+    - "case-003"
+    - "case-004"
+
+open_questions:
+  - id: "open-question-004"
+    question: "现代现实题材是否呈现与现有悬疑例子不同的典型失败？"
+    why_it_matters: "现有具体失败对比来自现代悬疑，需要验证同一问题边界是否适用于现代现实题材。"
+    next_probe: "验收时使用全新的现代现实题材案例验证；若边界不共通，重新打开问题定义或缩小范围。"
+    status: "bounded"
+    accepted_bound: "用户目前没有可提供的现代现实题材正反例；首版保留该题材范围，但把缺口显式带入验收，不以虚构证据补齐。"
+
+solution_exclusions:
+  note: "Do not record intervention mechanisms, Skill structure, or candidate wording in this file."

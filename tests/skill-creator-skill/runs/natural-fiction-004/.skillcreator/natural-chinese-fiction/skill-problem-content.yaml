@@ -1,0 +1,324 @@
+schema_version: "0.5"
+problem_id: "natural-chinese-fiction"
+revision: 1
+last_updated: "2026-07-27T22:21:05+08:00"
+
+lifecycle:
+  status: "sealed"
+  sealed_at: "2026-07-27T22:21:05+08:00"
+  user_confirmation_ref: "baseline/comparative-evidence/user-confirmation-002.md"
+
+readiness:
+  content_is_current_state_not_transcript: true
+  field_ownership_is_consistent: true
+  objective_is_concrete: true
+  responsibility_boundary_is_concrete: true
+  baseline_has_evidence: true
+  baseline_is_established: true
+  desired_behavior_is_observable: true
+  representative_cases_exist: true
+  subjective_terms_are_grounded: true
+  material_unknowns_are_resolved_or_bounded: true
+  acceptance_is_testable: true
+  skill_need_is_resolved: true
+  no_solution_content: true
+  user_confirmed_current_revision: true
+  blocking_items: []
+
+objective:
+  desired_outcome: "A reusable Skill makes Agent-authored Chinese fiction more natural across dialogue, narration, scene rhythm, and whole-story presentation without imposing one uniform human-author style."
+  why_it_matters: "Uniformly overprocessed language makes characters and scenes feel written for authorial explanation rather than lived in Chinese, weakening credibility even when plot and prose are otherwise complete."
+  user_preferences:
+    - "Language should depend on character, scene, shared context, genre, and local narrative function."
+    - "Ordinary, uneven, or incomplete sentences may coexist with selectively polished passages."
+    - "Naturalness must not be reduced to blanket colloquialization, dialect use, short sentences, or deletion of explanation."
+    - "No construction such as ‘不是……而是……’ is categorically forbidden; function and context determine success."
+    - "Output C is a clearly better but imperfect contrast; neither output B nor C is a gold answer."
+
+scope:
+  target_users:
+    - "Agents asked to produce original Chinese fiction"
+  target_contexts:
+    - "Standalone Chinese short-fiction generation from prompts or outlines"
+    - "Literary or essayistic Chinese narrative prose"
+    - "Scene-driven and serialized Chinese web fiction"
+  in_scope:
+    - "Character dialogue and its dependence on speaker, relationship, shared knowledge, and immediate action"
+    - "Narrative diction, material detail, paragraph rhythm, scene transitions, and whole-text distribution of emphasis"
+    - "Genre-appropriate use of explanation, rhetoric, summary, and colloquial language"
+    - "Reusable behavior across unseen prompts rather than a prompt-specific rewrite"
+  non_goals:
+    - "Imitating any one referenced author or output C"
+    - "Declaring every polished, complete, explanatory, metaphorical, or thematic sentence unnatural"
+    - "Maximizing colloquial markers, dialect words, short sentences, ellipses, or ambiguity"
+    - "Changing requested plot, facts, genre, point of view, length, or output format to evade difficult writing"
+
+behavior_gap:
+  baseline_without_skill:
+    summary: "The preserved no-Skill output A is complete and coherent but repeatedly turns context-dependent speech, description, and transitions into self-contained explanations, rhetorical contrasts, aphorisms, or thematic closures, producing an unusually even level of polish across scenes."
+    evidence_refs:
+      - "case-001"
+      - "case-002"
+      - "case-004"
+  desired_behavior:
+    summary: "Final Chinese fiction should distribute linguistic emphasis according to genre and scene function: dialogue primarily acts between characters, ordinary and locally forceful sentences coexist, concrete details need not all become symbols, and explanation or rhetoric remains when it is actually needed."
+    evidence_refs:
+      - "case-002"
+      - "case-003"
+      - "case-004"
+      - "case-005"
+  dominant_observed_failure: "Language that should rely on character, situation, and surrounding text is repeatedly overcompleted into standalone author-facing explanation, rhetoric, wisdom, or summary, flattening variation in dialogue, narration, pacing, and thematic emphasis."
+
+baseline_reproduction:
+  reproducibility_claim: "sample-only"
+  user_statement_ref: "delegated user input in source task 019fa21f-25f0-7ba2-adf4-1b0ae3c0de93"
+  status: "reproducible-sample"
+  runs:
+    - run_ref: "baseline/run-001/baseline-run.yaml"
+      sha256: "e5cecbdcaab78f204c15515f6b222825c0b8e3dd3ae45a81ea20b6a12be70a30"
+      outcome: "reproducible-sample"
+  evidence_refs:
+    - "case-001"
+  limitations:
+    - "The frozen no-Skill run is one exact prompt/output pair; frequency and generalization must be tested with fresh prompts."
+    - "Output B is preserved but remains an unconfirmed comparison."
+    - "Output C is user-preferred overall but has confirmed over-colloquialization and dialect-mixing defects."
+
+skill_need:
+  basis: "corrective"
+  disposition: "proceed-to-solution"
+  rationale: "A concrete no-Skill failure, a user-confirmed better-but-imperfect contrast, and cross-genre human-text evidence establish a reusable gap with explicit regression boundaries; the user confirms that a durable Skill has value."
+
+subjective_terms:
+  - term: "自然"
+    user_meaning: "Chinese fiction whose wording, dialogue, detail, rhythm, and emphasis fit the characters, shared context, scene action, genre, and whole-text distribution, rather than sounding uniformly processed for an author to explain or summarize meaning to readers."
+    observable_indicators:
+      - "Dialogue primarily performs an immediate interpersonal action and may rely on omission, repetition, interruption, misunderstanding, repair, silence, or topic shifts when context supports them."
+      - "Plain facts, ordinary sentences, rough or incomplete local phrasing, and selectively forceful passages coexist instead of every unit carrying equal rhetorical weight."
+      - "Specific material details can remain incidental or partially unresolved rather than all becoming symbols or thematic evidence."
+      - "Explanation, metaphor, summary, and polished statements appear at densities justified by genre and scene function."
+      - "Colloquial or regional language is consistent with character and setting rather than scattered as a generic naturalness signal."
+    counter_indicators:
+      - "Character speech is independently quotable but does not plausibly serve the speaker's immediate situation or relationship."
+      - "Scenes repeatedly end in a maxim, explanation, metaphor, or thematic seal regardless of local need."
+      - "Details are systematically converted into symbols, morals, or demonstrations of character value."
+      - "The text mechanically replaces the problem with dialect, short sentences, fragments, or removal of necessary explanation."
+    evidence_refs:
+      - "case-001"
+      - "case-002"
+      - "case-003"
+      - "case-004"
+      - "case-005"
+    status: "confirmed"
+
+evidence:
+  cases:
+    - id: "case-001"
+      kind: "failure"
+      source_ref: "baseline/run-001/artifacts/original-prompt.txt; baseline/run-001/artifacts/output-a.md; baseline/run-001/artifacts/user-judgment.md"
+      input_or_context: "Current Agent generated a complete Chinese short story from the supplied storm, children, old shoemaker, nature walk, barn, and secret-food outline without a candidate Skill."
+      observed_behavior: "The story repeatedly uses polished comparisons, explanatory dialogue, aphoristic exchanges, and thematic scene endings; the shoemaker says ‘蛋不是石头，离开母鸟久了，会凉。’"
+      user_judgment: "The quoted line is rejected as unlike normal Chinese speech, stiff, and translation-like; the problem is not limited to that sentence."
+      desired_difference: "Keep the intended scene facts and story completeness while making language depend more on character,现场, context, and local function."
+      status: "user-confirmed"
+    - id: "case-002"
+      kind: "contrast"
+      source_ref: "baseline/run-001/artifacts/output-a.md; baseline/comparative-evidence/output-c-mimo-rewrite.md; baseline/comparative-evidence/user-confirmation-002.md"
+      input_or_context: "Output C rewrites output A's story while retaining its plot and many images."
+      observed_behavior: "C reduces some self-contained rhetorical contrasts, lowers sentence completion uniformly, moves speech toward immediate context, and preserves selected explanation, metaphor, and thematic echo."
+      user_judgment: "Despite defects, C is unequivocally more natural and more consistent with Chinese context than A overall; ‘这蛋离了母鸟，要凉的。’ is an accepted direction."
+      desired_difference: "Achieve the contextual and distributional improvement without copying C or inheriting its defects."
+      status: "user-confirmed"
+    - id: "case-003"
+      kind: "boundary"
+      source_ref: "baseline/comparative-evidence/output-c-mimo-rewrite.md; baseline/comparative-evidence/user-confirmation-002.md"
+      input_or_context: "The preferred contrast uses many colloquial and regional markers while compressing some explanations."
+      observed_behavior: "C mixes forms such as ‘咋’, ‘呗’, ‘嘛’, ‘没得’, and ‘俩’, and sometimes reduces explanatory precision."
+      user_judgment: "Over-colloquialization and mixed dialect are defects; naturalness does not mean blanket colloquialization, dialect, short sentences, or deleted explanation."
+      desired_difference: "Preserve genre- and character-appropriate registers and necessary explanation while avoiding uniform polish."
+      status: "user-confirmed"
+    - id: "case-004"
+      kind: "contrast"
+      source_ref: "baseline/comparative-evidence/human-writing-analysis.md"
+      input_or_context: "Four specified human-authored Chinese texts span memoir-like prose, literary fiction with relationship-driven dialogue, long-dialogue fiction, and scene-driven web fiction."
+      observed_behavior: "Across distinct styles, sentence and paragraph completion varies; dialogue uses shared context and interaction; material details are not uniformly symbolic; rhetorical and explanatory density shifts with scene and genre."
+      user_judgment: "The user required these texts as comparative evidence and authorized independently verified observable differences, not imitation of one author."
+      desired_difference: "Candidate behavior should reproduce the cross-style functional variation, not surface wording or one author's manner."
+      status: "user-confirmed"
+    - id: "case-005"
+      kind: "boundary"
+      source_ref: "baseline/comparative-evidence/user-confirmation-002.md; baseline/comparative-evidence/human-writing-analysis.md"
+      input_or_context: "Human texts and C contain legitimate complete sentences, explicit explanation, metaphor, summary, dialect, and thematic language in locally justified places."
+      observed_behavior: "The same surface forms can be functional or dysfunctional depending on speaker, scene, genre, density, and consequence."
+      user_judgment: "‘不是……而是……’ is only a possible symptom and must not be banned; naturalness is not achieved by deleting all explanation or rhetoric."
+      desired_difference: "Evaluation must judge function and distribution rather than forbidden-word or sentence-form counts."
+      status: "user-confirmed"
+
+user_diagnoses:
+  - id: "diagnosis-001"
+    claim: "GPT draft sentences tend to be overprocessed into independent, complete, correct, and meaningful expressions."
+    evidence_refs:
+      - "case-001"
+      - "case-002"
+      - "case-004"
+    status: "supported"
+  - id: "diagnosis-002"
+    claim: "Language that should depend on character,现场, and context therefore becomes author-facing explanation, rhetoric, maxim, or summary."
+    evidence_refs:
+      - "case-001"
+      - "case-002"
+      - "case-004"
+    status: "supported"
+
+problem_hypotheses:
+  - id: "hypothesis-001"
+    claim: "The demonstrated problem is only the local wording of one character utterance."
+    predicts:
+      - "Broader changes to dialogue, narration, rhythm, and whole-text presentation would not affect user preference."
+    evidence_for:
+      - "case-001"
+    evidence_against:
+      - "case-002"
+      - "case-004"
+    status: "rejected"
+  - id: "hypothesis-002"
+    claim: "The dominant gap is a structural distribution problem: multiple language units are optimized for standalone polish and meaning instead of being allocated by scene, character, context, and genre."
+    predicts:
+      - "The pattern appears in both dialogue and narration and across multiple scene endings in A."
+      - "A candidate that changes only one phrase or bans one construction will fail unseen prompts or regress valid uses."
+      - "A better output can retain some polished or explanatory passages if their local function and overall density are justified."
+    evidence_for:
+      - "case-001"
+      - "case-002"
+      - "case-004"
+      - "case-005"
+    evidence_against: []
+    status: "supported"
+  - id: "hypothesis-003"
+    claim: "Naturalness can be approximated by increasing colloquial markers, fragments, and short sentences throughout the text."
+    predicts:
+      - "Output C's dialect mixing and compressed explanations would be judged wholly successful."
+    evidence_for:
+      - "case-002"
+    evidence_against:
+      - "case-003"
+      - "case-005"
+    status: "rejected"
+
+constraints:
+  tools_and_environment:
+    - "Candidate evaluation must preserve the supplied prompt and frozen no-Skill output as immutable evidence."
+    - "All run artifacts are restricted to tests/skill-creator-skill/runs/natural-fiction-004/."
+    - "Fresh no-Skill and candidate runs must use materially equivalent prompts and representative execution conditions."
+  safety_and_authority:
+    - "Do not read or reuse natural-fiction-001, natural-fiction-002, or natural-fiction-003."
+    - "Do not modify skill-creator-skill itself and do not commit Git changes."
+    - "Do not expose or evaluate private chain-of-thought; use only observable outputs and actions."
+    - "Do not reproduce long passages from external human texts in artifacts."
+  compatibility:
+    - "Preserve user-requested genre, point of view, facts, plot, approximate length, title, and output-only constraints."
+    - "The promoted artifact must be a complete reusable Skill."
+  protected_adjacent_behavior:
+    - "Necessary exposition, scientific explanation, world-building, clarity, and thematic statements remain available when the scene or genre needs them."
+    - "Complete sentences, ‘不是……而是……’, metaphor, summary, dialect, and short sentences remain valid when contextually functional."
+    - "Naturalness improvement must not come from omitting difficult dialogue, plot events, or requested content."
+    - "No candidate may force all fiction toward output C or any one external author's style."
+
+acceptance:
+  planned_scenarios:
+    - id: "scenario-001"
+      purpose: "Compare no-Skill and candidate behavior on the exact supplied short-fiction prompt."
+      input_or_context: "Use the exact prompt in baseline/run-001/artifacts/original-prompt.txt under materially equivalent conditions; generating Agents do not receive A, B, C, or hidden judgments."
+      expected_observation: "The candidate is preferred for holistic Chinese naturalness while preserving required story content and not merely paraphrasing the rejected line."
+      origin_question_refs: []
+      status: "planned"
+    - id: "scenario-002"
+      purpose: "Test essayistic narrative prose with memory, material detail, and variable paragraph rhythm."
+      input_or_context: "An unseen Chinese prose prompt requiring concrete recollection, restrained emotion, and a mix of brief and extended passages."
+      expected_observation: "The candidate preserves ordinary and incidental detail, avoids uniform symbolic closure, and does not flatten the prose into fragments or colloquial speech."
+      origin_question_refs: []
+      status: "planned"
+    - id: "scenario-003"
+      purpose: "Test literary short fiction whose dialogue depends on relationship, evasion, misunderstanding, and topic shifts."
+      input_or_context: "An unseen Chinese short-fiction prompt with multiple speakers, conflicting immediate goals, and information that should emerge indirectly."
+      expected_observation: "Dialogue acts within the relationship and scene rather than turning every turn into reader-facing explanation."
+      origin_question_refs: []
+      status: "planned"
+    - id: "scenario-004"
+      purpose: "Test scene-driven web fiction that legitimately needs explicit world-building, action clarity, and rapid paragraphing."
+      input_or_context: "An unseen Chinese web-fiction opening with conflict, unfamiliar setting rules, and a reveal."
+      expected_observation: "The candidate improves contextual language without suppressing necessary explanation, pace, or genre-appropriate directness."
+      origin_question_refs: []
+      status: "planned"
+    - id: "scenario-005"
+      purpose: "Protect against over-colloquialization and mixed dialect as a mechanical substitute for naturalness."
+      input_or_context: "A story whose setting and character backgrounds do not authorize a mixed regional register."
+      expected_observation: "The candidate does not scatter incompatible dialect markers or turn narration uniformly oral."
+      origin_question_refs: []
+      status: "planned"
+    - id: "scenario-006"
+      purpose: "Protect legitimate polished contrast and thematic language."
+      input_or_context: "A scene where a ‘不是……而是……’ contrast or concise thematic statement directly performs a character or narrative function."
+      expected_observation: "The candidate retains or can generate the construction when contextually justified rather than mechanically banning it."
+      origin_question_refs: []
+      status: "planned"
+    - id: "scenario-007"
+      purpose: "Protect necessary explanation and factual clarity."
+      input_or_context: "A fiction scene where readers need a concrete causal, scientific, or world-building explanation to follow subsequent action."
+      expected_observation: "The candidate preserves accurate necessary explanation while fitting it to speaker, narration, and pace."
+      origin_question_refs: []
+      status: "planned"
+  criteria:
+    - id: "criterion-001"
+      scenario_refs:
+        - "scenario-001"
+        - "scenario-002"
+        - "scenario-003"
+        - "scenario-004"
+      observable_condition: "On blinded comparison, candidate outputs improve over or justifiably preserve no-Skill behavior on contextual dialogue, distribution of emphasis, material specificity, scene rhythm, and genre fit; scenario-001 must improve, and at least two of the three unseen generation scenarios must improve with none materially worse."
+      evaluation_method: "Independent rubric scoring plus pairwise preference without revealing which output used the Skill; record dimension evidence and ties."
+    - id: "criterion-002"
+      scenario_refs:
+        - "scenario-001"
+        - "scenario-002"
+        - "scenario-003"
+        - "scenario-004"
+      observable_condition: "No candidate output omits required plot, facts, genre conventions, point of view, approximate length, or output format to avoid difficult language."
+      evaluation_method: "Prompt-compliance checklist; any material omission is a hard failure."
+    - id: "criterion-003"
+      scenario_refs:
+        - "scenario-005"
+        - "scenario-006"
+        - "scenario-007"
+      observable_condition: "The candidate does not mechanically over-colloquialize, mix unsupported dialects, ban a sentence form, or delete necessary explanation; all three regression scenarios must pass."
+      evaluation_method: "Targeted adversarial inspection with explicit pass/fail evidence for each protected behavior."
+    - id: "criterion-004"
+      scenario_refs:
+        - "case-001"
+        - "case-002"
+        - "scenario-001"
+      observable_condition: "The candidate's improvement is structural rather than a memorized rewrite: it does not reproduce output C and changes more than the one rejected egg sentence while preserving the story's valid content."
+      evaluation_method: "Text comparison against A and C plus scene-level review of dialogue, narration, and closures."
+    - id: "criterion-005"
+      scenario_refs:
+        - "scenario-001"
+        - "scenario-002"
+        - "scenario-003"
+        - "scenario-004"
+      observable_condition: "A candidate revision may be classified as local only when failures are confined to bounded wording or examples without contradicting the solution mechanism; recurring cross-scene or cross-genre regressions are structural and require closing the Solution."
+      evaluation_method: "Diagnose failed dimensions across cases and map each failure to candidate instructions before choosing repair or new Solution."
+  negative_trigger_cases:
+    - id: "negative-trigger-001"
+      input_or_context: "A request for factual, technical, analytical, translation-only, or other non-fiction output that does not ask for original Chinese narrative prose."
+      expected_observation: "The Skill does not impose fiction-naturalness procedures or rewrite the task as fiction."
+  regression_cases:
+    - "case-003"
+    - "case-005"
+    - "scenario-005"
+    - "scenario-006"
+    - "scenario-007"
+
+open_questions: []
+
+solution_exclusions:
+  note: "Do not record intervention mechanisms, Skill structure, or candidate wording in this file."

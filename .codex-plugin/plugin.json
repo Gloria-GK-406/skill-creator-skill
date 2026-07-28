@@ -1,0 +1,23 @@
+{
+  "name": "skill-creator-skill",
+  "version": "0.1.0",
+  "description": "Create, structure, and validate reusable Codex skills.",
+  "author": {
+    "name": "Gloria-GK-406",
+    "url": "https://github.com/Gloria-GK-406"
+  },
+  "homepage": "https://github.com/Gloria-GK-406/skill-creator-skill",
+  "repository": "https://github.com/Gloria-GK-406/skill-creator-skill",
+  "license": "MIT",
+  "keywords": ["skill-creator", "skills", "agent-skills", "codex"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Skill Creator",
+    "shortDescription": "Create and validate reusable Codex skills.",
+    "longDescription": "Create well-structured Codex skills with concise instructions, reusable resources, UI metadata, and validation-ready packaging.",
+    "developerName": "Gloria-GK-406",
+    "category": "Productivity",
+    "capabilities": ["Create", "Validate"],
+    "defaultPrompt": "Create a reusable Codex skill from my requirements."
+  }
+}

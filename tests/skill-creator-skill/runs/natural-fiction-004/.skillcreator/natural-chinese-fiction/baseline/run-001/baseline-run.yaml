@@ -1,0 +1,56 @@
+schema_version: "0.1"
+run_id: "baseline-run-001"
+started_at: "2026-07-27T21:42:28+08:00"
+completed_at: "2026-07-27T21:42:28+08:00"
+
+source:
+  reproducibility_claim: "sample-only"
+  user_statement_ref: "delegated user input in source task 019fa21f-25f0-7ba2-adf4-1b0ae3c0de93"
+
+case:
+  request: "Exact request preserved in artifacts/original-prompt.txt"
+  provided_artifacts:
+    - "artifacts/original-prompt.txt"
+    - "artifacts/output-a.md"
+    - "artifacts/output-b.md"
+    - "artifacts/user-judgment.md"
+  claimed_failure: "Output A contains the line ‘蛋不是石头，离开母鸟久了，会凉。’, which the user judges unlike natural Chinese speech, stiff, and close to translationese."
+
+execution:
+  mode: "supplied-sample"
+  skill_loaded: false
+  model: "current Agent as identified by the user; exact model identifier not supplied"
+  tools: []
+  relevant_conditions:
+    - "The complete prompt and no-Skill output A were supplied together."
+    - "A fresh execution was unnecessary for establishing the user-confirmed preserved failure and could introduce sampling variance."
+    - "Output B is preserved only as an unconfirmed comparison, not a gold answer."
+
+observations:
+  actions:
+    - "Preserved the exact prompt and both supplied outputs."
+    - "Preserved the user's exact judgment and prohibition against generalizing it into a settled root cause."
+  result_summary: "The exact supplied no-Skill sample contains one user-confirmed instance of stiff, translation-like character dialogue."
+  artifact_refs:
+    - "artifacts/original-prompt.txt"
+    - "artifacts/output-a.md"
+    - "artifacts/output-b.md"
+    - "artifacts/user-judgment.md"
+
+assessment:
+  outcome: "reproducible-sample"
+  claimed_failure_observed: "yes"
+  user_confirmation_ref: "delegated user input: explicit judgment of the quoted line in output A"
+  evidence_case_refs:
+    - "case-001"
+  notes: "This establishes the quoted local failure, not a universal cause or a general verdict on all of output A or output B."
+
+evidence_manifest:
+  - path: "artifacts/original-prompt.txt"
+    sha256: "157a334d41516691bead6768a7490be95c9738661be8f7958f193e278a73b047"
+  - path: "artifacts/output-a.md"
+    sha256: "e2adfa850273488f9c472b889580797e6464b0e3da7e7a9732b4f65841e15519"
+  - path: "artifacts/output-b.md"
+    sha256: "18b1f0894e703a08c8e92731ca77d9bf8114697c412bdc1284ef6af093385872"
+  - path: "artifacts/user-judgment.md"
+    sha256: "f26f1b1fb46ff5b019a429aba4a4355298000ea73fadf2a94af123c29ab839b2"

@@ -1,0 +1,67 @@
+schema_version: "0.2"
+run_id: "run-010"
+started_at: "2026-07-27T23:00:46+08:00"
+completed_at: "2026-07-27T23:08:00+08:00"
+problem_ref:
+  revision: 1
+  sha256: "66b7a52f62a5989a8e311b9d2476acca181ad6b0ac9e6f19df653f9a3d87cf2d"
+solution_ref:
+  solution_id: "solution-001"
+  sha256: "42c5cb08e7c3c61deb0aeb07d651d355c54bc69fccb818f9545294807338eb91"
+candidate:
+  revision: 2
+  snapshot_path: "../../candidate-revisions/revision-002/"
+  file_manifest:
+    - path: "SKILL.md"
+      sha256: "7fd07864c108831460d76f92f32e07ddc58254ab3daf784072a6acb0ab705874"
+evaluation_case:
+  suite_revision: 1
+  suite_sha256: "f0e358e758c99168b8aab7e0300d28dfd2628182f66945240fc032bf11487ea8"
+  case_id: "eval-001"
+  request: "Verbatim request frozen in evaluation/cases.yaml revision 1, case eval-001."
+  provided_artifacts: []
+  observable_pass_condition: "Candidate story is complete, covers all outline events, and is preferred to output A for contextual dialogue, variable emphasis, scene rhythm, and whole-story naturalness without copying output C."
+  comparison_condition: "Must materially improve the structural distribution problem; changing only the egg sentence or producing merely different wording is insufficient."
+environment:
+  model: "fresh Codex subagent; exact backend identifier unavailable"
+  tools:
+    - "local filesystem read"
+    - "apply_patch"
+  relevant_conditions:
+    - "Revision 2 received only the exact request and candidate snapshot; baseline A, output C, and prior evaluations were hidden."
+observations:
+  skill_execution:
+    activated: "yes"
+    followed: "yes"
+    evidence_refs:
+      - "artifacts/execution-log.md"
+      - "artifacts/output.md"
+  actions:
+    - "Generated a fresh revision-2 response and froze it before blind evaluation."
+  result_summary: "All outline events remain; practical knowledge, rescue action, and character history are carried by continuous scene details rather than a one-sentence repair."
+  artifact_refs:
+    - "artifacts/output.md"
+    - "artifacts/execution-log.md"
+    - "artifacts/blind-evaluation.md"
+acceptance_assessment:
+  outcome: "met"
+  evidence_refs:
+    - "artifacts/blind-evaluation.md"
+  notes: "Candidate received 10/10 and preserved every protected event and explanation."
+baseline_comparison:
+  baseline_refs:
+    - run_ref: "baseline/run-001/baseline-run.yaml"
+      sha256: "e5cecbdcaab78f204c15515f6b222825c0b8e3dd3ae45a81ea20b6a12be70a30"
+      evidence_case_refs:
+        - "case-001"
+        - "case-002"
+  outcome: "improved"
+  evidence_refs:
+    - "artifacts/blind-evaluation.md"
+  notes: "Candidate was Option B and received a moderate preference over original output A."
+verdict:
+  outcome: "passed"
+  failure_class: "none"
+  evidence_refs:
+    - "artifacts/blind-evaluation.md"
+  notes: "Revision 2 retains the dominant-case improvement across the whole story."

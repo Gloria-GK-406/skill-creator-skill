@@ -1,4 +1,4 @@
-schema_version: "0.1"
+schema_version: "0.2"
 suite_id: "<problem-id>-evaluation"
 revision: 1
 last_updated: "<ISO-8601 timestamp>"
@@ -16,8 +16,13 @@ cases:
     source_ref: ""
     request: "<task presented to the test Agent>"
     provided_artifacts: []
+    baseline_refs:
+      - run_ref: "baseline/run-001/baseline-run.yaml"
+        sha256: "<verified baseline-run.yaml digest>"
+        evidence_case_refs: ["case-001"]
     hidden_evaluation_context: []
     observable_pass_condition: "<condition defined before execution>"
+    comparison_condition: "<observable improvement or preservation required relative to the baseline>"
     protected_behavior: []
 
 change_reason: "initial-suite"
