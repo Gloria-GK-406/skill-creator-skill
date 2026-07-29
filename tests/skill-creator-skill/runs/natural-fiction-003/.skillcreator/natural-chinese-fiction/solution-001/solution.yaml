@@ -1,9 +1,0 @@
-schema_version: "0.2"
-solution_id: "solution-001"
-problem_sha256: "377494a7439c8eab76c671d8674641a7536f9f9cc7e9d25bde0dd07086deab00"
-status: "sealed"
-
-core_problem_hypothesis: "Agent 缺少按有限视角、角色共同知识与当前交流功能分配信息显隐程度的情境判断，因而容易用完整解释替代读者可自行完成的推断，并把局部表面特征误当成通用的自然度规则。"
-solution_hypothesis: "提供一套以视角可知性、角色是否共享信息及表达在当前语境中的必要功能为依据的情境化写作指导，使 Agent 在信息已由动作、处境或共同知识充分承载时减少重复说明，同时保留真实纠正、合理长句和行动所需的明确解释。"
-skill_template: "docs/skill-templates/knowledge-guidance.md"
-additional_info: []

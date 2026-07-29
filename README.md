@@ -17,7 +17,12 @@ A Codex plugin repository for creating, modifying, and validating reusable skill
 └── skills/
     └── skill-creator-skill/
         ├── SKILL.md
-        └── agents/openai.yaml
+        ├── agents/openai.yaml
+        ├── assets/skill-templates/
+        └── references/
+            ├── runtime-sdd.md
+            ├── runtime-standalone.md
+            └── lifecycle-stage instructions
 ```
 
 The repository follows the same plugin-style layout as `rks-knowledge-db-skill`: repository-level metadata stays at the root, while each publishable skill lives under `skills/`.
@@ -26,8 +31,12 @@ The experimental template catalog is documented in [`docs/skill-templates/catalo
 
 Versioned third-party samples and local analysis live under [`docs/reference-skills/`](docs/reference-skills/). They are research inputs, not registered or installed skills.
 
-Validate the skill with:
+The Skill uses the active SDD controller's native runtime when hosted and one lightweight runtime document when standalone.
+
+Validate metadata and local references with:
 
 ```text
-python3 /path/to/skill-creator/scripts/quick_validate.py skills/skill-creator-skill
+ruby tests/skill-creator-skill/validate_workflow_contract.rb
 ```
+
+Run the installed Skill validator separately when packaging or publishing.

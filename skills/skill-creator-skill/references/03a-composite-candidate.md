@@ -1,38 +1,20 @@
 # Build a Composite Candidate
 
-Use this stage only for `implementation_shape: composite`. A composite candidate is one coordinator plus independently callable component Skills, not a folder split made only to shorten files.
+Use this path only when the active hypothesis requires a coordinator plus independently callable component Skills. Do not split merely to shorten files or stage instructions.
 
-## Seal the Composition
+## Define the Composition
 
-Create `composition.yaml` from the bundled asset before sealing `solution.yaml`:
+- Give each component one independently callable responsibility, explicit input and output, and local acceptance boundary.
+- Keep routing, stage order, transfer decisions, and root completion in the coordinator.
+- Keep independently executable methods inside their components.
+- Define what each handoff must preserve and how invalid transfers stop or recover.
+- Keep the graph acyclic. A bounded internal iteration belongs inside a component that can terminate independently.
+- Reuse an existing Skill only at a known version identity and preserve its own responsibility boundary.
 
-- define exactly one component with `role: coordinator`;
-- give every component one responsibility plus nonempty input, output, and acceptance contracts;
-- use `source: generated` without source fields, or `source: reused` with an exact `source_ref` and `source_sha256`;
-- define every transfer as an edge with a contract and explicit invalid-transfer stop or recovery behavior;
-- define representative multi-component paths as ordered component sequences;
-- keep root user acceptance in the root evaluation, not in component contracts;
-- reject cycles. A bounded iterative process belongs inside an independently terminating component, not in the composition graph.
+Represent the composition in the candidate Skill bundle and the selected runtime's current hypothesis or host-native design artifact. Do not introduce a second composition schema merely to duplicate paths and dependencies that the bundle or host already establishes.
 
-Component Skill paths and scoped evaluation paths are derived from component, edge, and path IDs. Do not persist duplicate path fields, coordinator IDs, dependency lists, or “independently callable” booleans.
+## Iterate Locally, Verify Globally
 
-A reused `source_ref` is either an absolute filesystem path or a problem-workspace-relative path. For a file, `source_sha256` is that file's digest. For a directory, it is the SHA-256 of the canonical manifest formed by sorting every regular file by relative path and concatenating `<file-sha256><two spaces><relative-path><newline>`. Symbolic links are invalid. The validator resolves the source and verifies this digest; a plausible-looking hash alone is not a pin.
+When one component fails while its boundary remains valid, revise only that component under the active version policy. Rerun its local cases, affected interfaces, impacted multi-component paths, then the entire root evaluation on one consistent complete-bundle revision.
 
-Set `status: sealed`, write `composition.sha256`, and stop editing. Add that digest to the composite `solution.yaml`. Any change to component membership, responsibilities, edge contracts, or main topology requires a successor solution.
-
-## Build the Bundle
-
-Build under the fixed layout:
-
-```text
-solution-NNN/
-├── composition.yaml
-├── composition.sha256
-├── bundle/skills/<component-id>/
-├── component-revisions/<component-id>/revision-NNN/
-└── candidate-revisions/revision-NNN/
-```
-
-Use the solution's primary template for the coordinator and each component's declared template for that component. Keep routing, stage order, and completion gates in the coordinator; keep independently executable methods in components. Do not duplicate operating instructions.
-
-Every component edit creates a new immutable component revision and complete-bundle revision. Manifest every file in both scopes. In each run, `candidate.component_revisions` contains exactly one entry per composition component: `id`, positive `revision`, fixed `snapshot_path: skills/<component-id>/`, and a complete component-local `file_manifest`. Every component manifest must be an exact subset of the complete bundle manifest. Validate each Skill and the composition before routing to evaluation.
+Changing component membership, responsibilities, handoff contracts, or main topology creates a successor hypothesis. Component-local success never establishes root acceptance by itself.

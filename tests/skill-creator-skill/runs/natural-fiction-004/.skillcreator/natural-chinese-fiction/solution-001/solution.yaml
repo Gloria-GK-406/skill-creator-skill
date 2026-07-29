@@ -1,9 +1,0 @@
-schema_version: "0.2"
-solution_id: "solution-001"
-problem_sha256: "66b7a52f62a5989a8e311b9d2476acca181ad6b0ac9e6f19df653f9a3d87cf2d"
-status: "sealed"
-
-core_problem_hypothesis: "The Agent allocates standalone completeness, explicit meaning, and rhetorical closure to too many local units instead of varying linguistic effort by character action, shared context, scene load, and genre, so valid devices become structurally overdistributed."
-solution_hypothesis: "A short stage-gated writing workflow that assigns each scene and dialogue turn an immediate function before drafting, then audits only the distribution and contextual fit of emphasized language, will reduce structural overprocessing while preserving locally necessary explanation, rhetoric, and genre conventions."
-skill_template: "workflow-methodology"
-additional_info: []

@@ -1,0 +1,41 @@
+kind: rks-sdd-execution
+controller: sdd-lite
+contract:
+  path: "./TaskContract.md"
+  revision: 1
+current_stage: verification
+state: completed
+artifacts:
+  spec: "./spec.md"
+  result: "./spec-result.md"
+  completion_evidence: "./verification/completion-evidence.md"
+stages:
+- id: spec
+  reads:
+  - contract
+  skills:
+  - writing-specs
+  gate: none
+  done_when: spec defines audience, content boundary, and acceptance
+  writes:
+  - spec
+- id: implementation
+  reads:
+  - spec
+  skills:
+  - executing-tasks
+  - skill-creator
+  - design-schemas
+  - test-driven-development
+  gate: auto
+  done_when: documentation or process artifact is complete
+- id: verification
+  reads:
+  - contract
+  - spec
+  skills:
+  - verification-before-completion
+  gate: auto
+  done_when: fresh evidence proves accuracy and TaskContract success
+  writes:
+  - completion_evidence

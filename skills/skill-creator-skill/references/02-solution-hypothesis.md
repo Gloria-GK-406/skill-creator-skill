@@ -1,17 +1,14 @@
-# Define and Seal One Solution Hypothesis
+# Form a Solution Hypothesis
 
-Proceed only when the current problem is sealed with `skill_decision.disposition: proceed-to-solution` and its checksum verifies.
+Create one deliberately small hypothesis from the confirmed problem:
 
-Create the next `solution-NNN/` directory from `assets/solution.yaml`. Keep this record deliberately small:
+- **Core cause:** the current best explanation for why the baseline misses the objective.
+- **Solution:** how the Skill should change Agent action or judgment to address that cause.
+- **Lifecycle action:** `create`, `patch`, `rewrite`, `split`, or `merge`.
+- **Implementation shape:** one Skill, or a composite only when evidence already supports independent components.
+- **Skill template:** choose one primary ID from [02a-skill-template-catalog.md](02a-skill-template-catalog.md) by the mechanism the Agent must reliably execute.
+- **Additional information:** include only a fact needed to build or judge this hypothesis.
 
-1. Bind `problem_ref.revision` and `problem_ref.sha256` to the sealed problem.
-2. State one `core_problem_hypothesis` about the cause that matters to intervention.
-3. State one `solution_hypothesis` describing how a Skill could address that cause.
-4. Choose one `lifecycle_action`: `create` when `existing_skills` is empty; otherwise choose `patch`, `rewrite`, `split`, or `merge` from observed evidence. Patch a bounded defect in a sound structure; rewrite when the core trigger, responsibility, perspective, or workflow order is wrong; split independently callable responsibilities with distinct acceptance boundaries; merge only genuinely duplicate Skills. Record a different action in a new solution, not by editing a sealed one.
-5. Select one `skill_template` ID from `02a-skill-template-catalog.md` by the mechanism that must make the candidate reliable. An existing Skill's current form is evidence, not an automatic reason to retain its template.
-6. Use `implementation_shape: single` unless evidence already shows independently callable responsibilities with distinct input/output and acceptance boundaries.
-7. For a composite solution, execute `03a-composite-candidate.md`, seal `composition.yaml`, and add only its `composition_sha256`. Omit this field for a single solution.
+Persist it through the selected runtime. Do not copy the problem, test procedure, file plan, generic risks, candidate wording, or predicted results into the hypothesis.
 
-Do not copy the problem, acceptance cases, test procedure, file plan, risks, candidate wording, or predicted results into the solution record. Do not add generic carry-over fields.
-
-Set `status: sealed`, write `solution.sha256`, and stop editing. A different core hypothesis, solution route, lifecycle action, primary template, implementation shape, component boundary, or control-flow topology requires a new solution directory.
+Build only after the hypothesis is coherent. A different core cause, solution route, lifecycle action, primary template, implementation shape, component boundary, or control-flow topology is a successor hypothesis rather than a repair to the current one.

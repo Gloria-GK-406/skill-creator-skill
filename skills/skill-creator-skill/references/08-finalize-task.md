@@ -1,15 +1,13 @@
 # Finalize the Skill Task
 
-After one solution is accepted:
+After one candidate is accepted:
 
-1. Verify its `result.yaml` and checksum, its cited passing runs, and one consistent accepted candidate revision and manifest.
-2. Copy that exact single candidate to root `skill/`, or the exact composite bundle to root `bundle/`.
-3. Verify every promoted file against the accepted complete manifest and reject any undeclared extra file.
-4. Create root `result.yaml` from `assets/task-result.yaml`.
-5. Record each attempted solution's terminal result by path and digest, identify the one accepted solution and its solution digest, and bind the promoted artifact to one accepted passing root run plus its exact manifest. Add `composition_sha256` only for composite output.
-6. Set root `result.yaml.outcome` to `skill-created` when `existing_skills` is empty, otherwise `skill-updated`.
-7. Record only material known limits and remaining uncertainty, seal with `result.sha256`, then run the workspace validator.
+1. Confirm that the accepted candidate identity matches all cited passing root cases and, for a composite, all required local diagnostics.
+2. Run structural validation on the complete delivered Skill or bundle and execute every added or changed script that requires deterministic behavior.
+3. Leave the accepted candidate at the authorized target. Do not copy it into a second promoted or final directory.
+4. Record `skill-created` or `skill-updated`, the acceptance evidence, candidate version identity, material limits, and remaining uncertainty through the selected runtime.
+5. In hosted mode, hand the result to the active controller for its review, verification, version, and completion gates. In standalone mode, follow the authorized repository delivery policy and keep the lightweight runtime as the recovery and conclusion record.
 
-For `skill-updated`, the promoted workspace artifact is the immutable accepted source of truth. Before synchronizing it to an existing target, verify that the target still matches the frozen baseline snapshot. If it drifted, stop and rebase the candidate through a new tested revision. Apply the exact promoted manifest only with authority to modify that target, then verify the target against the same manifest. Do not silently overwrite unrelated concurrent changes.
+For an updated Skill, verify that the target still matches the baseline or current candidate state expected by the active version policy before final mutation. Stop on unclassified concurrent drift rather than overwriting it.
 
-The validator must establish that the selected attempt is accepted, the source run belongs to it, the result and run agree on one candidate manifest, and the promoted files match that manifest. Do not edit the promoted artifact independently; further changes require another tested revision or solution.
+Any change after acceptance creates a new candidate and requires affected evaluation again.
