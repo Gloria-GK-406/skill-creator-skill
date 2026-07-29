@@ -38,13 +38,13 @@ Select exactly one primary template. Borrow a small section from another templat
 
 | Template ID | Asset |
 | --- | --- |
-| `knowledge-guidance` | `assets/skill-templates/knowledge-guidance.md` |
-| `research-retrieval` | `assets/skill-templates/research-retrieval.md` |
-| `interactive-clarification` | `assets/skill-templates/interactive-clarification.md` |
-| `workflow-methodology` | `assets/skill-templates/workflow-methodology.md` |
-| `tool-api-operator` | `assets/skill-templates/tool-api-operator.md` |
-| `deterministic-automation` | `assets/skill-templates/deterministic-automation.md` |
-| `artifact-builder-editor` | `assets/skill-templates/artifact-builder-editor.md` |
-| `review-evaluation` | `assets/skill-templates/review-evaluation.md` |
-| `router-state-machine` | `assets/skill-templates/router-state-machine.md` |
-| `meta-lifecycle` | `assets/skill-templates/meta-lifecycle.md` |
+| `knowledge-guidance` | [knowledge-guidance.md](../assets/skill-templates/knowledge-guidance.md) |
+| `research-retrieval` | [research-retrieval.md](../assets/skill-templates/research-retrieval.md) |
+| `interactive-clarification` | [interactive-clarification.md](../assets/skill-templates/interactive-clarification.md) |
+| `workflow-methodology` | [workflow-methodology.md](../assets/skill-templates/workflow-methodology.md) |
+| `tool-api-operator` | [tool-api-operator.md](../assets/skill-templates/tool-api-operator.md) |
+| `deterministic-automation` | [deterministic-automation.md](../assets/skill-templates/deterministic-automation.md) |
+| `artifact-builder-editor` | [artifact-builder-editor.md](../assets/skill-templates/artifact-builder-editor.md) |
+| `review-evaluation` | [review-evaluation.md](../assets/skill-templates/review-evaluation.md) |
+| `router-state-machine` | [router-state-machine.md](../assets/skill-templates/router-state-machine.md) |
+| `meta-lifecycle` | [meta-lifecycle.md](../assets/skill-templates/meta-lifecycle.md) |
