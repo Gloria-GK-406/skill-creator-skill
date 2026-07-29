@@ -69,15 +69,15 @@ controller = skill.join("references/control/staged-iteration.md")
 perspective_catalog = skill.join("references/perspectives/00-catalog.md")
 
 require_fragments(errors, create_route, [
-  "](../01-problem-definition.md)",
-  "](../01b-baseline-reproduction.md)",
+  "](../01a-create-need-analysis.md)",
   "](../02-solution-hypothesis.md)",
   "](../02a-skill-template-catalog.md)",
   "](../03-candidate-skill.md)",
   "](../03a-composite-candidate.md)",
   "](../perspectives/00-catalog.md)",
   "](../control/staged-iteration.md)",
-  "creation-sweep",
+  "goal-iteration",
+  "optimization-sweep",
   "](../04-evaluation-set.md)",
   "](../05-test-candidate.md)",
   "](../06-diagnose-and-iterate.md)",
@@ -87,8 +87,7 @@ require_fragments(errors, create_route, [
 ])
 
 require_fragments(errors, iterate_route, [
-  "](../01-problem-definition.md)",
-  "](../01b-baseline-reproduction.md)",
+  "](../01b-iterate-problem-analysis.md)",
   "](../perspectives/00-catalog.md)",
   "](../control/staged-iteration.md)",
   "targeted-iteration",
@@ -111,7 +110,8 @@ require_fragments(errors, controller, [
   "`not-needed`",
   "`misattributed`",
   "`inconclusive`",
-  "## Creation-Sweep Mode",
+  "## Goal-Iteration Mode",
+  "## Optimization-Sweep Mode",
   "## Targeted-Iteration Mode",
   "## Integrated Acceptance and Stop Conditions"
 ])
@@ -122,18 +122,37 @@ perspective_refs = %w[
   03-runtime-artifacts.md
   04-execution-efficiency.md
   05-evaluation-reliability.md
+  06-safety-authority-data.md
+  07-tool-interface-environment.md
+  08-state-failure-recovery.md
+  09-user-interaction-decision.md
+  10-output-artifact-fidelity.md
+  11-knowledge-sources-freshness.md
+  12-observability-diagnosability.md
 ]
 
-catalog_targets = perspective_catalog.read.scan(/\]\((\d\d-[^)]+\.md)\)/).flatten
-errors << "perspective catalog order or membership changed unexpectedly" unless catalog_targets == perspective_refs
+catalog_targets = perspective_catalog.read.scan(/\]\((\d\d-[^)]+\.md)\)/).flatten.uniq.sort
+errors << "perspective catalog membership changed unexpectedly" unless catalog_targets == perspective_refs.sort
+
+optimization_section = perspective_catalog.read[/^## Creation Optimization Order\s*$.*?(?=^## |\z)/m]
+if optimization_section.nil?
+  errors << "perspective catalog lacks the creation optimization order"
+else
+  optimization_targets = optimization_section.scan(/\]\((\d\d-[^)]+\.md)\)/).flatten
+  expected_optimization_targets = %w[
+    01-boundary-topology.md
+    03-runtime-artifacts.md
+    04-execution-efficiency.md
+  ]
+  errors << "creation optimization order changed unexpectedly" unless optimization_targets == expected_optimization_targets
+end
 require_fragments(errors, perspective_catalog, [
   "internal dispatch surface",
+  "## Correctness Routing",
+  "## Creation Optimization Order",
   "Targeted iteration loads only the selected perspective",
   "](../control/staged-iteration.md)"
 ])
-
-boundary_perspective = skill.join("references/perspectives/01-boundary-topology.md")
-require_fragments(errors, boundary_perspective, ["Split or merge", "perspective outcome contract"])
 
 template_catalog = skill.join("references/02a-skill-template-catalog.md")
 expected_template_refs = skill.join("assets/skill-templates").glob("*.md").sort.map do |template|

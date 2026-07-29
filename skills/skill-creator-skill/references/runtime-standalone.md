@@ -19,7 +19,7 @@ Keep only sections that currently carry information:
 - Desired behavior: <observable difference>
 - Acceptance and protected behavior: <cases and criteria>
 - Existing Skill target: <path or none>
-- Decision: <investigate | proceed | no-skill-needed>
+- Decision: <valuable | not-valuable | uncertain>
 
 ## Current Hypothesis
 
@@ -34,7 +34,7 @@ Keep only sections that currently carry information:
 - Candidate identity: <Git revision or current working-tree identity>
 - Observed behavior: <what happened>
 - Comparison and verdict: <improved, preserved, regressed, or inconclusive>
-- Route: <repair-candidate | new-hypothesis | decompose | reopen-problem | fix-evaluation | fix-environment | accept>
+- Route: <repair-candidate | switch-perspective | rollback-candidate | new-hypothesis | decompose | reopen-problem | fix-evaluation | fix-environment | accept>
 
 ## Next Action
 

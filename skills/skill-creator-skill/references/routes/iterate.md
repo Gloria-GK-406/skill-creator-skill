@@ -1,10 +1,12 @@
 # Iterate an Existing Skill
 
-Use this route for an existing Skill or Skill group. Start from an observed problem and one selected improvement direction; do not turn the request into a simultaneous audit of every possible concern.
+Use this route when the user wants to diagnose or improve an existing Skill or Skill group. First decide whether modification has value, then iterate across evidence-supported problem perspectives until one final candidate satisfies the objective without regressing the prior version.
 
-## 1. Establish the Iteration Baseline
+## 1. Decide Whether Modification Is Valuable
 
-Read [Define the Problem](../01-problem-definition.md) and [Establish the Baseline](../01b-baseline-reproduction.md). Inspect the exact current Skill and its directly referenced resources, and bind the baseline to its accepted version identity.
+Read [Analyze an Existing Skill Problem](../01b-iterate-problem-analysis.md). This analysis owns the exact Skill baseline and returns `valuable`, `not-valuable`, or `uncertain`.
+
+Continue only for `valuable`. For `not-valuable`, use [Close Without a Skill Change](../09-close-without-skill.md). For `uncertain`, stop with the missing evidence.
 
 Separate three things before continuing:
 
@@ -14,21 +16,37 @@ Separate three things before continuing:
 
 When no direction was supplied, read the [Perspective Catalog](../perspectives/00-catalog.md), offer a short evidence-ranked choice, and let the user or active parent controller select one. Do not silently choose and execute a full sweep.
 
-## 2. Test One Selected Direction
+Route split, merge, or another topology change through the boundary and topology perspective only when the user explicitly selects that optimization direction. Do not infer permission to change topology from another problem direction.
 
-Load only the selected perspective from the catalog, then execute the `targeted-iteration` mode in [Staged Iteration Control](../control/staged-iteration.md). The perspective must test whether its claimed cause explains a material part of the observed problem before proposing edits.
+## 2. Iterate Across Evidence-Supported Perspectives
 
-Act on the pass outcome:
+Define or correct the [Root Evaluation](../04-evaluation-set.md) before the first mutation. Add [Composite Diagnostics](../04a-composite-evaluation.md) when the baseline is already composite or the user-selected topology optimization changes its structure.
 
-- `needed`: form or update the bounded [Solution Hypothesis](../02-solution-hypothesis.md), then change the [single Skill](../03-candidate-skill.md) or [composite candidate](../03a-composite-candidate.md) as justified.
-- `not-needed`: make no mutation and explain why this direction has insufficient expected value.
-- `misattributed`: make no mutation, identify the evidence against this cause, and name likely alternative perspectives. Stop so the user or parent controller can choose another direction.
-- `inconclusive`: make no mutation, state what evidence is missing, and stop unless the user authorizes a bounded evidence-gathering step.
+If the user's evidenced problem clearly maps to one perspective in the [Perspective Catalog](../perspectives/00-catalog.md), start there. Load only that perspective and execute the `targeted-iteration` mode in [Staged Iteration Control](../control/staged-iteration.md).
 
-Never convert `misattributed` into an automatic reroute. A likely alternative is a recommendation, not permission to optimize it.
+For each candidate iteration:
 
-## 3. Verify a Needed Change
+1. Validate that the selected perspective explains a material part of the current observation.
+2. For `needed`, form or update a bounded [Solution Hypothesis](../02-solution-hypothesis.md). Use [Write or Patch a Single-Skill Candidate](../03-candidate-skill.md) when the selected target topology is one Skill, or [Write a Composite Candidate](../03a-composite-candidate.md) when it is composite. Preserve the current topology unless the user explicitly selected topology optimization. For `not-needed`, make no mutation and route from the evidence. For `misattributed` or `inconclusive`, make no mutation and select another supported perspective or ask the user for the missing judgment or evidence.
+3. Bind one candidate identity. Before execution, choose between three and five independent trials. Use a fresh subagent for each trial through [Test the Candidate](../05-test-candidate.md), keep the candidate and material conditions fixed, and complete the declared trial count before judging it.
+4. Compare the results with both the immediately previous candidate and the original accepted baseline.
+5. Route the aggregate observation:
+   - **Improved and complete:** keep the candidate and leave the loop.
+   - **Improved but incomplete:** keep the candidate and continue with the same perspective while the same evidenced cause remains dominant.
+   - **Improved with a new problem:** keep it only when protected behavior is preserved and the whole result still improves, then select the perspective supported by the new observation.
+   - **Regressed or wrong route:** record the decisive evidence, discard the current candidate through the selected runtime's version policy, restore the immediately previous candidate identity, close the failed hypothesis as rejected when applicable, and select another route.
+   - **Inconclusive after mutation:** do not advance the candidate. Restore the previous identity unless bounded additional evidence is explicitly chosen, then switch perspective or ask the user.
 
-For `needed`, define or correct the [Root Evaluation](../04-evaluation-set.md) and any required [Composite Diagnostics](../04a-composite-evaluation.md), then [Test the Candidate](../05-test-candidate.md) under materially equivalent conditions.
+When Step 2 makes no mutation, skip Steps 3–5 and start the newly supported perspective pass or stop for user input.
 
-Use [Diagnose and Route Evidence](../06-diagnose-and-iterate.md) for failure or uncertainty and [Close a Solution Hypothesis](../07-close-solution.md) for a terminal hypothesis. If a split or merge becomes justified, keep it inside the boundary/topology perspective and evaluate the complete Skill group. Finalize an accepted result through [Finalize the Skill Task](../08-finalize-task.md); otherwise use [Close Without a Skill Change](../09-close-without-skill.md) when controlled evidence and user intent establish no incremental value.
+Use [Diagnose and Route Evidence](../06-diagnose-and-iterate.md) after every failed, regressed, or inconclusive aggregate result. Switch perspectives only when new evidence identifies a different causal question; do not turn the loop into an unaimed full audit.
+
+Continue until the complete root evaluation passes, no evidence-supported route remains, or the active runtime's iteration boundary is exhausted.
+
+## 3. Run Final Acceptance and Finish
+
+Bind one final Skill or Skill-group identity. Preselect between three and five fresh independent subagent trials and run the complete [Root Evaluation](../04-evaluation-set.md) under materially equivalent conditions. For a composite, run the required [Composite Diagnostics](../04a-composite-evaluation.md) before the root cases.
+
+Validate metadata and local references, and execute every added or changed deterministic script. If final evidence regresses against the prior accepted version or reveals another material problem, return to Step 2 and select the supported perspective.
+
+Only after the complete final candidate passes, close the active [Solution Hypothesis](../07-close-solution.md) as accepted and use [Finalize the Skill Task](../08-finalize-task.md).

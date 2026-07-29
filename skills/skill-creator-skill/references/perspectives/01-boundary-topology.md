@@ -1,7 +1,26 @@
 # Boundary and Topology Perspective
 
-Test whether responsibility boundaries, invocation boundaries, and ownership topology explain the observed problem. Inspect whether the capability is independently callable, has clear inputs and outputs, has its own acceptance boundary, and has credible reuse or separate-evolution value.
+## Focus
 
-Split or merge only when this causal test returns `needed`. Stage count, file length, or aesthetic symmetry are not sufficient evidence. A split keeps root routing and acceptance in a coordinator; a merge must not erase genuinely independent responsibilities.
+View the problem through the fit between capability responsibilities, invocation boundaries, ownership, and the current Skill topology.
 
-Use the shared [perspective outcome contract](../control/staged-iteration.md#perspective-outcome-contract). Detailed diagnostic optimization for this lens is deferred.
+## Important Dimensions
+
+- independent callability of each capability;
+- clarity of inputs, outputs, and acceptance boundaries;
+- coupling, overlap, and handoffs between responsibilities;
+- reuse patterns and separate-evolution needs;
+- ownership and change cadence; and
+- coordinator responsibility and cross-boundary loading.
+
+## Useful Indicators
+
+- share of requests that use one responsibility independently;
+- handoff count on representative root paths;
+- frequency of components changing together;
+- duplicated or overlapping responsibility count;
+- unrelated context loaded for one invocation;
+- reuse frequency by responsibility; and
+- ability to localize failures to one responsibility.
+
+File length, section count, and aesthetic symmetry are weak indicators of boundary quality by themselves.

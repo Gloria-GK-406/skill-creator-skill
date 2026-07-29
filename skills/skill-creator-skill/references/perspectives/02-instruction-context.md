@@ -1,7 +1,27 @@
 # Instruction and Context Design Perspective
 
-Test whether activation wording, instruction clarity, context density, duplication, or progressive disclosure explains the observed problem. Distinguish missing operational guidance from merely verbose prose, and preserve instructions that protect confirmed behavior.
+## Focus
 
-Prefer changes that improve the amount of decision-relevant guidance available at the moment it is needed. Do not shorten content solely to reduce line count, and do not add prose without evidence that it changes Agent action or judgment.
+View the problem through the activation information, operational guidance, and context available when the Agent must act or decide.
 
-Use the shared [perspective outcome contract](../control/staged-iteration.md#perspective-outcome-contract). Detailed diagnostic optimization for this lens is deferred.
+## Important Dimensions
+
+- activation precision and boundary clarity;
+- instruction ambiguity, conflict, and missing guidance;
+- decision-relevant context density;
+- duplication and irrelevant context;
+- progressive-disclosure depth; and
+- consistency of Agent interpretation across executions.
+
+## Useful Indicators
+
+- activation false-positive and false-negative rates;
+- material-instruction following rate;
+- variance across repeated executions;
+- conflicting instruction count;
+- decision points lacking relevant guidance;
+- proportion of loaded context relevant to the current decision;
+- duplicated guidance proportion; and
+- additional reference loads required to act.
+
+Line count alone is a weak indicator of instruction or context quality.

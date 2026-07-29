@@ -5,7 +5,7 @@ Create one deliberately small hypothesis from the confirmed problem:
 - **Core cause:** the current best explanation for why the baseline misses the objective.
 - **Solution:** how the Skill should change Agent action or judgment to address that cause.
 - **Lifecycle action:** `create`, `patch`, `rewrite`, `split`, or `merge`.
-- **Implementation shape:** one Skill, or a composite only when evidence already supports independent components.
+- **Implementation shape:** for creation, start with one Skill; use a composite successor only when execution evidence later supports independent components. For iteration, use a composite only when current evidence already supports it.
 - **Skill template:** choose one primary ID from [02a-skill-template-catalog.md](02a-skill-template-catalog.md) by the mechanism the Agent must reliably execute.
 - **Additional information:** include only a fact needed to build or judge this hypothesis.
 

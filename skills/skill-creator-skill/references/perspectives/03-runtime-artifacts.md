@@ -1,7 +1,28 @@
 # Runtime and Artifacts Perspective
 
-First test whether runtime weight is a demonstrated problem. Then distinguish necessary authoritative state from repeated copies, and repeated copies from fields whose recorded value does not justify their creation or maintenance cost.
+## Focus
 
-Inspect the active consumer, write frequency, recovery need, duplication, and decision value of each material artifact or field. Do not remove state merely because it is large, and do not retain low-value state merely because a schema already contains it.
+View the problem through the decision, recovery, and coordination value supplied by runtime state, recorded fields, and generated artifacts.
 
-Use the shared [perspective outcome contract](../control/staged-iteration.md#perspective-outcome-contract). Detailed diagnostic optimization for this lens is deferred.
+## Important Dimensions
+
+- active consumers and consumption timing;
+- authoritative, derived, and duplicated state;
+- read and write frequency;
+- recovery and coordination dependence;
+- staleness, drift, and conflict risk;
+- decision value of fields; and
+- creation, loading, and maintenance cost.
+
+## Useful Indicators
+
+- consumer count and actual read rate;
+- write frequency and write amplification;
+- field population and decision-use rates;
+- duplicated-data proportion;
+- stale or conflicting-state frequency;
+- artifact size and loading cost;
+- recovery use frequency; and
+- maintenance effort per artifact or field.
+
+Artifact size alone is a weak indicator of either value or waste.

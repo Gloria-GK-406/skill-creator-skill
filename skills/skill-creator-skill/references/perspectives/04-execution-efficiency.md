@@ -1,7 +1,29 @@
 # Execution Efficiency Perspective
 
-Test whether avoidable stages, repeated reads, redundant tool calls, unnecessary sampling, or controls disproportionate to task risk explain material execution cost. Preserve work that supplies distinct decision evidence or protects a real failure boundary.
+## Focus
 
-Optimize the dominant share of execution cost before polishing a small path. Compare saved work with any loss of reliability, recovery, or clarity; fewer steps are not an improvement when they remove the evidence needed for correct routing.
+View the problem through the steps, context, tools, time, sampling, and controls consumed to reach the required result.
 
-Use the shared [perspective outcome contract](../control/staged-iteration.md#perspective-outcome-contract). Detailed diagnostic optimization for this lens is deferred.
+## Important Dimensions
+
+- stage count and critical path;
+- repeated reads and redundant tool calls;
+- sampling, retry, and recovery work;
+- token and context consumption;
+- verification and control cost;
+- contribution of each step to a decision or failure boundary; and
+- relationship between execution cost, reliability, and task risk.
+
+## Useful Indicators
+
+- total steps and critical-path steps;
+- repeated-read rate;
+- tool-call count and no-result call rate;
+- token or loaded-context volume;
+- wall-clock execution time;
+- retry and recovery frequency;
+- samples per stable conclusion;
+- verification cost as a share of total cost; and
+- cost concentration by stage or path.
+
+Step count alone is a weak indicator of execution efficiency when reliability, recovery, or decision evidence changes.

@@ -1,26 +1,17 @@
 # Define or Correct the Root Evaluation
 
-Derive a small evaluation set from the confirmed problem before judging a candidate. Persist it through the selected runtime rather than creating a parallel case protocol.
+Derive the smallest root evaluation that can decide the confirmed user objective. For creation, define it before forming a solution or writing a candidate. For iteration, define it before the first mutation.
 
-Cover only what changes the decision:
+Select only applicable coverage:
 
-- positive and negative trigger boundaries;
-- representative normal behavior;
 - the dominant reproduced failure or supplied sample;
-- protected nearby behavior and regressions;
+- representative normal behavior;
+- protected nearby behavior;
+- positive and negative activation boundaries when activation is material to the problem; and
 - a practical holdout when overfitting is plausible.
 
-For each case, establish before execution the normal request and inputs, relevant baseline observation, observable pass condition, improvement or preservation condition, and protected behavior. Use materially equivalent conditions for baseline and candidate. Correct a contaminated or ambiguous case instead of weakening it after seeing output.
+For each case, establish the normal request and inputs, a reference to the relevant baseline evidence, the observable pass condition, the required improvement or preservation, and protected behavior. Define these before candidate execution and use materially equivalent conditions for baseline and candidate.
 
-## Decide Whether Automation Is Worthwhile
+Do not change a valid case after seeing candidate output merely to obtain a pass. Correct a case only after the evaluation and reliability perspective establishes that it is contaminated, ambiguous, materially incomparable, or unable to distinguish the required result. Preserve the confirmed user objective and acceptance boundary when correcting it.
 
-Automate a regression check only when all are true:
-
-1. It protects important observable behavior rather than wording or incidental structure.
-2. A later unnoticed regression is plausible and costly enough to prevent.
-3. Automation supplies a faithful oracle rather than a weak proxy.
-4. Protection value exceeds implementation, maintenance, execution, and evidence cost.
-
-Static Skill prose normally earns metadata and reference validation, focused review, and representative forward execution—not assertions that freeze sentences, headings, optional fields, or a transient workflow layout. Machine-consumed schemas and executable scripts may earn focused tests for their actual consumers.
-
-The root evaluation alone decides the user objective. Composite local suites are diagnostics and cannot replace it.
+The root evaluation alone decides whether the complete candidate meets the user objective. Composite local diagnostics cannot replace it.

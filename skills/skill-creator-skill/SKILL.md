@@ -5,8 +5,6 @@ description: Use when the user asks to create or iterate a reusable Skill or Ski
 
 # Skill Creator
 
-Create a Skill only for a confirmed reusable need. Iterate an existing Skill only against an evidenced problem or selected improvement direction. Preserve the root objective, compare against the pre-change baseline, and keep only changes that improve the whole result without damaging protected behavior.
-
 ## Select the Runtime
 
 Select one runtime before route work begins.

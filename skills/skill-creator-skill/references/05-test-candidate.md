@@ -2,7 +2,7 @@
 
 Bind the run to the candidate identity supplied by Git or the active controller. Do not make a copied Skill snapshot merely for the run.
 
-Use a fresh subagent when available, otherwise a fresh independent session and record the limitation. Present the task as normal Skill use. Supply only the request and artifacts a real user would receive; do not leak the baseline output, hidden comparison conditions, suspected defect, prior verdict, or solution rationale.
+Use a fresh subagent for candidate behavior testing. If no subagent is available, use a fresh independent session only when the selected runtime accepts that evidence limitation; otherwise mark the run blocked or inconclusive. Present the task as normal Skill use. Supply only the request and artifacts a real user would receive; do not leak the baseline output, hidden comparison conditions, suspected defect, prior verdict, or solution rationale.
 
 Preserve raw request, output, trace, or user judgment only when it supports the verdict or future diagnosis. Do not use private chain-of-thought as evidence.
 
@@ -18,4 +18,4 @@ For subjective outcomes, blind candidate and baseline identity when practical an
 
 Persist the observation and verdict through the selected runtime, then use [06-diagnose-and-iterate.md](06-diagnose-and-iterate.md) for any failure or inconclusive result.
 
-For a composite candidate, rerun component, interface, path, and root coverage in the sequence defined by [04a-composite-evaluation.md](04a-composite-evaluation.md). Accept only one consistent complete-bundle revision.
+For a composite candidate, use the cases defined by [04a-composite-evaluation.md](04a-composite-evaluation.md). Run the relevant component cases, then affected interfaces, impacted paths, and finally the root evaluation. Accept only one consistent complete-bundle revision.
